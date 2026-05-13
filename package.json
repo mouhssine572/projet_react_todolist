@@ -1,0 +1,31 @@
+{
+  "name": "fisa_s6_todo_list",
+  "version": "1.0.0",
+  "author": "Mouhssine Bairoune",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "format": "prettier --write src/",
+    "format:check": "prettier --check src/",
+    "format:staged": "prettier --write --ignore-unknown",
+    "lint": "eslint src/",
+    "lint:fix": "eslint src/ --fix",
+    "lint:check": "eslint src/ --max-warnings 0",
+    "check-all": "yarn run lint:check && yarn run format:check",
+    "fix-all": "yarn run lint:fix && yarn run format",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@eslint/css": "^0.1.0",
+    "@eslint/js": "^9.0.0",
+    "@eslint/json": "^0.5.0",
+    "eslint": "^10.3.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.5",
+    "globals": "^15.0.0",
+    "prettier": "3.8.3",
+    "vite": "^8.0.12"
+  }
+}
