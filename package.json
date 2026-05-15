@@ -1,10 +1,13 @@
 {
   "name": "fisa_s6_todo_list",
-  "version": "1.0.0",
   "author": "Mouhssine Bairoune",
-  "license": "MIT",
+  "private": true,
+  "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
     "format": "prettier --write src/",
     "format:check": "prettier --check src/",
     "format:staged": "prettier --write --ignore-unknown",
@@ -12,20 +15,24 @@
     "lint:fix": "eslint src/ --fix",
     "lint:check": "eslint src/ --max-warnings 0",
     "check-all": "yarn run lint:check && yarn run format:check",
-    "fix-all": "yarn run lint:fix && yarn run format",
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "fix-all": "yarn run lint:fix && yarn run format"
+  },
+  "dependencies": {
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6"
   },
   "devDependencies": {
-    "@eslint/css": "^0.1.0",
-    "@eslint/js": "^9.0.0",
-    "@eslint/json": "^0.5.0",
-    "eslint": "^10.3.0",
+    "@eslint/js": "^10.0.1",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "eslint": "^10.4.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.5.5",
-    "globals": "^15.0.0",
-    "prettier": "3.8.3",
-    "vite": "^8.0.12"
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.6.0",
+    "prettier": "^3.8.3",
+    "vite": "^8.0.13"
   }
 }
