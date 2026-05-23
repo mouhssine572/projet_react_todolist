@@ -1,61 +1,85 @@
-import React, { createContext, useContext, useEffect, useReducer } from "react";
-import {
-  TODO_ACTIONS,
-  todoReducer,
-  initialState as todoInitialState,
-} from "../reducers/TodoReducers";
+import React, { createContext, useContext, useState } from "react";
 
+// 1. On crée le contexte
 const TodoContext = createContext();
 
-export const useTodoContext = () => {
-  const context = useContext(TodoContext);
-  if (!context) {
-    throw new Error("useTodoContext must be used within TodoProvider");
-  }
-  return context;
-};
-
+// 2. Le Provider qui gère la logique
 export const TodoProvider = ({ children }) => {
-  const [state, dispatch] = useReducer(todoReducer, todoInitialState);
-
-  // Action creators avec mise à jour optimiste
-  const actions = {
-    addTodo: (text) => {
-      dispatch({
-        type: TODO_ACTIONS.ADD,
-        payload: {
-          id: Date.now(),
-          text,
-          isEditing: false,
-          completed: false,
-        },
-      });
-    },
-
-    // TODO: Ajoutez les autres méthodes pour les actions définies dans le reducer
+  
+  // Un simple état vide
+  const [todos, setTodos] = useState([]);
+  
+  // Ajouter un todo
+  const addTodo = (text) => {
+    const newTodo = {
+      id: Date.now(),
+      text: text,
+      completed: false,
+    };
+    const nouvelleListe = todos.concat(newTodo);
+    setTodos(nouvelleListe);
   };
 
-  // Sélecteurs (computed values)
-  const selectors = {
-    getTodos: () => {
-      switch (state.filter) {
-        case "active":
-          return state.todos.filter((todo) => !todo.completed);
-        case "completed":
-          return state.todos.filter((todo) => todo.completed);
-        default:
-          return state.todos;
+  // Supprimer un todo
+  const deleteTodo = (id) => {
+    const nouvelleListe = todos.filter((todo) => todo.id !== id);
+    setTodos(nouvelleListe);
+  }
+
+  const startEditTodo = (id) =>{
+    setTodos(todos.map((todo) => {
+      if(todo.id === id){
+        return Object.assign({}, todo, { isEditing: true });
       }
-    },
-  };
+      return todo;
+    }))
+  }
 
-  const value = {
-    state,
-    actions,
-    selectors,
-  };
+  const cancelEditTodo = (id) =>{
+    setTodos(todos.map((todo) => {
+      if(todo.id === id){
+        return Object.assign({}, todo, { isEditing: false });
+      }
+      return todo;
+    }))
+  }
 
-  return <TodoContext.Provider value={value}>{children}</TodoContext.Provider>;
+  // Compléter un todo
+  const toggleTodo = (id) => {
+    setTodos(todos.map((todo) => {
+      if(todo.id === id){
+        return Object.assign({}, todo, { completed: !todo.completed });
+      }
+      return todo;
+    }));
+  }
+
+  const updateTodo = (id, newText) => {
+    setTodos(todos.map((todo) => {
+      if(todo.id === id){
+        return Object.assign({}, todo, { text: newText, isEditing: false });
+      }
+      return todo;
+    }));
+  }
+
+  return (
+    <TodoContext.Provider
+      value={{
+        todos,
+        addTodo,
+        deleteTodo,
+        toggleTodo,
+        startEditTodo,
+        cancelEditTodo,
+        updateTodo
+      }}
+    >
+      {children}
+    </TodoContext.Provider>
+  );
 };
 
-
+export const useTodoContext = () => {
+  return useContext(TodoContext);
+};

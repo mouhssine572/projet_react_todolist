@@ -1,8 +1,11 @@
-import TodoItem from "./components/TodoList/TodoItem"
+import { TodoProvider } from "./contexts/TodoContext";
+import TodoList from "./components/TodoList/TodoList";
 
 function App() {
   return (
-    <TodoItem/>
+    <TodoProvider>
+      <TodoList />
+    </TodoProvider>
   );
 }
 
