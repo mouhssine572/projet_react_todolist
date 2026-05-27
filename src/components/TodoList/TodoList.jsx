@@ -3,7 +3,7 @@ import { useTodoContext } from "../../contexts/TodoContext";
 import TodoItem from "./TodoItem";
 
 export default function TodoList() {
-  const { todos, addTodo } = useTodoContext();
+  const { state: { todos }, addTodo } = useTodoContext();
   const [taskText, setTaskText] = useState("");
 
   const handleSubmit = (event) => {

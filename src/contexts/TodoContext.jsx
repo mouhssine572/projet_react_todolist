@@ -1,4 +1,6 @@
-import React, { createContext, useContext, useState } from "react";
+import React, { createContext, useContext, useState, useReducer } from "react";
+import { todoReducer, initialState, TODO_ACTIONS } from "../reducers/TodoReducers.js";
+
 
 // 1. On crée le contexte
 const TodoContext = createContext();
@@ -6,8 +8,8 @@ const TodoContext = createContext();
 // 2. Le Provider qui gère la logique
 export const TodoProvider = ({ children }) => {
   
-  // Un simple état vide
-  const [todos, setTodos] = useState([]);
+  // État global du reducer
+  const [state, dispatch] = useReducer(todoReducer, initialState);
   
   // Ajouter un todo
   const addTodo = (text) => {
@@ -16,57 +18,35 @@ export const TodoProvider = ({ children }) => {
       text: text,
       completed: false,
     };
-    const nouvelleListe = todos.concat(newTodo);
-    setTodos(nouvelleListe);
+    dispatch({ type: TODO_ACTIONS.ADD, payload: newTodo });
   };
 
   // Supprimer un todo
   const deleteTodo = (id) => {
-    const nouvelleListe = todos.filter((todo) => todo.id !== id);
-    setTodos(nouvelleListe);
+    dispatch({ type: TODO_ACTIONS.DELETE, payload: id });
   }
 
   const startEditTodo = (id) =>{
-    setTodos(todos.map((todo) => {
-      if(todo.id === id){
-        return Object.assign({}, todo, { isEditing: true });
-      }
-      return todo;
-    }))
+    dispatch({ type: TODO_ACTIONS.START_EDIT, payload: id });
   }
 
   const cancelEditTodo = (id) =>{
-    setTodos(todos.map((todo) => {
-      if(todo.id === id){
-        return Object.assign({}, todo, { isEditing: false });
-      }
-      return todo;
-    }))
+    dispatch({ type: TODO_ACTIONS.CANCEL_EDIT, payload: id });
   }
 
   // Compléter un todo
   const toggleTodo = (id) => {
-    setTodos(todos.map((todo) => {
-      if(todo.id === id){
-        return Object.assign({}, todo, { completed: !todo.completed });
-      }
-      return todo;
-    }));
+    dispatch({ type: TODO_ACTIONS.TOGGLE, payload: id });
   }
 
   const updateTodo = (id, newText) => {
-    setTodos(todos.map((todo) => {
-      if(todo.id === id){
-        return Object.assign({}, todo, { text: newText, isEditing: false });
-      }
-      return todo;
-    }));
+    dispatch({ type: TODO_ACTIONS.UPDATE, payload: { id, newText } });  
   }
 
   return (
     <TodoContext.Provider
       value={{
-        todos,
+        state,
         addTodo,
         deleteTodo,
         toggleTodo,
