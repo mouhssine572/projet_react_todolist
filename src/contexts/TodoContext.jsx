@@ -11,50 +11,60 @@ export const TodoProvider = ({ children }) => {
   // État global du reducer
   const [state, dispatch] = useReducer(todoReducer, initialState);
   
-  // Ajouter un todo
-  const addTodo = (text) => {
-    const newTodo = {
-      id: Date.now(),
-      text: text,
-      completed: false,
-    };
-    dispatch({ type: TODO_ACTIONS.ADD, payload: newTodo });
+  const actions = {
+    addTodo: (text) => {
+      const newTodo = {
+        id: Date.now(),
+        text: text,
+        completed: false,
+      };
+      dispatch({ type: TODO_ACTIONS.ADD, payload: newTodo });
+    },
+
+    deleteTodo: (id) => {
+      dispatch({ type: TODO_ACTIONS.DELETE, payload: id });
+    },
+
+    toggleTodo: (id) => { 
+      dispatch({ type: TODO_ACTIONS.TOGGLE, payload: id });
+    },
+
+    startEditTodo: (id) => {
+      dispatch({ type: TODO_ACTIONS.START_EDIT, payload: id });
+    },
+
+    cancelEditTodo: (id) => {
+      dispatch({ type: TODO_ACTIONS.CANCEL_EDIT, payload: id });
+    },
+    
+    updateTodo: (id, newText) => {
+      dispatch({ type: TODO_ACTIONS.UPDATE, payload: { id, newText } });  
+    }
   };
 
-  // Supprimer un todo
-  const deleteTodo = (id) => {
-    dispatch({ type: TODO_ACTIONS.DELETE, payload: id });
-  }
+  // Sélecteurs (computed values)
+  const selectors = {
+    getTodos: () => {
+      switch (state.filter) {
+        case "active":
+          return state.todos.filter((todo) => !todo.completed);
+        case "completed":
+          return state.todos.filter((todo) => todo.completed);
+        default:
+          return state.todos;
+      }
+    },
+  };
 
-  const startEditTodo = (id) =>{
-    dispatch({ type: TODO_ACTIONS.START_EDIT, payload: id });
-  }
+  const value = {
+    state,
+    ...actions,
+    selectors,
+  };
 
-  const cancelEditTodo = (id) =>{
-    dispatch({ type: TODO_ACTIONS.CANCEL_EDIT, payload: id });
-  }
-
-  // Compléter un todo
-  const toggleTodo = (id) => {
-    dispatch({ type: TODO_ACTIONS.TOGGLE, payload: id });
-  }
-
-  const updateTodo = (id, newText) => {
-    dispatch({ type: TODO_ACTIONS.UPDATE, payload: { id, newText } });  
-  }
 
   return (
-    <TodoContext.Provider
-      value={{
-        state,
-        addTodo,
-        deleteTodo,
-        toggleTodo,
-        startEditTodo,
-        cancelEditTodo,
-        updateTodo
-      }}
-    >
+    <TodoContext.Provider value={value}>
       {children}
     </TodoContext.Provider>
   );

@@ -11,23 +11,32 @@ export default function TodoItem({ todo }) {
     const trimmedText = editText.trim();
     if (!trimmedText) return;
     updateTodo(todo.id, trimmedText);
+    cancelEditTodo(todo.id);
   }
 
   const handleKeyDown = (e) => {
     if(e.key === "Escape"){
+        e.preventDefault();
         setEditText(todo.text);
         cancelEditTodo(todo.id);
     } else if(e.key === "Enter"){
+        e.preventDefault();
         handleEditSubmit(e);
     }
-}
+  }
 
 
   return (
     <div className={`todo-container ${todo.completed ? "completed" : ""}`}>
       {todo.isEditing ?  (
-        <form onKeyDown={handleKeyDown}>
-          <input type="text" value={editText} onChange={(e) => setEditText(e.target.value) }/>
+        <form>
+          <input 
+            type="text" 
+            value={editText} 
+            onChange={(e) => setEditText(e.target.value)}
+            onKeyDown={handleKeyDown}
+            autoFocus
+          />
         </form>
       ) : (
         <p onDoubleClick={() => startEditTodo(todo.id)}>
