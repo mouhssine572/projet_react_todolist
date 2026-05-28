@@ -39,10 +39,14 @@ export const TodoProvider = ({ children }) => {
     
     updateTodo: (id, newText) => {
       dispatch({ type: TODO_ACTIONS.UPDATE, payload: { id, newText } });  
+    },
+
+    setFilter: (filter) => {
+      dispatch({ type: TODO_ACTIONS.SET_FILTER, payload: filter });
     }
   };
 
-  // Sélecteurs (computed values)
+  // Sélecteurs 
   const selectors = {
     getTodos: () => {
       switch (state.filter) {
@@ -54,11 +58,18 @@ export const TodoProvider = ({ children }) => {
           return state.todos;
       }
     },
+
+    getStats: () => {
+      const total = state.todos.length;
+      const completed = state.todos.filter((todo) => todo.completed).length;
+      const active = total - completed;
+      return { total, completed, active };
+    }
   };
 
   const value = {
     state,
-    ...actions,
+    actions,
     selectors,
   };
 
