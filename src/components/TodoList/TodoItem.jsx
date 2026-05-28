@@ -28,6 +28,11 @@ export default function TodoItem({ todo }) {
 
   return (
     <div className={`todo-container ${todo.completed ? "completed" : ""}`}>
+            
+      <div className="checkbox-wrapper-14">
+        <input id="s1-14" type="checkbox" className="switch" checked={todo.completed} onChange={() => actions.toggleTodo(todo.id)} />
+      </div>
+
       {todo.isEditing ?  (
         <form>
           <input 
@@ -43,12 +48,11 @@ export default function TodoItem({ todo }) {
           {todo.text}
         </p>
       )}
-      
-      <div className="todo-actions">
+
+      <div className="todo-actions-supprimer">
         <button type="button" onClick={() => actions.deleteTodo(todo.id)}>
-          Supprimer
+            X
         </button>
-        <input type="checkbox" checked={todo.completed} onChange={() => actions.toggleTodo(todo.id)} />
       </div>
     </div>
   );
