@@ -76,7 +76,8 @@ export const todoReducer = (state, action) => {
       return {
         ...state,
         filter: action.payload,
-      };    
+      };  
+      
     default:
       return state;
   }
