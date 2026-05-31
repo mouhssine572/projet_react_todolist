@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useReducer } from "react";
 import { todoReducer, initialState, TODO_ACTIONS } from "../reducers/TodoReducers.js";
+import useTodoApi from "../hooks/useTodoApi";
 
 
 // 1. On crée le contexte
@@ -7,7 +8,7 @@ const TodoContext = createContext();
 
 // 2. Le Provider qui gère la logique
 export const TodoProvider = ({ children }) => {
-  
+  const { fetchTodos} = useTodoApi();
   // État global du reducer
   const [state, dispatch] = useReducer(todoReducer, initialState);
   
