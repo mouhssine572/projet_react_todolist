@@ -9,7 +9,7 @@ const useTodoApi = () => {
   const [error, setError] = useState(null);
 
     // Récupérer tous les todos
-    const fetchTodos = async (limit = 10) => {
+    const fetchTodosAPI = async (limit = 10) => {
     try {
       setLoading(true);
       setError(null);
@@ -39,7 +39,7 @@ const useTodoApi = () => {
     };
 
     // Ajouter un nouveau todo
-    const addTodo = async (todo) => {
+    const addTodoAPI = async (todo) => {
     try {
       setLoading(true);
       setError(null);
@@ -83,7 +83,7 @@ const useTodoApi = () => {
     };
 
     // Mettre à jour un todo existant
-    const updateTodo = async (id, updatedFields) => {
+    const updateTodoAPI = async (id, updatedFields) => {
 
     const apiBody = {};
 
@@ -134,7 +134,7 @@ const useTodoApi = () => {
     };
 
     // Supprimer un todo
-    const deleteTodo = async (id) => {
+    const deleteTodoAPI = async (id) => {
         try {
             setLoading(true);
             setError(null);
@@ -165,10 +165,10 @@ const useTodoApi = () => {
     todos,
     loading,
     error,
-    fetchTodos,
-    addTodo,
-    updateTodo,
-    deleteTodo
+    fetchTodosAPI,
+    addTodoAPI,
+    updateTodoAPI,
+    deleteTodoAPI
   };
 };
 
