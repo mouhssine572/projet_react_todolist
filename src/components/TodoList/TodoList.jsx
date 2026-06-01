@@ -2,6 +2,7 @@
 import { useTodoContext } from "../../contexts/TodoContext";
 import TodoItem from "./TodoItem";
 import TodoForm from "./TodoForm";
+import { Trans } from '@lingui/react';
 
 export default function TodoList() {
   
@@ -12,9 +13,20 @@ export default function TodoList() {
 
   return (
     <main className="todo-app">
-      <h1>Ma Todo List</h1>
+      <h1>
+        <Trans id="todo.app.title">Ma Todo List</Trans>
+      </h1>
       <div className="stats">
-        <p>{stats.completed}/{stats.total} tâches terminées, {stats.active} restantes</p>
+        <p>
+            {stats.completed}/{stats.total} 
+              <Trans id="todo.list.stats.completed">
+                 tâches terminées
+              </Trans>
+              , {stats.active} 
+              <Trans id="todo.list.stats.remaining">
+                 restantes
+              </Trans>
+        </p>
       </div>
       <div className="todo-form-container">
         <TodoForm/>
@@ -28,7 +40,9 @@ export default function TodoList() {
           ))}
         </div>
       ) : (
-        <p>Aucune tâche affichée.</p>
+        <p>
+          <Trans id="todo.list.noTasks"> Aucune tâche affichée.</Trans>
+        </p>
       )}
     </main>
   );

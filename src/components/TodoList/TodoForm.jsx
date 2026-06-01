@@ -1,3 +1,5 @@
+import { Trans } from "@lingui/react";
+import { i18n } from "../../i18n";
 import { useTodoContext } from "../../contexts/TodoContext";
 
 import { useState } from "react";
@@ -20,22 +22,30 @@ export default function TodoForm() {
         <form className="todo-form" onSubmit={handleSubmit}>
             <input
                 type="text"
-                placeholder="Entrez votre prochaine tâche ..."
+                placeholder={i18n._("todo.form.placeholder")}
                 value={taskText}
                 onChange={(event) => setTaskText(event.target.value)}
             />
 
-            <button type="submit">Ajouter</button>
+            <button type="submit">
+                <Trans id="todo.form.add">Ajouter</Trans>
+            </button>
 
             <div className="filter-buttons">
-                <button className={state.filter == "all" ? "filter-btn-active" : "filter-btn"} type="button" onClick={() => actions.setFilter("all")}>Tous</button>
-                <button className={state.filter == "active" ? "filter-btn-active":"filter-btn"} type="button" onClick={() => actions.setFilter("active")}>Actifs</button>
-                <button className={state.filter == "completed" ? "filter-btn-active":"filter-btn"} type="button" onClick={() => actions.setFilter("completed")}>Terminés</button>
+                <button className={state.filter == "all" ? "filter-btn-active" : "filter-btn"} type="button" onClick={() => actions.setFilter("all")}>
+                    <Trans id="todo.form.filter.all">Tous</Trans>
+                </button>
+                <button className={state.filter == "active" ? "filter-btn-active":"filter-btn"} type="button" onClick={() => actions.setFilter("active")}>
+                    <Trans id="todo.form.filter.active">Actifs</Trans>
+                </button>
+                <button className={state.filter == "completed" ? "filter-btn-active":"filter-btn"} type="button" onClick={() => actions.setFilter("completed")}>
+                    <Trans id="todo.form.filter.completed">Terminés</Trans>
+                </button>
             </div>
 
             <div className="form-status">
-                {state.isLoading && <p>Chargement...</p>}
-                {state.error && <p className="error">Erreur : {state.error}</p>}
+                {state.isLoading && <p> <Trans id="todo.form.loading">Chargement...</Trans></p>}
+                {state.error && <p className="error"> <Trans id="todo.form.error">Erreur : {state.error}</Trans></p>}
             </div>
         </form>
     );

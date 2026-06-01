@@ -15,14 +15,21 @@
     "lint:fix": "eslint src/ --fix",
     "lint:check": "eslint src/ --max-warnings 0",
     "check-all": "yarn run lint:check && yarn run format:check",
-    "fix-all": "yarn run lint:fix && yarn run format"
+    "fix-all": "yarn run lint:fix && yarn run format",
+    "extract": "lingui extract",
+    "compile": "lingui compile"
   },
   "dependencies": {
+    "@lingui/cli": "^6.1.0",
+    "@lingui/core": "^6.1.0",
+    "@lingui/react": "^6.1.0",
     "react": "^19.2.6",
     "react-dom": "^19.2.6"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@lingui/babel-plugin-lingui-macro": "^6.1.0",
+    "@lingui/vite-plugin": "^6.1.0",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.1",
