@@ -18,6 +18,32 @@ input[type="text"] {
   margin-right: 20px;
 }
 
+ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 2rem;
+}
+
+nav{
+  display: flex;
+  justify-content: center;
+}
+
+nav a{
+  display: block;
+  padding: 1rem 1rem;
+  text-decoration: none;
+  color: #000000;
+  font-size: 23px;
+}
+
+nav a:hover {
+  background-color: #000000;
+  color: white;
+}
+
 button {
   font-size: 16px;
   background-color: #999a9b;
