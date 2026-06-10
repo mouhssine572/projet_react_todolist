@@ -3,7 +3,7 @@ import { I18nProvider } from "@lingui/react";
 
 export async function activate(locale) {
   try {
-    const { messages } = await import(`./locales/${locale}/messages.js`);
+    const { messages } = await import(`./locales/${locale}/messages.mjs`);
     i18n.load(locale, messages);
     i18n.activate(locale);
   } catch (error) {

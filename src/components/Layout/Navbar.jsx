@@ -1,11 +1,12 @@
 import React, { useState, useRef, useEffect } from "react";
 import { ArchiveX, ChevronDown, ListCheck, Home } from "lucide-react";
-//import { msg } from "@lingui/macro";
 import "./Navbar.css";
-import { useLingui } from "@lingui/react";
+import { Trans } from "@lingui/react"; // On a juste besoin de Trans ici
 import { NavLink } from "react-router";
 import { PATHS } from "../../Paths";
 
+
+// 1. Les composants enfants utilisent <Trans> avec l'ID dynamique directement
 function RegularMenuItem({ item, handleKeyDown }) {
   return (
     <NavLink
@@ -16,7 +17,7 @@ function RegularMenuItem({ item, handleKeyDown }) {
       onKeyDown={(e) => handleKeyDown(e, item.id, false)}
     >
       <item.icon className="navbar-icon" />
-      {item.label}
+      <Trans id={item.labelId}>item.labelId</Trans>
     </NavLink>
   );
 }
@@ -43,7 +44,7 @@ function DropdownMenuItem({
         onMouseEnter={() => setActiveDropdown(item.id)}
       >
         <item.icon className="navbar-icon" />
-        {item.label}
+        <Trans id={item.labelId} />
         <ChevronDown
           className={`navbar-chevron ${activeDropdown === item.id ? "navbar-chevron--rotated" : ""}`}
         />
@@ -82,7 +83,7 @@ function DropDownMenu({ handleSubmenuKeyDown, setActiveDropdown, item }) {
               handleSubmenuKeyDown(e, item.id, item.children, index)
             }
           >
-            {child.label}
+            <Trans id={child.labelId} />
           </NavLink>
         ))}
       </div>
@@ -95,56 +96,38 @@ export default function Navbar() {
   const [activeDropdown, setActiveDropdown] = useState(null);
   const menubarRef = useRef(null);
   const mobileMenuRef = useRef(null);
-  const { _ } = useLingui();
-
-  // Configuration des éléments de navigation
 
   const navItems = [
     {
       ...PATHS.HOME,
       icon: Home,
-      label: _({ id: "Navbar.home", message: "Accueil" }),
+      labelId: "Navbar.home",
     },
     {
       ...PATHS.TODOS,
       icon: ListCheck,
-      label: _({ id: "Navbar.todos", message: "Tâches" }),
+      labelId: "Navbar.todos",
       children: [
         {
           ...PATHS.TODOS,
-          label: _({ id: "Navbar.todos.list", message: "Tâches" }),
+          labelId: "Navbar.todos.list",
         },
         {
           ...PATHS.ARCHIVES,
-          label: _({ id: "Navbar.archives", message: "Tâches archivées" }),
+          labelId: "Navbar.archives",
         },
       ],
     },
   ];
-  // ⚠️ À COMPLÉTER : Navigation clavier principale
+
   const handleKeyDown = (event, itemId, hasChildren = false) => {
-    // TODO: Implémentez la logique de navigation clavier
-    // Gérer : ArrowRight, ArrowLeft, ArrowDown, Enter, Space, Escape
-    console.log("TODO: Implémenter handleKeyDown", {
-      event,
-      itemId,
-      hasChildren,
-    });
+    console.log("TODO: Implémenter handleKeyDown", { event, itemId, hasChildren });
   };
 
-  // ⚠️ À COMPLÉTER : Navigation clavier dans les sous-menus
   const handleSubmenuKeyDown = (event, parentId, children, currentIndex) => {
-    // TODO: Implémentez la logique de navigation dans les sous-menus
-    // Gérer : ArrowDown, ArrowUp, ArrowLeft, Escape, Tab
-    console.log("TODO: Implémenter handleSubmenuKeyDown", {
-      event,
-      parentId,
-      children,
-      currentIndex,
-    });
+    console.log("TODO: Implémenter handleSubmenuKeyDown", { event, parentId, children, currentIndex });
   };
 
-  // Fermeture des menus au clic extérieur
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (menubarRef.current && !menubarRef.current.contains(event.target)) {
@@ -192,4 +175,3 @@ export default function Navbar() {
     </nav>
   );
 }
-

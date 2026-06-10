@@ -1,107 +1,127 @@
 msgid ""
 msgstr ""
-"POT-Creation-Date: 2026-06-01 10:40+0200
-"
-"MIME-Version: 1.0
-"
-"Content-Type: text/plain; charset=utf-8
-"
-"Content-Transfer-Encoding: 8bit
-"
-"X-Generator: @lingui/cli
-"
-"Language: en
-"
-"Project-Id-Version: 
-"
-"Report-Msgid-Bugs-To: 
-"
-"PO-Revision-Date: 
-"
-"Last-Translator: 
-"
-"Language-Team: 
-"
-"Plural-Forms: nplurals=2; plural=(n != 1);
-"
-
-
-#. js-lingui-explicit-id
-msgid "todo.form.placeholder"
-msgstr "Enter your next task..."
+"POT-Creation-Date: 2026-06-01 10:40+0200\n"
+": \n"
+"MIME-Version: 1.0\n"
+": \n"
+"Content-Type: text/plain; charset=utf-8\n"
+": \n"
+"Content-Transfer-Encoding: 8bit\n"
+": \n"
+"X-Generator: @lingui/cli\n"
+": \n"
+"Language: en\n"
+": \n"
+"Project-Id-Version: \n"
+": \n"
+"Report-Msgid-Bugs-To: \n"
+": \n"
+"PO-Revision-Date: \n"
+": \n"
+"Last-Translator: \n"
+": \n"
+"Language-Team: \n"
+": \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+": \n"
 
 #. js-lingui-explicit-id
-msgid "todo.form.add"
-msgstr "Add"
-
-#. js-lingui-explicit-id
-msgid "todo.form.filter.all"
-msgstr "All"
-
-#. js-lingui-explicit-id
-msgid "todo.form.filter.active"
-msgstr "Active"
-
-#. js-lingui-explicit-id
-msgid "todo.form.filter.completed"
-msgstr "Completed"
-
-#. js-lingui-explicit-id
-msgid "todo.form.loading"
-msgstr "Loading ..."
-
-#. js-lingui-explicit-id
-msgid "todo.form.error"
-msgstr "Error: {error}"
-
-#. js-lingui-explicit-id
-msgid "todo.item.delete"
-msgstr "Delete"
-
-#. js-lingui-explicit-id
-msgid "todo.app.title"
-msgstr "My Todo List"
-
-#. js-lingui-explicit-id
-msgid "todo.list.stats.completed"
-msgstr "tasks completed"
-
-#. js-lingui-explicit-id
-msgid "todo.list.stats.remaining"
-msgstr "remaining"
-
-#. js-lingui-explicit-id
-msgid "todo.list.noTasks"
-msgstr "No tasks to show"
-
-#. js-lingui-explicit-id
+#: src/App.jsx:16
 msgid "app.title"
 msgstr "My Todo List"
 
 #. js-lingui-explicit-id
-msgid "app.nav.home"
-msgstr "Home"
+#: src/components/TodoList/TodoForm.jsx:24
+msgid "todo.form.placeholder"
+msgstr "Enter your next task..."
 
 #. js-lingui-explicit-id
-msgid "app.nav.lists"
-msgstr "My Lists"
+#: src/components/TodoList/TodoForm.jsx:30
+msgid "todo.form.add"
+msgstr "Add"
 
 #. js-lingui-explicit-id
-msgid "app.nav.contact"
-msgstr "Contact"
+#: src/components/TodoList/TodoForm.jsx:35
+msgid "todo.form.filter.all"
+msgstr "All"
 
 #. js-lingui-explicit-id
+#: src/components/TodoList/TodoForm.jsx:38
+msgid "todo.form.filter.active"
+msgstr "Active"
+
+#. js-lingui-explicit-id
+#: src/components/TodoList/TodoForm.jsx:41
+msgid "todo.form.filter.completed"
+msgstr "Completed"
+
+#. js-lingui-explicit-id
+#: src/components/TodoList/TodoForm.jsx:46
+msgid "todo.form.loading"
+msgstr "Loading ..."
+
+#. js-lingui-explicit-id
+#: src/components/TodoList/TodoForm.jsx:47
+msgid "todo.form.error"
+msgstr "Error: {error}"
+
+#. js-lingui-explicit-id
+#: src/components/TodoList/TodoItem.jsx:58
+#: src/components/TodoList/TodoItem.jsx:60
+msgid "todo.item.delete"
+msgstr "Delete"
+
+#. js-lingui-explicit-id
+#: src/components/TodoList/TodoList.jsx:17
+msgid "todo.app.title"
+msgstr "My Todo List"
+
+#. js-lingui-explicit-id
+#: src/components/TodoList/TodoList.jsx:22
+msgid "todo.list.stats.completed"
+msgstr "tasks completed"
+
+#. js-lingui-explicit-id
+#: src/components/TodoList/TodoList.jsx:26
+msgid "todo.list.stats.remaining"
+msgstr "remaining"
+
+#. js-lingui-explicit-id
+#: src/components/TodoList/TodoList.jsx:44
+msgid "todo.list.noTasks"
+msgstr "No tasks to show"
+
+#. js-lingui-explicit-id
+#: src/components/Layout/Footer.jsx:7
 msgid "app.footer.copyright"
 msgstr "© 2026 Mouhssine Bairoune"
 
 #. js-lingui-explicit-id
+#: src/components/Layout/Header.jsx:11
+msgid "app.nav.home"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/components/Layout/Header.jsx:16
+msgid "app.nav.lists"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/components/Layout/Header.jsx:21
+msgid "app.nav.contact"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/components/ErrorPages/PageNotFound.jsx:9
 msgid "error.404.title"
 msgstr "404 - Page Not Found"
 
 #. js-lingui-explicit-id
-msgid "error.404.description"
-msgstr "The page you are looking for does not exist."
-
-#. js-lingui-explicit-id
+#: src/components/ErrorPages/PageNotFound.jsx:14
 msgid "error.404.alt"
 msgstr "Page Not Found"
+
+#. js-lingui-explicit-id
+#: src/components/ErrorPages/PageNotFound.jsx:19
+msgid "error.404.description"
+msgstr "The page you are looking for does not exist."
