@@ -26,16 +26,6 @@ msgstr ""
 ": \n"
 
 #. js-lingui-explicit-id
-#: src/components/ErrorPages/PageNotFinished.jsx:9
-msgid "error.503.service.unavailable"
-msgstr ""
-
-#. js-lingui-explicit-id
-#: src/components/ErrorPages/PageNotFinished.jsx:12
-msgid "error.503.description"
-msgstr ""
-
-#. js-lingui-explicit-id
 #: src/App.jsx:17
 msgid "app.title"
 msgstr "My Todo List"
@@ -119,6 +109,16 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/components/Layout/Header.jsx:21
 msgid "app.nav.contact"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/components/ErrorPages/PageNotFinished.jsx:9
+msgid "error.503.service.unavailable"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/components/ErrorPages/PageNotFinished.jsx:12
+msgid "error.503.description"
 msgstr ""
 
 #. js-lingui-explicit-id

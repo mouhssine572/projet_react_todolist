@@ -19,13 +19,14 @@ export default function TodoList() {
       <div className="stats">
         <p>
             {stats.completed}/{stats.total} 
-              <Trans id="todo.list.stats.completed">
-                tâches terminées
-              </Trans>
-              , {stats.active} 
-              <Trans id="todo.list.stats.remaining">
-                 restantes
-              </Trans>
+            {" "}
+            <Trans id="todo.list.stats.completed">
+              tâches terminées
+            </Trans>
+            , {stats.active} {" "}
+            <Trans id="todo.list.stats.remaining">
+                restantes
+            </Trans>
         </p>
       </div>
       <div className="todo-form-container">
