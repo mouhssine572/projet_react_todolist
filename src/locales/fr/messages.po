@@ -26,7 +26,17 @@ msgstr ""
 ": \n"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:16
+#: src/components/ErrorPages/PageNotFinished.jsx:9
+msgid "error.503.service.unavailable"
+msgstr "error.503.service.unavailable"
+
+#. js-lingui-explicit-id
+#: src/components/ErrorPages/PageNotFinished.jsx:12
+msgid "error.503.description"
+msgstr "Le service que vous recherchez est actuellement indisponible."
+
+#. js-lingui-explicit-id
+#: src/App.jsx:17
 msgid "app.title"
 msgstr "Ma Todo List"
 

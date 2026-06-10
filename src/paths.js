@@ -7,4 +7,8 @@ export const PATHS = {
     id: "home",
     href: "/home",
   },
+  ARCHIVES: {
+    id: "archives",
+    href: "/archives",
+  },
 };

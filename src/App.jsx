@@ -6,6 +6,7 @@ import Footer from "./components/Layout/Footer";
 import "./App.css";
 import { Routes, Route, Navigate } from "react-router";
 import { PATHS } from "./paths";
+import PageNotFinished from "./components/ErrorPages/PageNotFinished";
 import PageNotFound from "./components/ErrorPages/PageNotFound";
 import { i18n } from "./i18n";
 import LangSelector from "./components/Layout/LangSelector";  
@@ -21,9 +22,10 @@ function App() {
       <Navbar />
       <LangSelector />
       <Routes>
-        <Route path={PATHS.TODOS.href} element={<TodoList />} />
-        {/* Redirection de la racine vers /todos */}
-        <Route path="/" element={<Navigate to={PATHS.TODOS.href} replace />} />
+        <Route path={PATHS.HOME.href} element={<TodoList />} />
+        <Route path={PATHS.TODOS.href} element={<PageNotFinished />} />
+        {/* Redirection de la racine vers home */}
+        <Route path="/" element={<Navigate to={PATHS.HOME.href} replace />} />
         {/*Route pour les pages non trouvées*/}
         <Route path="*" element={<PageNotFound />} />
       </Routes>

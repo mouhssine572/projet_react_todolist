@@ -1,12 +1,11 @@
 import React, { useState, useRef, useEffect } from "react";
 import { ArchiveX, ChevronDown, ListCheck, Home } from "lucide-react";
 import "./Navbar.css";
-import { Trans } from "@lingui/react"; // On a juste besoin de Trans ici
+import { Trans } from "@lingui/react";
 import { NavLink } from "react-router";
 import { PATHS } from "../../Paths";
 
 
-// 1. Les composants enfants utilisent <Trans> avec l'ID dynamique directement
 function RegularMenuItem({ item, handleKeyDown }) {
   return (
     <NavLink
@@ -17,7 +16,7 @@ function RegularMenuItem({ item, handleKeyDown }) {
       onKeyDown={(e) => handleKeyDown(e, item.id, false)}
     >
       <item.icon className="navbar-icon" />
-      <Trans id={item.labelId}>item.labelId</Trans>
+      <Trans id={item.labelId} />
     </NavLink>
   );
 }
