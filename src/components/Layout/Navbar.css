@@ -1,0 +1,131 @@
+
+.navbar {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+  padding: 0 1.5rem;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.navbar-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  height: 64px;
+}
+
+.navbar-menubar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem; 
+  height: 100%;
+}
+
+
+.navbar-item {
+  position: relative; 
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+
+.navbar-link, 
+.navbar-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  color: #4a5568;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  background: none;
+  border: none;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  height: 40px;
+}
+
+.navbar-link:hover, 
+.navbar-button:hover,
+.navbar-link:focus-visible,
+.navbar-button:focus-visible {
+  background-color: #f7fafc;
+  color: #1a202c;
+  outline: none;
+}
+
+.navbar-link.active {
+  color: #3182ce;
+  background-color: #ebf8ff;
+}
+
+.navbar-icon {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2;
+}
+
+.navbar-chevron {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.2s ease;
+  margin-left: 0.25rem;
+}
+
+.navbar-chevron--rotated {
+  transform: rotate(180deg);
+  color: #3182ce;
+}
+
+.navbar-dropdown {
+  position: absolute;
+  top: 100%; 
+  left: 0;
+  z-index: 50;
+  min-width: 200px;
+  padding-top: 0.5rem;
+  animation: fadeIn 0.15s ease-out;
+}
+
+.navbar-dropdown-content {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  padding: 0.375rem;
+}
+
+.navbar-dropdown-item {
+  display: block;
+  padding: 0.625rem 0.875rem;
+  color: #4a5568;
+  font-size: 0.9rem;
+  text-decoration: none;
+  border-radius: 0.375rem;
+  transition: all 0.15s ease;
+}
+
+.navbar-dropdown-item:hover,
+.navbar-dropdown-item:focus-visible {
+  background-color: #f7fafc;
+  color: #3182ce;
+  outline: none;
+}
+
+.navbar-dropdown-item.active {
+  font-weight: 600;
+  color: #2b6cb0;
+  background-color: #ebf8ff;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}

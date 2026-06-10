@@ -9,6 +9,7 @@ import { PATHS } from "./paths";
 import PageNotFound from "./components/ErrorPages/PageNotFound";
 import { i18n } from "./i18n";
 import LangSelector from "./components/Layout/LangSelector";  
+import Navbar from "./components/Layout/Navbar";
 
 function App() {
   useEffect(() => {
@@ -17,7 +18,7 @@ function App() {
 
   return (
     <TodoProvider>
-      <Header />
+      <Navbar />
       <LangSelector />
       <Routes>
         <Route path={PATHS.TODOS.href} element={<TodoList />} />
