@@ -90,7 +90,7 @@ export const TodoProvider = ({ children }) => {
         if(toggledTodo){
           await updateTodoAPI(id, { completed: !toggledTodo.completed }); // Appel à l'API pour mettre à jour le todo
         } else {
-          throw new Error("Todo non trouvé");
+          throw new Error("Todo not found");
         }
       }catch(err){
         dispatch({ type: TODO_ACTIONS.SET_ERROR, payload: err.message }); // En cas d'erreur, on stocke le message d'erreur

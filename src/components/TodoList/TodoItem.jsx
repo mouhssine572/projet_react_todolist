@@ -1,4 +1,6 @@
 import { useTodoContext } from "../../contexts/TodoContext";
+import { Trans } from "@lingui/react";
+import { i18n } from "../../i18n";
 import React , { useState } from "react";
 
 export default function TodoItem({ todo }) {
@@ -50,8 +52,12 @@ export default function TodoItem({ todo }) {
       )}
 
       <div className="todo-actions-supprimer">
-        <button type="button" onClick={() => actions.deleteTodo(todo.id)}>
-            X
+        <button
+          type="button"
+          onClick={() => actions.deleteTodo(todo.id)}
+          aria-label={i18n._("todo.item.delete")}
+        >
+          <Trans id="todo.item.delete">Delete</Trans>
         </button>
       </div>
     </div>

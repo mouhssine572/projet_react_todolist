@@ -1,13 +1,12 @@
-import { Trans } from "@lingui/react";
-import { i18n } from "../../i18n";
+import { Trans, useLingui } from "@lingui/react";
 import { useTodoContext } from "../../contexts/TodoContext";
 
 import { useState } from "react";
 
 export default function TodoForm() {
-
-    const { state, actions } = useTodoContext();
-    const [taskText, setTaskText] = useState("");
+  const { i18n } = useLingui();
+  const { state, actions } = useTodoContext();
+  const [taskText, setTaskText] = useState("");
 
     const handleSubmit = (event) => {
         event.preventDefault();
@@ -45,7 +44,7 @@ export default function TodoForm() {
 
             <div className="form-status">
                 {state.isLoading && <p> <Trans id="todo.form.loading">Chargement...</Trans></p>}
-                {state.error && <p className="error"> <Trans id="todo.form.error">Erreur : {state.error}</Trans></p>}
+                {state.error && <p className="error">{i18n._("todo.form.error", { error: state.error })}</p>}
             </div>
         </form>
     );

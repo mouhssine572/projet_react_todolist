@@ -20,7 +20,7 @@ export default function TodoList() {
         <p>
             {stats.completed}/{stats.total} 
               <Trans id="todo.list.stats.completed">
-                 tâches terminées
+                tâches terminées
               </Trans>
               , {stats.active} 
               <Trans id="todo.list.stats.remaining">
