@@ -1,12 +1,12 @@
 export const TODO_ACTIONS = {
-  ADD: "ADD",
-  UPDATE: "UPDATE",
-  DELETE: "DELETE",
-  TOGGLE: "TOGGLE",
-  START_EDIT: "START_EDIT",
-  CANCEL_EDIT: "CANCEL_EDIT",
-  SET_TODOS: "SET_TODOS",
-  SET_FILTER: "SET_FILTER",
+  ADD: "ADD",   // Pour ajouter une nouvelle tâche
+  UPDATE: "UPDATE", // Pour mettre à jour le texte d'une tâche existante
+  DELETE: "DELETE", // Pour supprimer une tâche
+  TOGGLE: "TOGGLE", // Pour basculer l'état de complétion d'une tâche
+  START_EDIT: "START_EDIT", // Pour commencer à éditer une tâche
+  CANCEL_EDIT: "CANCEL_EDIT", // Pour annuler l'édition d'une tâche
+  SET_TODOS: "SET_TODOS",   // Pour définir la liste complète des tâches 
+  SET_FILTER: "SET_FILTER",   // Pour définir le filtre actuel (all, active, completed)
   SET_LOADING: "SET_LOADING", // Pour gérer l'état de chargement lors de la récupération des todos depuis une API
   SET_ERROR: "SET_ERROR", // Pour gérer les erreurs lors de la récupération des todos depuis une API
 };
