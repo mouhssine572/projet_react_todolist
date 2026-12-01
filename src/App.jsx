@@ -3,6 +3,7 @@ import { Routes, Route, Navigate } from "react-router";
 import { useLingui } from "@lingui/react";
 import { TodoProvider } from "./contexts/TodoProvider";
 import TodoList from "./components/TodoList/TodoList";
+import Home from "./components/Home/Home";
 import Footer from "./components/Layout/Footer";
 import LangSelector from "./components/Layout/LangSelector";
 import Navbar from "./components/Layout/Navbar";
@@ -24,8 +25,8 @@ function App() {
       <Navbar />
       <LangSelector />
       <Routes>
-        <Route path={PATHS.HOME.href} element={<TodoList />} />
-        <Route path={PATHS.TODOS.href} element={<PageNotFinished />} />
+        <Route path={PATHS.HOME.href} element={<Home />} />
+        <Route path={PATHS.TODOS.href} element={<TodoList />} />
         <Route path={PATHS.ARCHIVES.href} element={<PageNotFinished />} />
         {/* Redirection de la racine vers home */}
         <Route path="/" element={<Navigate to={PATHS.HOME.href} replace />} />

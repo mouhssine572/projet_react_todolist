@@ -26,7 +26,7 @@ msgstr ""
 ": \n"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:19
+#: src/App.jsx:20
 msgid "app.title"
 msgstr "Ma Todo List"
 
@@ -46,38 +46,48 @@ msgid "todo.form.filter.completed"
 msgstr "Terminés"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoForm.jsx:34
-#: src/components/TodoList/TodoForm.jsx:35
+#: src/components/TodoList/TodoForm.jsx:36
+#: src/components/TodoList/TodoForm.jsx:37
 msgid "todo.form.placeholder"
 msgstr "Entrez votre prochaine tâche ..."
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoForm.jsx:41
+#: src/components/TodoList/TodoForm.jsx:43
 msgid "todo.form.add"
 msgstr "Ajouter"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoForm.jsx:63
+#: src/components/TodoList/TodoForm.jsx:47
+msgid "todo.form.dueDate"
+msgstr "Échéance (facultatif)"
+
+#. js-lingui-explicit-id
+#: src/components/TodoList/TodoForm.jsx:74
 msgid "todo.form.loading"
 msgstr "Chargement..."
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoForm.jsx:68
+#: src/components/TodoList/TodoForm.jsx:79
 msgid "todo.form.error"
 msgstr "Erreur : {error}"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoItem.jsx:70
+#: src/components/TodoList/TodoItem.jsx:73
 msgid "todo.item.edit"
 msgstr "Modifier la tâche"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoItem.jsx:78
+#: src/components/TodoList/TodoItem.jsx:81
 msgid "todo.item.editHint"
 msgstr "Double-cliquez ou appuyez sur Entrée pour modifier"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoItem.jsx:86
+#: src/components/TodoList/TodoItem.jsx:90
+msgid "todo.item.overdue"
+msgstr "En retard"
+
+#. js-lingui-explicit-id
+#: src/components/TodoList/TodoItem.jsx:98
 msgid "todo.item.delete"
 msgstr "Supprimer"
 
@@ -125,6 +135,41 @@ msgstr "Liste des tâches"
 #: src/components/Layout/Navbar.jsx:113
 msgid "Navbar.archives"
 msgstr "Archives"
+
+#. js-lingui-explicit-id
+#: src/components/Home/DayStats.jsx:13
+msgid "home.stats.today"
+msgstr "Aujourd'hui"
+
+#. js-lingui-explicit-id
+#: src/components/Home/DayStats.jsx:21
+msgid "home.stats.empty"
+msgstr "Aucune tâche prévue ce jour."
+
+#. js-lingui-explicit-id
+#: src/components/Home/DayStats.jsx:27
+msgid "home.stats.total"
+msgstr "Tâches"
+
+#. js-lingui-explicit-id
+#: src/components/Home/DayStats.jsx:33
+msgid "home.stats.completed"
+msgstr "Réalisées"
+
+#. js-lingui-explicit-id
+#: src/components/Home/DayStats.jsx:39
+msgid "home.stats.remaining"
+msgstr "Restantes"
+
+#. js-lingui-explicit-id
+#: src/components/Home/Home.jsx:19
+msgid "home.title"
+msgstr "Bienvenue"
+
+#. js-lingui-explicit-id
+#: src/components/Home/Home.jsx:29
+msgid "home.seeTodos"
+msgstr "Voir toutes mes tâches"
 
 #. js-lingui-explicit-id
 #: src/components/ErrorPages/PageNotFinished.jsx:7

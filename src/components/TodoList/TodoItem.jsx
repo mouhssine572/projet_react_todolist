@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Trans, useLingui } from "@lingui/react";
 import { useTodoContext } from "../../contexts/TodoContext";
+import { formatDateKey, todayKey } from "../../utils/date";
 
 export default function TodoItem({ todo }) {
   const { i18n } = useLingui();
@@ -10,6 +11,8 @@ export default function TodoItem({ todo }) {
   // et n'est jamais enregistré avec la tâche.
   const [isEditing, setIsEditing] = useState(false);
   const [editText, setEditText] = useState(todo.text);
+  const isOverdue =
+    !todo.completed && todo.dueDate && todo.dueDate < todayKey();
 
   const startEdit = () => {
     setEditText(todo.text);
@@ -79,6 +82,15 @@ export default function TodoItem({ todo }) {
         >
           {todo.text}
         </p>
+      )}
+
+      {todo.dueDate && (
+        <span
+          className={`todo-due-date ${isOverdue ? "overdue" : ""}`}
+          title={isOverdue ? i18n._("todo.item.overdue") : undefined}
+        >
+          {formatDateKey(todo.dueDate, i18n.locale)}
+        </span>
       )}
 
       <div className="todo-actions-supprimer">

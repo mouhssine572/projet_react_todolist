@@ -33,6 +33,20 @@ describe("TodoList", () => {
     expect(await screen.findByText("Réviser React")).toBeInTheDocument();
   });
 
+  it("ajoute une tâche avec une date d'échéance", async () => {
+    const user = userEvent.setup();
+    renderTodoList();
+    await user.type(
+      screen.getByLabelText("Échéance (facultatif)"),
+      "2030-05-14",
+    );
+    await addTodo(user, "Rendre le rapport");
+
+    expect(screen.getByText("14 mai 2030")).toBeInTheDocument();
+    const [saved] = JSON.parse(localStorage.getItem("todolist.todos"));
+    expect(saved.dueDate).toBe("2030-05-14");
+  });
+
   it("coche, modifie puis supprime une tâche ajoutée", async () => {
     const user = userEvent.setup();
     renderTodoList();

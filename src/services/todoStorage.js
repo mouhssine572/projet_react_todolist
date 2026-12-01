@@ -25,11 +25,13 @@ export async function fetchTodos() {
   return readAll();
 }
 
-export async function createTodo(text) {
+// dueDate : "AAAA-MM-JJ" ou null si la tâche n'a pas d'échéance
+export async function createTodo(text, dueDate = null) {
   const todo = {
     id: crypto.randomUUID(),
     text,
     completed: false,
+    dueDate,
     createdAt: new Date().toISOString(),
   };
   writeAll([...readAll(), todo]);

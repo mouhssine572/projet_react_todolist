@@ -42,10 +42,10 @@ export function TodoProvider({ children }) {
   };
 
   const actions = {
-    addTodo: (text) =>
+    addTodo: (text, dueDate = null) =>
       runOptimistic(null, async () => {
         // L'id est généré par le stockage : on attend sa réponse avant d'afficher.
-        const todo = await todoStorage.createTodo(text);
+        const todo = await todoStorage.createTodo(text, dueDate);
         dispatch({ type: TODO_ACTIONS.ADD, payload: todo });
       }),
 
@@ -93,6 +93,21 @@ export function TodoProvider({ children }) {
       const completed = state.todos.filter((todo) => todo.completed).length;
       return { total, completed, active: total - completed };
     },
+
+    // Statistiques des tâches dont l'échéance tombe le jour donné ("AAAA-MM-JJ")
+    getStatsForDate: (dateKey) => {
+      const todos = state.todos.filter((todo) => todo.dueDate === dateKey);
+      const completed = todos.filter((todo) => todo.completed).length;
+      return {
+        total: todos.length,
+        completed,
+        active: todos.length - completed,
+      };
+    },
+
+    // Ensemble des jours qui ont au moins une tâche, pour le calendrier
+    getDueDates: () =>
+      new Set(state.todos.map((todo) => todo.dueDate).filter(Boolean)),
   };
 
   return (

@@ -1,0 +1,63 @@
+.home {
+  padding: 0 25px;
+}
+
+.home-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+.home-summary {
+  flex: 1 1 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.day-stats {
+  border: 1px solid #000000;
+  padding: 25px;
+}
+
+.day-stats h2 {
+  margin: 0 0 16px;
+  font-size: 22px;
+  text-transform: capitalize;
+}
+
+.day-stats-grid {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+}
+
+.day-stats-grid div {
+  flex: 1;
+  text-align: center;
+  background: #f2f2f2;
+  border-radius: 8px;
+  padding: 12px 8px;
+}
+
+.day-stats-grid dt {
+  font-size: 14px;
+  color: #555555;
+}
+
+.day-stats-grid dd {
+  margin: 4px 0 0;
+  font-size: 32px;
+  font-weight: 700;
+  color: #000000;
+}
+
+.day-stats-empty {
+  margin: 0;
+}
+
+.home-link {
+  color: #000000;
+  font-weight: 600;
+}

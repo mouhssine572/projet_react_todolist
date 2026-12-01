@@ -18,13 +18,15 @@ export default function TodoForm() {
   const { i18n } = useLingui();
   const { state, actions } = useTodoContext();
   const [taskText, setTaskText] = useState("");
+  const [dueDate, setDueDate] = useState(""); // "" = pas d'échéance
 
   const handleSubmit = (event) => {
     event.preventDefault();
     const trimmedText = taskText.trim();
     if (!trimmedText) return;
-    actions.addTodo(trimmedText);
+    actions.addTodo(trimmedText, dueDate || null);
     setTaskText("");
+    setDueDate("");
   };
 
   return (
@@ -40,6 +42,15 @@ export default function TodoForm() {
       <button type="submit">
         <Trans id="todo.form.add">Ajouter</Trans>
       </button>
+
+      <label className="due-date-field">
+        <Trans id="todo.form.dueDate">Échéance (facultatif)</Trans>
+        <input
+          type="date"
+          value={dueDate}
+          onChange={(event) => setDueDate(event.target.value)}
+        />
+      </label>
 
       <div className="filter-buttons">
         {FILTERS.map(({ value, label }) => (

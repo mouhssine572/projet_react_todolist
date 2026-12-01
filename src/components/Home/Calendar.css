@@ -1,0 +1,82 @@
+.calendar-wrapper {
+  display: flex;
+  justify-content: flex-start;
+  padding: 0;
+}
+
+.custom-calendar {
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  padding: 12px;
+  background: #000000;
+}
+
+.custom-calendar .react-calendar__navigation button {
+  color: #f6f6f6;
+  font-weight: 600;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 8px;
+  appearance: none;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.custom-calendar .react-calendar__navigation button:hover {
+  background: #fffefe;
+  color: #000000;
+}
+
+.custom-calendar .react-calendar__navigation button:focus,
+.custom-calendar .react-calendar__navigation button:active {
+  background: transparent;
+  color: #f6f6f6;
+  outline: none;
+  box-shadow: none;
+}
+
+.custom-calendar .react-calendar__month-view__days__day--weekend {
+  color: #ea0808;
+  font-weight: bold;
+}
+.custom-calendar .react-calendar__month-view__weekdays__weekday {
+  color: #e5e4f5;
+  font-weight: 600;
+}
+
+.custom-calendar .react-calendar__tile--active {
+  background: #211af4;
+  color: rgb(250, 250, 250);
+  border-radius: 8px;
+}
+
+.custom-calendar .react-calendar__tile:hover {
+  background: #ffffff;
+  color: #000000;
+  border-radius: 8px;
+}
+
+.custom-calendar .react-calendar__tile--now {
+  background: #ff4d4f;
+  color: white;
+  border-radius: 8px;
+}
+/* Point sous les jours qui ont au moins une tâche */
+.custom-calendar .react-calendar__tile {
+  position: relative;
+}
+
+.calendar-dot {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background: currentColor;
+}

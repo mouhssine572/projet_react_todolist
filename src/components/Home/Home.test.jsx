@@ -1,0 +1,55 @@
+import { describe, it, expect, beforeAll } from "vitest";
+import { render, screen, within } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
+import { i18n, I18nProvider, activate } from "../../i18n";
+import { TodoProvider } from "../../contexts/TodoProvider";
+import { toDateKey } from "../../utils/date";
+import Home from "./Home";
+
+const today = toDateKey(new Date());
+const tomorrow = toDateKey(new Date(Date.now() + 24 * 60 * 60 * 1000));
+
+function renderHome(todos) {
+  localStorage.setItem("todolist.todos", JSON.stringify(todos));
+  return render(
+    <MemoryRouter>
+      <I18nProvider i18n={i18n}>
+        <TodoProvider>
+          <Home />
+        </TodoProvider>
+      </I18nProvider>
+    </MemoryRouter>,
+  );
+}
+
+const statValue = (card, label) =>
+  within(card).getByText(label).closest("div").querySelector("dd").textContent;
+
+describe("Home", () => {
+  beforeAll(() => activate("fr"));
+
+  it("compte les tâches du jour, réalisées et restantes", async () => {
+    renderHome([
+      { id: "1", text: "A", completed: true, dueDate: today },
+      { id: "2", text: "B", completed: false, dueDate: today },
+      { id: "3", text: "C", completed: false, dueDate: today },
+      { id: "4", text: "Demain", completed: false, dueDate: tomorrow },
+      { id: "5", text: "Sans date", completed: false, dueDate: null },
+    ]);
+
+    const card = await screen.findByRole("region", { name: "Aujourd'hui" });
+    expect(await within(card).findByText("3")).toBeInTheDocument();
+    expect(statValue(card, "Tâches")).toBe("3");
+    expect(statValue(card, "Réalisées")).toBe("1");
+    expect(statValue(card, "Restantes")).toBe("2");
+  });
+
+  it("indique quand aucune tâche n'est prévue aujourd'hui", async () => {
+    renderHome([
+      { id: "1", text: "Demain", completed: false, dueDate: tomorrow },
+    ]);
+    expect(
+      await screen.findByText("Aucune tâche prévue ce jour."),
+    ).toBeInTheDocument();
+  });
+});
