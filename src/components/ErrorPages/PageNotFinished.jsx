@@ -6,7 +6,9 @@ export default function PageNotFinished() {
   return (
     <div className="page-not-finished">
       <h1>
-        <Trans id="error.503.service.unavailable">503 - Service indisponible</Trans>
+        <Trans id="error.503.service.unavailable">
+          503 - Service indisponible
+        </Trans>
       </h1>
       <p>
         <Trans id="error.503.description">

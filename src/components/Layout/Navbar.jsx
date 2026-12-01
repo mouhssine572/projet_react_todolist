@@ -5,7 +5,6 @@ import { Trans } from "@lingui/react";
 import { NavLink } from "react-router";
 import { PATHS } from "../../Paths";
 
-
 function RegularMenuItem({ item, handleKeyDown }) {
   return (
     <NavLink
@@ -124,13 +123,12 @@ export default function Navbar() {
     const currentIndex = items.findIndex((item) => item.id === itemId);
 
     switch (event.key) {
-
       case "ArrowRight": {
-
         event.preventDefault();
         // Navigation vers l’élément suivant
 
-        const nextIndex = currentIndex < navItems.length - 1 ? currentIndex + 1 : 0;
+        const nextIndex =
+          currentIndex < navItems.length - 1 ? currentIndex + 1 : 0;
         const nextItem = menubarRef.current?.querySelector(
           `[data-item-id="${navItems[nextIndex].id}"]`,
         );
@@ -140,11 +138,11 @@ export default function Navbar() {
       }
 
       case "ArrowLeft": {
-
         event.preventDefault();
         // Navigation vers l’élément précédent
 
-        const nextIndex = currentIndex > 0 ? currentIndex - 1 : navItems.length - 1;
+        const nextIndex =
+          currentIndex > 0 ? currentIndex - 1 : navItems.length - 1;
         const nextItem = menubarRef.current?.querySelector(
           `[data-item-id="${navItems[nextIndex].id}"]`,
         );
@@ -169,9 +167,7 @@ export default function Navbar() {
         break;
       }
 
-      case "Enter":{
-
-
+      case "Enter": {
         if (hasChildren) {
           event.preventDefault();
           if (activeDropdown === itemId) {
@@ -197,45 +193,44 @@ export default function Navbar() {
         break;
       }
 
-      case "Escape":{
+      case "Escape": {
         event.preventDefault();
         // Fermer tous les dropdowns
         setActiveDropdown(null);
         break;
       }
-  }
+    }
   };
 
   const handleSubmenuKeyDown = (event, parentId, children, currentIndex) => {
     const items = navItems;
 
     switch (event.key) {
-
       case "ArrowDown": {
-
         event.preventDefault();
         // Navigation vers l’élément suivant
 
-        const nextIndex = currentIndex < children.length - 1 ? currentIndex + 1 : 0;
+        const nextIndex =
+          currentIndex < children.length - 1 ? currentIndex + 1 : 0;
         const nextItem = document.querySelector(
           `[data-submenu="${parentId}"] [data-submenu-index="${nextIndex}"]`,
         );
         nextItem?.focus();
-        
+
         break;
       }
 
       case "ArrowUp": {
-
         event.preventDefault();
         // Navigation vers l’élément précédent
 
-        const nextIndex = currentIndex > 0 ? currentIndex - 1 : children.length - 1;
+        const nextIndex =
+          currentIndex > 0 ? currentIndex - 1 : children.length - 1;
         const nextItem = document.querySelector(
           `[data-submenu="${parentId}"] [data-submenu-index="${nextIndex}"]`,
         );
         nextItem?.focus();
-        
+
         break;
       }
 
@@ -245,28 +240,32 @@ export default function Navbar() {
         // Fermer tous les dropdowns
         setActiveDropdown(null);
 
-        parentId && menubarRef.current?.querySelector(`[data-item-id="${parentId}"]`)?.focus();
+        parentId &&
+          menubarRef.current
+            ?.querySelector(`[data-item-id="${parentId}"]`)
+            ?.focus();
 
         break;
-
       }
 
-      case "Escape":{
+      case "Escape": {
         event.preventDefault();
 
         setActiveDropdown(null);
 
-        parentId && menubarRef.current?.querySelector(`[data-item-id="${parentId}"]`)?.focus();
+        parentId &&
+          menubarRef.current
+            ?.querySelector(`[data-item-id="${parentId}"]`)
+            ?.focus();
         break;
       }
 
-      case " ":{
+      case " ": {
         setActiveDropdown(null);
 
-
         break;
       }
-  }
+    }
   };
 
   useEffect(() => {

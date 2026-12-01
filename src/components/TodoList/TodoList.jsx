@@ -1,11 +1,9 @@
-
 import { useTodoContext } from "../../contexts/TodoContext";
 import TodoItem from "./TodoItem";
 import TodoForm from "./TodoForm";
-import { Trans } from '@lingui/react';
+import { Trans } from "@lingui/react";
 
 export default function TodoList() {
-  
   const { selectors } = useTodoContext();
 
   const todos = selectors.getTodos();
@@ -18,22 +16,15 @@ export default function TodoList() {
       </h1>
       <div className="stats">
         <p>
-            {stats.completed}/{stats.total} 
-            {" "}
-            <Trans id="todo.list.stats.completed">
-              tâches terminées
-            </Trans>
-            , {stats.active} {" "}
-            <Trans id="todo.list.stats.remaining">
-                restantes
-            </Trans>
+          {stats.completed}/{stats.total}{" "}
+          <Trans id="todo.list.stats.completed">tâches terminées</Trans>,{" "}
+          {stats.active} <Trans id="todo.list.stats.remaining">restantes</Trans>
         </p>
       </div>
       <div className="todo-form-container">
-        <TodoForm/>
+        <TodoForm />
       </div>
-      
-      
+
       {todos.length > 0 ? (
         <div className="todo-list">
           {todos.map((todo) => (

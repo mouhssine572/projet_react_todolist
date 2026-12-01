@@ -9,7 +9,7 @@ import { PATHS } from "./paths";
 import PageNotFinished from "./components/ErrorPages/PageNotFinished";
 import PageNotFound from "./components/ErrorPages/PageNotFound";
 import { i18n } from "./i18n";
-import LangSelector from "./components/Layout/LangSelector";  
+import LangSelector from "./components/Layout/LangSelector";
 import Navbar from "./components/Layout/Navbar";
 
 function App() {
