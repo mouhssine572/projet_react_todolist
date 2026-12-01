@@ -15,9 +15,8 @@ export default defineConfig([
   // 2. Configuration pour les fichiers JavaScript et React (JSX)
   {
     files: ["**/*.{js,jsx,mjs,cjs}"],
+    // Les plugins react-hooks et react-refresh sont déjà déclarés par leurs configs dans "extends"
     plugins: {
-      "react-hooks": reactHooks,
-      "react-refresh": reactRefresh,
       prettier: prettierPlugin,
     },
     extends: [

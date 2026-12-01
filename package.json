@@ -29,9 +29,10 @@
     "react-router": "^7.17.0"
   },
   "devDependencies": {
+    "@eslint/css": "^2.0.1",
     "@eslint/js": "^10.0.1",
+    "@eslint/json": "^2.1.1",
     "@lingui/babel-plugin-lingui-macro": "^6.1.0",
-    "@lingui/macro": "^5.9.5",
     "@lingui/vite-plugin": "^6.1.0",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
