@@ -26,11 +26,6 @@ msgstr ""
 ": \n"
 
 #. js-lingui-explicit-id
-#: src/components/Home/DemoDataControls.jsx:41
-msgid "demo.introWithData"
-msgstr "Envie de voir toutes les fonctionnalités ? Chargez des exemples : ils s'ajoutent à vos tâches et se retirent en un clic."
-
-#. js-lingui-explicit-id
 #: src/App.jsx:23
 msgid "app.title"
 msgstr "Ma Todo List"
@@ -353,16 +348,6 @@ msgid "Navbar.archives"
 msgstr "Archives"
 
 #. js-lingui-explicit-id
-#: src/components/Home/DayProgress.jsx:17
-msgid "home.day.remaining"
-msgstr "Il reste {percent} % de la journée ({hours} h {minutes})"
-
-#. js-lingui-explicit-id
-#: src/components/Home/DayProgress.jsx:33
-msgid "home.day.title"
-msgstr "Temps restant aujourd'hui"
-
-#. js-lingui-explicit-id
 #: src/components/Home/DayStats.jsx:13
 msgid "home.stats.today"
 msgstr "Aujourd'hui"
@@ -403,6 +388,11 @@ msgid "demo.intro"
 msgstr "Votre liste est vide. Chargez des exemples pour découvrir le planning, les listes, les priorités et les archives."
 
 #. js-lingui-explicit-id
+#: src/components/Home/DemoDataControls.jsx:41
+msgid "demo.introWithData"
+msgstr "Envie de voir toutes les fonctionnalités ? Chargez des exemples : ils s'ajoutent à vos tâches et se retirent en un clic."
+
+#. js-lingui-explicit-id
 #: src/components/Home/DemoDataControls.jsx:49
 msgid "demo.load"
 msgstr "Charger des exemples"
@@ -416,6 +406,46 @@ msgstr "Bienvenue"
 #: src/components/Home/Home.jsx:35
 msgid "home.seeTodos"
 msgstr "Voir toutes mes tâches"
+
+#. js-lingui-explicit-id
+#: src/components/Home/TimeProgress.jsx:11
+msgid "home.time.day"
+msgstr "Journée"
+
+#. js-lingui-explicit-id
+#: src/components/Home/TimeProgress.jsx:13
+msgid "home.time.week"
+msgstr "Semaine"
+
+#. js-lingui-explicit-id
+#: src/components/Home/TimeProgress.jsx:15
+msgid "home.time.month"
+msgstr "Mois"
+
+#. js-lingui-explicit-id
+#: src/components/Home/TimeProgress.jsx:17
+msgid "home.time.year"
+msgstr "Année"
+
+#. js-lingui-explicit-id
+#: src/components/Home/TimeProgress.jsx:25
+msgid "home.time.remainingHours"
+msgstr "{percent} % · {hours} h {minutes}"
+
+#. js-lingui-explicit-id
+#: src/components/Home/TimeProgress.jsx:32
+msgid "home.time.remainingDays"
+msgstr "{percent} % · {days, plural, one {# jour} other {# jours}}"
+
+#. js-lingui-explicit-id
+#: src/components/Home/TimeProgress.jsx:34
+msgid "home.time.remainingDaysHours"
+msgstr "{percent} % · {days} j {hours} h"
+
+#. js-lingui-explicit-id
+#: src/components/Home/TimeProgress.jsx:58
+msgid "home.time.title"
+msgstr "Temps restant"
 
 #. js-lingui-explicit-id
 #: src/components/ErrorPages/PageNotFound.jsx:9

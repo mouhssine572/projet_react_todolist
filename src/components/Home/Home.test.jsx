@@ -61,16 +61,32 @@ describe("Home", () => {
     ).toBeInTheDocument();
   });
 
-  it("affiche la part de la journée restante", async () => {
+  it("affiche le temps restant de la journée, la semaine, le mois et l'année", async () => {
     renderHome([]);
-    const bar = await screen.findByRole("progressbar", {
-      name: "Temps restant aujourd'hui",
+    const section = await screen.findByRole("region", {
+      name: "Temps restant",
     });
-    const percent = Number(bar.getAttribute("aria-valuenow"));
-    expect(percent).toBeGreaterThanOrEqual(0);
-    expect(percent).toBeLessThanOrEqual(100);
-    expect(
-      screen.getByText(/^Il reste \d+ % de la journée/),
-    ).toBeInTheDocument();
+
+    const bars = within(section).getAllByRole("progressbar");
+    expect(bars.map((bar) => bar.getAttribute("aria-label"))).toEqual([
+      "Journée",
+      "Semaine",
+      "Mois",
+      "Année",
+    ]);
+    for (const bar of bars) {
+      const percent = Number(bar.getAttribute("aria-valuenow"));
+      expect(percent).toBeGreaterThanOrEqual(0);
+      expect(percent).toBeLessThanOrEqual(100);
+    }
+
+    // Chaque période a son unité : heures, jours + heures, ou jours
+    const [day, week, month, year] = bars.map((bar) =>
+      bar.getAttribute("aria-valuetext"),
+    );
+    expect(day).toMatch(/^\d+ % · \d+ h \d{2}$/);
+    expect(week).toMatch(/^\d+ % · \d+ j \d+ h$/);
+    expect(month).toMatch(/^\d+ % · \d+ j \d+ h$/);
+    expect(year).toMatch(/^\d+ % · \d+ jours?$/);
   });
 });

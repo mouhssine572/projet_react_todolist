@@ -62,28 +62,62 @@
   font-weight: 600;
 }
 
-.day-progress {
+.time-progress {
+  max-width: 760px;
   margin-bottom: 30px;
+  padding: 20px 25px;
+  border: 1px solid #000000;
 }
 
-.day-progress-label {
-  margin: 0 0 8px;
+.time-progress h2 {
+  margin: 0 0 14px;
+  font-size: 20px;
+}
+
+/* Une ligne par période : nom, barre, temps restant */
+.time-progress-row {
+  display: grid;
+  grid-template-columns: 90px 1fr 170px;
+  align-items: center;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.time-progress-name {
   font-weight: 600;
   color: #000000;
 }
 
-.day-progress-bar {
+.time-progress-bar {
   height: 14px;
   background: #e5e5e5;
   border-radius: 7px;
   overflow: hidden;
 }
 
-.day-progress-fill {
+/* Même bleu pour toutes les barres : les teintes claires seraient trop peu contrastées */
+.time-progress-fill {
   height: 100%;
   background: #211af4;
   border-radius: 7px;
   transition: width 0.5s ease;
+}
+
+.time-progress-value {
+  font-size: 15px;
+  color: #333333;
+  white-space: nowrap;
+}
+
+/* Écran étroit : le temps restant passe sous la barre */
+@media (max-width: 600px) {
+  .time-progress-row {
+    grid-template-columns: 70px 1fr;
+  }
+
+  .time-progress-value {
+    grid-column: 2;
+  }
 }
 
 .demo-data {

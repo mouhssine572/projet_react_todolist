@@ -12,7 +12,7 @@ Ce projet a commencé comme un projet de cours (FISA, semestre 6). Je le fais é
 
 L'application est organisée en cinq pages :
 
-- **Accueil** : la part de la journée restante (en % et en heures), le résumé des tâches du jour (total, réalisées, restantes) et un calendrier qui marque les jours chargés
+- **Accueil** : le temps restant dans la journée, la semaine, le mois et l'année (en % et en heures ou en jours), le résumé des tâches du jour (total, réalisées, restantes) et un calendrier qui marque les jours chargés
 - **Tâches** : créer une tâche avec une échéance, une priorité (haute, moyenne, basse) et une liste ; toutes les tâches, regroupées par liste ; filtres (toutes, actives, terminées) et tri (date d'ajout, priorité, échéance)
 - **Planning** : les tâches à faire aujourd'hui (avec celles en retard), demain, ce week-end (une colonne par jour), cette semaine (cinq colonnes, du lundi au vendredi) ou ce mois-ci (jour par jour)
 - **Listes** : organiser ses listes en arbre, avec des sous-listes sur plusieurs niveaux (créer, renommer, supprimer) ; chaque liste a sa page avec ses sous-listes et ses tâches
@@ -42,7 +42,7 @@ Et aussi :
 ```
 src/
 ├── components/
-│   ├── Home/          # Accueil : barre de la journée, résumé du jour, calendrier
+│   ├── Home/          # Accueil : temps restant, résumé du jour, calendrier
 │   ├── TodoList/      # Page Tâches, TodoItem, TodoForm, champs partagés
 │   ├── Planning/      # Page Planning (jour, week-end, semaine, mois)
 │   ├── Lists/         # Page Listes (arbre) et page d'une liste

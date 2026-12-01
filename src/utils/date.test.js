@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import {
   toDateKey,
   fromDateKey,
-  getDayProgress,
+  getPeriodProgress,
   getWorkWeekKeys,
   getWeekendKeys,
   getMonthKeys,
@@ -19,28 +19,39 @@ describe("utilitaires de date", () => {
   });
 });
 
-describe("getDayProgress", () => {
-  it("à 00h00, toute la journée reste", () => {
-    expect(getDayProgress(new Date(2026, 5, 10, 0, 0))).toEqual({
-      remainingPercent: 100,
-      remainingHours: 24,
-      remainingMinutes: 0,
-    });
-  });
-
-  it("à 15h00, il reste 9 h, soit 38 %", () => {
-    expect(getDayProgress(new Date(2026, 5, 10, 15, 0))).toEqual({
-      remainingPercent: 38,
-      remainingHours: 9,
-      remainingMinutes: 0,
-    });
-  });
-
-  it("à 22h30, il reste 1 h 30", () => {
-    const { remainingHours, remainingMinutes } = getDayProgress(
-      new Date(2026, 5, 10, 22, 30),
+describe("getPeriodProgress", () => {
+  it("journée : à 00h00, tout reste ; à 15h00, il reste 9 h (38 %)", () => {
+    expect(getPeriodProgress("day", new Date(2026, 5, 10, 0, 0))).toMatchObject(
+      { remainingPercent: 100, totalMinutes: 24 * 60 },
     );
-    expect([remainingHours, remainingMinutes]).toEqual([1, 30]);
+    expect(
+      getPeriodProgress("day", new Date(2026, 5, 10, 15, 0)),
+    ).toMatchObject({ remainingPercent: 38, days: 0, hours: 9, minutes: 0 });
+  });
+
+  it("journée : à 22h30, il reste 1 h 30", () => {
+    expect(
+      getPeriodProgress("day", new Date(2026, 5, 10, 22, 30)),
+    ).toMatchObject({ hours: 1, minutes: 30 });
+  });
+
+  it("semaine : du lundi 00h00 au dimanche minuit", () => {
+    // Mercredi 2 décembre 2026 à midi : il reste 4 j 12 h sur 7 jours
+    const progress = getPeriodProgress("week", new Date(2026, 11, 2, 12, 0));
+    expect(progress).toMatchObject({ days: 4, hours: 12, minutes: 0 });
+    expect(progress.remainingPercent).toBe(64);
+  });
+
+  it("mois : le 1er à 00h00, tout le mois reste", () => {
+    expect(
+      getPeriodProgress("month", new Date(2026, 1, 1, 0, 0)),
+    ).toMatchObject({ remainingPercent: 100, days: 28, hours: 0 });
+  });
+
+  it("année : le 1er décembre, il reste 31 jours (8 %)", () => {
+    expect(
+      getPeriodProgress("year", new Date(2026, 11, 1, 0, 0)),
+    ).toMatchObject({ remainingPercent: 8, days: 31, hours: 0 });
   });
 });
 

@@ -27,19 +27,39 @@ export function formatDateKey(key, locale) {
   });
 }
 
-// Part de la journée restante (la journée commence à 00h00).
-// La fin de journée est calculée par date (et non +24 h) pour gérer
-// les changements d'heure, où une journée dure 23 h ou 25 h.
-export function getDayProgress(now = new Date()) {
-  const start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const end = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-  const total = end - start;
+// Début et fin d'une période contenant la date : "day", "week" (du lundi
+// au dimanche), "month" ou "year". Les bornes sont calculées par date (et
+// non en ajoutant 24 h) pour gérer les changements d'heure.
+export function getPeriodBounds(period, now = new Date()) {
+  const y = now.getFullYear();
+  const m = now.getMonth();
+  const d = now.getDate();
+  switch (period) {
+    case "week": {
+      const start = startOfWeek(now);
+      return { start, end: addDays(start, 7) };
+    }
+    case "month":
+      return { start: new Date(y, m, 1), end: new Date(y, m + 1, 1) };
+    case "year":
+      return { start: new Date(y, 0, 1), end: new Date(y + 1, 0, 1) };
+    default:
+      return { start: new Date(y, m, d), end: new Date(y, m, d + 1) };
+  }
+}
+
+// Part restante d'une période (en %) et temps restant, découpé en
+// jours / heures / minutes (totalMinutes : le total, en minutes)
+export function getPeriodProgress(period, now = new Date()) {
+  const { start, end } = getPeriodBounds(period, now);
   const remaining = end - now;
-  const totalMinutesLeft = Math.ceil(remaining / 60000);
+  const totalMinutes = Math.ceil(remaining / 60000);
   return {
-    remainingPercent: Math.round((remaining / total) * 100),
-    remainingHours: Math.floor(totalMinutesLeft / 60),
-    remainingMinutes: totalMinutesLeft % 60,
+    remainingPercent: Math.round((remaining / (end - start)) * 100),
+    totalMinutes,
+    days: Math.floor(totalMinutes / 1440),
+    hours: Math.floor((totalMinutes % 1440) / 60),
+    minutes: totalMinutes % 60,
   };
 }
 
