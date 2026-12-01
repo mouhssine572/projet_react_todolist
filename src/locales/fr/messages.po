@@ -26,7 +26,7 @@ msgstr ""
 ": \n"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:20
+#: src/App.jsx:22
 msgid "app.title"
 msgstr "Ma Todo List"
 
@@ -52,7 +52,7 @@ msgstr "Aucune"
 
 #. js-lingui-explicit-id
 #: src/components/TodoList/TodoFields.jsx:28
-#: src/components/TodoList/TodoList.jsx:50
+#: src/components/TodoList/TodoList.jsx:28
 msgid "lists.none"
 msgstr "Sans liste"
 
@@ -162,84 +162,110 @@ msgid "todo.item.editButton"
 msgstr "Modifier"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoItem.jsx:145
+#: src/components/TodoList/TodoItem.jsx:148
+#: src/components/TodoList/TodoItem.jsx:149
+msgid "todo.item.archive"
+msgstr "Archiver"
+
+#. js-lingui-explicit-id
+#: src/components/TodoList/TodoItem.jsx:154
 msgid "todo.item.delete"
 msgstr "Supprimer"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoList.jsx:27
+#: src/components/TodoList/TodoItems.jsx:19
 msgid "todo.list.noTasks"
 msgstr "Aucune tâche affichée."
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoList.jsx:76
-msgid "lists.sublists"
-msgstr "Sous-listes"
-
-#. js-lingui-explicit-id
-#: src/components/Lists/ListSidebar.jsx:182
-#: src/components/TodoList/TodoList.jsx:136
-msgid "lists.allTasks"
-msgstr "Toutes les tâches"
-
-#. js-lingui-explicit-id
-#: src/components/TodoList/TodoList.jsx:143
+#: src/components/TodoList/TodoItems.jsx:29
 msgid "todo.list.stats.completed"
 msgstr "tâches terminées"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoList.jsx:145
+#: src/components/TodoList/TodoItems.jsx:30
 msgid "todo.list.stats.remaining"
 msgstr "restantes"
 
 #. js-lingui-explicit-id
-#: src/components/Lists/ListSidebar.jsx:29
+#: src/components/TodoList/TodoList.jsx:58
+msgid "todos.title"
+msgstr "Tâches"
+
+#. js-lingui-explicit-id
+#: src/components/TodoList/TodoList.jsx:74
+msgid "todos.archiveCompleted"
+msgstr "Archiver les tâches terminées"
+
+#. js-lingui-explicit-id
+#: src/components/Lists/ListDetail.jsx:30
+#: src/components/Lists/ListsPage.jsx:13
+msgid "lists.title"
+msgstr "Mes listes"
+
+#. js-lingui-explicit-id
+#: src/components/Lists/ListDetail.jsx:45
+msgid "lists.sublists"
+msgstr "Sous-listes"
+
+#. js-lingui-explicit-id
+#: src/components/Lists/ListDetail.jsx:71
+msgid "lists.tasks"
+msgstr "Tâches de la liste"
+
+#. js-lingui-explicit-id
+#: src/components/Lists/ListDetail.jsx:75
+msgid "lists.addTask"
+msgstr "Ajouter une tâche"
+
+#. js-lingui-explicit-id
+#: src/components/Lists/ListsPage.jsx:19
+msgid "lists.empty"
+msgstr "Aucune liste pour l'instant. Créez-en une ci-dessous."
+
+#. js-lingui-explicit-id
+#: src/components/Lists/ListTree.jsx:27
 msgid "lists.newSublist"
 msgstr "Nouvelle sous-liste"
 
 #. js-lingui-explicit-id
-#: src/components/Lists/ListSidebar.jsx:30
+#: src/components/Lists/ListTree.jsx:28
 msgid "lists.new"
 msgstr "Nouvelle liste"
 
 #. js-lingui-explicit-id
-#: src/components/Lists/ListSidebar.jsx:47
+#: src/components/Lists/ListTree.jsx:45
 msgid "lists.create"
 msgstr "Créer"
 
 #. js-lingui-explicit-id
-#: src/components/Lists/ListSidebar.jsx:80
-#: src/components/Lists/ListSidebar.jsx:131
-#: src/components/Lists/ListSidebar.jsx:132
+#: src/components/Lists/ListTree.jsx:78
+#: src/components/Lists/ListTree.jsx:129
+#: src/components/Lists/ListTree.jsx:130
 msgid "lists.rename"
 msgstr "Renommer la liste {name}"
 
 #. js-lingui-explicit-id
-#: src/components/Lists/ListSidebar.jsx:94
+#: src/components/Lists/ListTree.jsx:92
 msgid "lists.deleteConfirm"
 msgstr "Supprimer la liste « {name} » ? Ses sous-listes et toutes leurs tâches seront aussi supprimées."
 
 #. js-lingui-explicit-id
-#: src/components/Lists/ListSidebar.jsx:110
+#: src/components/Lists/ListTree.jsx:108
 msgid "lists.remaining"
 msgstr "{count, plural, one {# tâche restante} other {# tâches restantes}}"
 
 #. js-lingui-explicit-id
-#: src/components/Lists/ListSidebar.jsx:122
-#: src/components/Lists/ListSidebar.jsx:123
+#: src/components/Lists/ListTree.jsx:120
+#: src/components/Lists/ListTree.jsx:121
 msgid "lists.addSublist"
 msgstr "Ajouter une sous-liste à {name}"
 
 #. js-lingui-explicit-id
-#: src/components/Lists/ListSidebar.jsx:140
-#: src/components/Lists/ListSidebar.jsx:141
+#: src/components/Lists/ListTree.jsx:138
+#: src/components/Lists/ListTree.jsx:139
 msgid "lists.delete"
 msgstr "Supprimer la liste {name}"
-
-#. js-lingui-explicit-id
-#: src/components/Lists/ListSidebar.jsx:179
-msgid "lists.title"
-msgstr "Mes listes"
 
 #. js-lingui-explicit-id
 #: src/components/Layout/Footer.jsx:7
@@ -257,12 +283,12 @@ msgid "Navbar.todos"
 msgstr "Tâches"
 
 #. js-lingui-explicit-id
-#: src/components/Layout/Navbar.jsx:109
-msgid "Navbar.todos.list"
-msgstr "Liste des tâches"
+#: src/components/Layout/Navbar.jsx:110
+msgid "Navbar.lists"
+msgstr "Listes"
 
 #. js-lingui-explicit-id
-#: src/components/Layout/Navbar.jsx:113
+#: src/components/Layout/Navbar.jsx:115
 msgid "Navbar.archives"
 msgstr "Archives"
 
@@ -312,16 +338,6 @@ msgid "home.seeTodos"
 msgstr "Voir toutes mes tâches"
 
 #. js-lingui-explicit-id
-#: src/components/ErrorPages/PageNotFinished.jsx:7
-msgid "error.503.service.unavailable"
-msgstr "503 - Service indisponible"
-
-#. js-lingui-explicit-id
-#: src/components/ErrorPages/PageNotFinished.jsx:12
-msgid "error.503.description"
-msgstr "Le service que vous recherchez est actuellement indisponible."
-
-#. js-lingui-explicit-id
 #: src/components/ErrorPages/PageNotFound.jsx:9
 msgid "error.404.title"
 msgstr "404 - Page non trouvée"
@@ -335,3 +351,54 @@ msgstr "Page non trouvée"
 #: src/components/ErrorPages/PageNotFound.jsx:19
 msgid "error.404.description"
 msgstr "La page que vous recherchez n'existe pas."
+
+#. js-lingui-explicit-id
+#: src/components/Archives/ArchivePage.jsx:17
+msgid "archives.deleteConfirm"
+msgstr "Supprimer définitivement « {text} » ?"
+
+#. js-lingui-explicit-id
+#: src/components/Archives/ArchivePage.jsx:28
+msgid "archives.done"
+msgstr "Terminée"
+
+#. js-lingui-explicit-id
+#: src/components/Archives/ArchivePage.jsx:30
+msgid "archives.notDone"
+msgstr "Non terminée"
+
+#. js-lingui-explicit-id
+#: src/components/Archives/ArchivePage.jsx:42
+msgid "archives.restore"
+msgstr "Restaurer"
+
+#. js-lingui-explicit-id
+#: src/components/Archives/ArchivePage.jsx:48
+#: src/components/Archives/ArchivePage.jsx:49
+msgid "archives.delete"
+msgstr "Supprimer définitivement {text}"
+
+#. js-lingui-explicit-id
+#: src/components/Archives/ArchivePage.jsx:65
+msgid "archives.emptyConfirm"
+msgstr "Supprimer définitivement toutes les tâches archivées ?"
+
+#. js-lingui-explicit-id
+#: src/components/Archives/ArchivePage.jsx:73
+msgid "archives.title"
+msgstr "Archives"
+
+#. js-lingui-explicit-id
+#: src/components/Archives/ArchivePage.jsx:76
+msgid "archives.intro"
+msgstr "Les tâches archivées n'apparaissent plus dans vos listes ni dans les statistiques. Vous pouvez les restaurer à tout moment."
+
+#. js-lingui-explicit-id
+#: src/components/Archives/ArchivePage.jsx:84
+msgid "archives.empty"
+msgstr "Aucune tâche archivée."
+
+#. js-lingui-explicit-id
+#: src/components/Archives/ArchivePage.jsx:95
+msgid "archives.emptyAll"
+msgstr "Vider les archives"

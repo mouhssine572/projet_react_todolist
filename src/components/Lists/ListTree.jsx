@@ -1,28 +1,26 @@
 import { useState } from "react";
-import { NavLink, useNavigate } from "react-router";
+import { NavLink } from "react-router";
 import { Trans, useLingui } from "@lingui/react";
 import { Pencil, Plus, Trash2 } from "lucide-react";
 import { useTodoContext } from "../../contexts/TodoContext";
 import { getChildLists } from "../../utils/lists";
-import { PATHS, listHref } from "../../paths";
+import { listHref } from "../../paths";
 import "./Lists.css";
 
 // Formulaire de création d'une liste (racine si parentId est null, sinon sous-liste)
-function NewListForm({ parentId = null, onDone, autoFocus = false }) {
+export function NewListForm({ parentId = null, onDone, autoFocus = false }) {
   const { i18n } = useLingui();
   const { actions } = useTodoContext();
-  const navigate = useNavigate();
   const [name, setName] = useState("");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     const trimmedName = name.trim();
     if (!trimmedName) return;
-    const list = await actions.addList(trimmedName, parentId);
+    // On reste sur la page : la nouvelle liste apparaît dans l'arbre ou les sous-listes
+    await actions.addList(trimmedName, parentId);
     setName("");
     onDone?.();
-    // On ouvre la nouvelle liste pour pouvoir y ajouter des tâches tout de suite
-    if (list) navigate(listHref(list.id));
   };
 
   const placeholder = parentId
@@ -158,7 +156,8 @@ function ListTreeItem({ list }) {
   );
 }
 
-function ListTree({ parentId }) {
+// Arbre des listes : les listes de parentId, puis récursivement leurs sous-listes
+export function ListTree({ parentId }) {
   const { state } = useTodoContext();
   const children = getChildLists(state.lists, parentId);
   if (children.length === 0) return null;
@@ -168,21 +167,5 @@ function ListTree({ parentId }) {
         <ListTreeItem key={list.id} list={list} />
       ))}
     </ul>
-  );
-}
-
-// Colonne de gauche : toutes les listes, en arbre
-export default function ListSidebar() {
-  return (
-    <aside className="list-sidebar" aria-labelledby="list-sidebar-title">
-      <h2 id="list-sidebar-title">
-        <Trans id="lists.title">Mes listes</Trans>
-      </h2>
-      <NavLink end to={PATHS.TODOS.href} className="list-link list-link-all">
-        <Trans id="lists.allTasks">Toutes les tâches</Trans>
-      </NavLink>
-      <ListTree parentId={null} />
-      <NewListForm />
-    </aside>
   );
 }

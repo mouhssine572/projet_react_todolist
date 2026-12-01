@@ -4,10 +4,12 @@ import { useLingui } from "@lingui/react";
 import { TodoProvider } from "./contexts/TodoProvider";
 import TodoList from "./components/TodoList/TodoList";
 import Home from "./components/Home/Home";
+import ListsPage from "./components/Lists/ListsPage";
+import ListDetail from "./components/Lists/ListDetail";
+import ArchivePage from "./components/Archives/ArchivePage";
 import Footer from "./components/Layout/Footer";
 import LangSelector from "./components/Layout/LangSelector";
 import Navbar from "./components/Layout/Navbar";
-import PageNotFinished from "./components/ErrorPages/PageNotFinished";
 import PageNotFound from "./components/ErrorPages/PageNotFound";
 import { PATHS } from "./paths";
 import "./App.css";
@@ -27,8 +29,9 @@ function App() {
       <Routes>
         <Route path={PATHS.HOME.href} element={<Home />} />
         <Route path={PATHS.TODOS.href} element={<TodoList />} />
-        <Route path={`${PATHS.TODOS.href}/:listId`} element={<TodoList />} />
-        <Route path={PATHS.ARCHIVES.href} element={<PageNotFinished />} />
+        <Route path={PATHS.LISTS.href} element={<ListsPage />} />
+        <Route path={`${PATHS.LISTS.href}/:listId`} element={<ListDetail />} />
+        <Route path={PATHS.ARCHIVES.href} element={<ArchivePage />} />
         {/* Redirection de la racine vers home */}
         <Route path="/" element={<Navigate to={PATHS.HOME.href} replace />} />
         {/* Route pour les pages non trouvées */}

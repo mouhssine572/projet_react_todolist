@@ -5,7 +5,8 @@
 // Aujourd'hui c'est le localStorage du navigateur ; demain un vrai backend
 // (ex. Supabase) pourra remplacer ce fichier sans toucher aux composants.
 //
-// Tâche : { id, text, completed, dueDate, priority, listId, createdAt }
+// Tâche : { id, text, completed, archived, dueDate, priority, listId, createdAt }
+//   archived : true si la tâche est rangée dans les archives
 //   dueDate  : "AAAA-MM-JJ" ou null
 //   priority : "high" | "medium" | "low" | null
 //   listId   : id de la liste, ou null si la tâche n'est dans aucune liste
@@ -60,6 +61,7 @@ export async function createTodo({
     id: crypto.randomUUID(),
     text,
     completed: false,
+    archived: false,
     dueDate,
     priority,
     listId,

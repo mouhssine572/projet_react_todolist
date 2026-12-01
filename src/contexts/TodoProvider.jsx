@@ -33,6 +33,9 @@ export function TodoProvider({ children }) {
   // Le reducer est l'unique source de vérité côté interface.
   const [state, dispatch] = useReducer(todoReducer, initialState);
 
+  // Tâches non archivées : les seules visibles hors de la page Archives
+  const activeTodos = state.todos.filter((todo) => !todo.archived);
+
   // Recharge tâches et listes depuis le stockage. Sert au chargement initial
   // et à revenir à un état cohérent après une erreur.
   const reload = useCallback(async () => {
@@ -124,13 +127,34 @@ export function TodoProvider({ children }) {
       dispatch({ type: TODO_ACTIONS.SET_FILTER, payload: filter }),
 
     setSort: (sort) => dispatch({ type: TODO_ACTIONS.SET_SORT, payload: sort }),
+
+    // Archivage : la tâche disparaît des vues et des statistiques, sans être supprimée
+    archiveTodo: (id) => actions.updateTodo(id, { archived: true }),
+
+    restoreTodo: (id) => actions.updateTodo(id, { archived: false }),
+
+    // Archive toutes les tâches terminées (non encore archivées)
+    archiveCompleted: () =>
+      Promise.all(
+        activeTodos
+          .filter((todo) => todo.completed)
+          .map((todo) => actions.archiveTodo(todo.id)),
+      ),
+
+    // Supprime définitivement toutes les tâches archivées
+    emptyArchive: () =>
+      Promise.all(
+        state.todos
+          .filter((todo) => todo.archived)
+          .map((todo) => actions.deleteTodo(todo.id)),
+      ),
   };
 
   // Tâches d'une liste et de toutes ses sous-listes (toutes si listId est null)
   const todosInTree = (listId) => {
-    if (!listId) return state.todos;
+    if (!listId) return activeTodos;
     const ids = getDescendantIds(state.lists, listId);
-    return state.todos.filter((todo) => ids.includes(todo.listId));
+    return activeTodos.filter((todo) => ids.includes(todo.listId));
   };
 
   const selectors = {
@@ -139,8 +163,8 @@ export function TodoProvider({ children }) {
     getTodos: (listId) => {
       let todos =
         listId === undefined
-          ? state.todos
-          : state.todos.filter((todo) => (todo.listId ?? null) === listId);
+          ? activeTodos
+          : activeTodos.filter((todo) => (todo.listId ?? null) === listId);
 
       if (state.filter === "active") {
         todos = todos.filter((todo) => !todo.completed);
@@ -156,11 +180,17 @@ export function TodoProvider({ children }) {
 
     // Statistiques des tâches dont l'échéance tombe le jour donné ("AAAA-MM-JJ")
     getStatsForDate: (dateKey) =>
-      countStats(state.todos.filter((todo) => todo.dueDate === dateKey)),
+      countStats(activeTodos.filter((todo) => todo.dueDate === dateKey)),
 
     // Ensemble des jours qui ont au moins une tâche, pour le calendrier
     getDueDates: () =>
-      new Set(state.todos.map((todo) => todo.dueDate).filter(Boolean)),
+      new Set(activeTodos.map((todo) => todo.dueDate).filter(Boolean)),
+
+    // Tâches archivées, les plus récentes en premier
+    getArchivedTodos: () =>
+      state.todos
+        .filter((todo) => todo.archived)
+        .sort((a, b) => SORTERS.created(b, a)),
   };
 
   return (

@@ -42,6 +42,12 @@ export default defineConfig([
     },
   },
 
+  // Tests : les fichiers d'aide exportent des fonctions, pas des composants
+  {
+    files: ["src/**/*.test.{js,jsx}", "src/test/**"],
+    rules: { "react-refresh/only-export-components": "off" },
+  },
+
   // 3. Configuration pour les fichiers JSON
   {
     files: ["src/**/*.json"],

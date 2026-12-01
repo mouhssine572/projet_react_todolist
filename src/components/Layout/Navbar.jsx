@@ -1,5 +1,11 @@
 import { useState, useRef, useEffect } from "react";
-import { ChevronDown, ListCheck, Home } from "lucide-react";
+import {
+  Archive,
+  ChevronDown,
+  FolderTree,
+  ListCheck,
+  Home,
+} from "lucide-react";
 import "./Navbar.css";
 import { Trans } from "@lingui/react";
 import { NavLink } from "react-router";
@@ -103,16 +109,16 @@ export default function Navbar() {
       ...PATHS.TODOS,
       icon: ListCheck,
       label: <Trans id="Navbar.todos">Tâches</Trans>,
-      children: [
-        {
-          ...PATHS.TODOS,
-          label: <Trans id="Navbar.todos.list">Liste des tâches</Trans>,
-        },
-        {
-          ...PATHS.ARCHIVES,
-          label: <Trans id="Navbar.archives">Archives</Trans>,
-        },
-      ],
+    },
+    {
+      ...PATHS.LISTS,
+      icon: FolderTree,
+      label: <Trans id="Navbar.lists">Listes</Trans>,
+    },
+    {
+      ...PATHS.ARCHIVES,
+      icon: Archive,
+      label: <Trans id="Navbar.archives">Archives</Trans>,
     },
   ];
 

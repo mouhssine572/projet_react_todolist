@@ -10,15 +10,20 @@ Ce projet a commencé comme un projet de cours (FISA, semestre 6). Je le fais é
 
 ## Fonctionnalités
 
-- **Gérer ses tâches** : ajouter, cocher, modifier (bouton, double-clic, ou Entrée / F2 au clavier) et supprimer
-- **Échéance et priorité** : chaque tâche peut avoir une date d'échéance (affichée en rouge si elle est dépassée) et une priorité haute, moyenne ou basse
-- **Listes et sous-listes** : ranger ses tâches dans des listes imbriquées sur plusieurs niveaux, les renommer, les supprimer ; la vue « Toutes les tâches » les regroupe par liste
-- **Filtrer et trier** : tâches toutes, actives ou terminées ; tri par date d'ajout, priorité ou échéance
+L'application est organisée en quatre pages :
+
 - **Accueil** : la part de la journée restante (en % et en heures), le résumé des tâches du jour (total, réalisées, restantes) et un calendrier qui marque les jours chargés
+- **Tâches** : créer une tâche avec une échéance, une priorité (haute, moyenne, basse) et une liste ; toutes les tâches, regroupées par liste ; filtres (toutes, actives, terminées) et tri (date d'ajout, priorité, échéance)
+- **Listes** : organiser ses listes en arbre, avec des sous-listes sur plusieurs niveaux (créer, renommer, supprimer) ; chaque liste a sa page avec ses sous-listes et ses tâches
+- **Archives** : les tâches archivées (une par une, ou toutes les tâches terminées d'un coup) sortent des listes et des statistiques ; on peut les restaurer ou les supprimer définitivement
+
+Et aussi :
+
+- **Édition complète** d'une tâche (texte, échéance, priorité, liste) : bouton, double-clic, ou Entrée / F2 au clavier ; une échéance dépassée s'affiche en rouge
 - **Sauvegarde automatique** dans le navigateur : tâches et listes sont conservées après un rechargement
 - **Interface bilingue** français / anglais : la langue choisie est mémorisée, sinon celle du navigateur est utilisée
 - **Accessibilité** : barre de navigation pilotable aux flèches du clavier (modèle ARIA _menubar_), libellés ARIA, états `aria-pressed`
-- **Navigation** entre pages avec React Router, et pages d'erreur 404 / 503
+- **Navigation** entre pages avec React Router, et page d'erreur 404
 
 ## Technologies
 
@@ -36,10 +41,11 @@ Ce projet a commencé comme un projet de cours (FISA, semestre 6). Je le fais é
 src/
 ├── components/
 │   ├── Home/          # Accueil : barre de la journée, résumé du jour, calendrier
-│   ├── TodoList/      # Page des tâches, TodoItem, TodoForm, champs partagés
-│   ├── Lists/         # Arbre des listes (création, sous-listes, renommage)
+│   ├── TodoList/      # Page Tâches, TodoItem, TodoForm, champs partagés
+│   ├── Lists/         # Page Listes (arbre) et page d'une liste
+│   ├── Archives/      # Page Archives
 │   ├── Layout/        # Navbar, Footer, LangSelector
-│   └── ErrorPages/    # Pages 404 et 503
+│   └── ErrorPages/    # Page 404
 ├── contexts/          # TodoContext (contexte + hook) et TodoProvider (logique)
 ├── reducers/          # todoReducer : toutes les transitions d'état
 ├── services/          # todoStorage : accès aux données (tâches et listes)
@@ -96,7 +102,8 @@ L'application est alors disponible sur http://localhost:5173.
 
 - [x] Remise en état du projet, correction des bugs, tests automatisés
 - [x] Démo en ligne et intégration continue (GitHub Actions)
-- [ ] Nouvelles fonctionnalités (pages Tâches et Archives, menu mobile…)
+- [x] Pages Accueil, Tâches, Listes et Archives ; échéances, priorités, sous-listes
+- [ ] Menu mobile
 - [ ] Backend avec comptes utilisateurs et synchronisation entre appareils
 - [ ] Application installable (PWA) sur téléphone et ordinateur
 - [ ] Application iPhone

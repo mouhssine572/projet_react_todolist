@@ -1,0 +1,60 @@
+.archive-page {
+  padding: 0 25px;
+}
+
+.archive-intro {
+  color: #555555;
+}
+
+/* Annule le style global des <ul> (affichés en ligne) */
+.archived-list {
+  display: block;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.archived-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.archived-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.archived-text {
+  margin: 0;
+  color: #000000;
+}
+
+.archived-item.completed .archived-text {
+  text-decoration: line-through;
+}
+
+.archived-meta {
+  margin: 2px 0 0;
+  font-size: 14px;
+  color: #555555;
+}
+
+.archived-actions {
+  display: flex;
+  align-items: center;
+}
+
+.archived-actions button,
+.danger-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+}
+
+.danger-button {
+  background-color: #a10000;
+}

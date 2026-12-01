@@ -1,11 +1,15 @@
 export const PATHS = {
+  HOME: {
+    id: "home",
+    href: "/home",
+  },
   TODOS: {
     id: "todos",
     href: "/todos",
   },
-  HOME: {
-    id: "home",
-    href: "/home",
+  LISTS: {
+    id: "lists",
+    href: "/lists",
   },
   ARCHIVES: {
     id: "archives",
@@ -13,5 +17,9 @@ export const PATHS = {
   },
 };
 
-// Adresse de la page d'une liste, ex. /todos/<id>
-export const listHref = (listId) => `${PATHS.TODOS.href}/${listId}`;
+// Page d'une liste, ex. /lists/<id>
+export const listHref = (listId) => `${PATHS.LISTS.href}/${listId}`;
+
+// Page des tâches avec une liste présélectionnée pour la nouvelle tâche
+export const newTodoInListHref = (listId) =>
+  `${PATHS.TODOS.href}?list=${encodeURIComponent(listId)}`;

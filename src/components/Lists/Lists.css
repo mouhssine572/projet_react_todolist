@@ -1,25 +1,16 @@
-.todos-page {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 20px;
+.lists-page,
+.list-detail {
+  padding: 0 25px;
 }
 
-.todos-page .todo-app {
-  flex: 1 1 500px;
-  min-width: 0;
-}
-
-.list-sidebar {
-  flex: 0 0 260px;
-  margin: 25px 0 25px 25px;
+.lists-panel {
+  max-width: 600px;
   padding: 20px;
   border: 1px solid #000000;
 }
 
-.list-sidebar h2 {
-  margin: 0 0 12px;
-  font-size: 20px;
+.lists-empty {
+  margin-top: 0;
 }
 
 /* Annule le style global des <ul> (affichés en ligne) */
@@ -63,11 +54,6 @@
   color: #ffffff;
 }
 
-.list-link-all {
-  margin-bottom: 6px;
-  font-weight: 600;
-}
-
 .list-name {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -103,7 +89,8 @@
   margin-top: 8px;
 }
 
-.list-sidebar input[type="text"] {
+.lists-panel input[type="text"],
+.sublists input[type="text"] {
   flex: 1;
   width: auto;
   min-width: 0;
@@ -113,7 +100,7 @@
 }
 
 .breadcrumb {
-  margin: 25px 25px 0;
+  margin: 25px 0 0;
   font-size: 15px;
 }
 
@@ -122,7 +109,11 @@
 }
 
 .sublists {
-  margin: 0 25px 20px;
+  margin-bottom: 20px;
+}
+
+.sublists .new-list-form {
+  max-width: 400px;
 }
 
 .sublists h2,
@@ -131,8 +122,24 @@
   margin: 20px 25px 8px;
 }
 
-.sublists h2 {
+.sublists h2,
+.list-tasks h2 {
   margin-left: 0;
+}
+
+.list-tasks-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.add-task-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #000000;
+  font-weight: 600;
 }
 
 .sublist-cards {

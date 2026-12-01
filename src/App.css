@@ -300,3 +300,14 @@ footer {
   width: auto;
   margin: 0;
 }
+
+.todo-bulk-actions {
+  margin: 0 25px 10px;
+}
+
+.todo-bulk-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+}

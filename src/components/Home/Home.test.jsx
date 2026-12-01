@@ -35,6 +35,14 @@ describe("Home", () => {
       { id: "3", text: "C", completed: false, dueDate: today },
       { id: "4", text: "Demain", completed: false, dueDate: tomorrow },
       { id: "5", text: "Sans date", completed: false, dueDate: null },
+      // Archivée : ne doit pas être comptée
+      {
+        id: "6",
+        text: "Archivée",
+        completed: false,
+        dueDate: today,
+        archived: true,
+      },
     ]);
 
     const card = await screen.findByRole("region", { name: "Aujourd'hui" });

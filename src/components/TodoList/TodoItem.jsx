@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Trans, useLingui } from "@lingui/react";
-import { Pencil } from "lucide-react";
+import { Archive, Pencil } from "lucide-react";
 import { useTodoContext } from "../../contexts/TodoContext";
 import { formatDateKey, todayKey } from "../../utils/date";
 import { ListSelect, PriorityBadge, PrioritySelect } from "./TodoFields";
@@ -140,6 +140,15 @@ export default function TodoItem({ todo }) {
           title={i18n._("todo.item.editButton")}
         >
           <Pencil size={16} aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          className="icon-button"
+          onClick={() => actions.archiveTodo(todo.id)}
+          aria-label={i18n._("todo.item.archive")}
+          title={i18n._("todo.item.archive")}
+        >
+          <Archive size={16} aria-hidden="true" />
         </button>
         <button type="button" onClick={() => actions.deleteTodo(todo.id)}>
           <Trans id="todo.item.delete">Supprimer</Trans>
