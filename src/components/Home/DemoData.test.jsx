@@ -35,13 +35,17 @@ describe("Exemples sur la page d'accueil", () => {
     expect(storedLists()).toEqual([]);
   });
 
-  it("ne propose pas les exemples si l'utilisateur a déjà des tâches", async () => {
+  it("propose aussi les exemples quand l'utilisateur a déjà des tâches", async () => {
+    const user = userEvent.setup();
     renderApp("/home", {
-      todos: [{ id: "1", text: "Ma tâche", completed: false }],
+      todos: [{ id: "mine", text: "Ma tâche", completed: false }],
     });
-    await screen.findByRole("heading", { level: 1 });
-    expect(
-      screen.queryByRole("button", { name: "Charger des exemples" }),
-    ).not.toBeInTheDocument();
+
+    await user.click(
+      await screen.findByRole("button", { name: "Charger des exemples" }),
+    );
+    await screen.findByRole("button", { name: "Retirer les exemples" });
+    expect(storedTodos().some((t) => t.id === "mine")).toBe(true);
+    expect(storedTodos().length).toBeGreaterThan(20);
   });
 });

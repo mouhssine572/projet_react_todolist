@@ -26,6 +26,11 @@ msgstr ""
 ": \n"
 
 #. js-lingui-explicit-id
+#: src/components/Home/DemoDataControls.jsx:41
+msgid "demo.introWithData"
+msgstr "Envie de voir toutes les fonctionnalités ? Chargez des exemples : ils s'ajoutent à vos tâches et se retirent en un clic."
+
+#. js-lingui-explicit-id
 #: src/App.jsx:23
 msgid "app.title"
 msgstr "Ma Todo List"
@@ -393,12 +398,12 @@ msgid "demo.clear"
 msgstr "Retirer les exemples"
 
 #. js-lingui-explicit-id
-#: src/components/Home/DemoDataControls.jsx:35
+#: src/components/Home/DemoDataControls.jsx:36
 msgid "demo.intro"
 msgstr "Votre liste est vide. Chargez des exemples pour découvrir le planning, les listes, les priorités et les archives."
 
 #. js-lingui-explicit-id
-#: src/components/Home/DemoDataControls.jsx:42
+#: src/components/Home/DemoDataControls.jsx:49
 msgid "demo.load"
 msgstr "Charger des exemples"
 

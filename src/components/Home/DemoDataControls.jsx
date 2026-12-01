@@ -2,7 +2,7 @@ import { Trans, useLingui } from "@lingui/react";
 import { Sparkles, Trash2 } from "lucide-react";
 import { useTodoContext } from "../../contexts/TodoContext";
 
-// Propose de charger des exemples quand l'application est vide,
+// Propose de charger des exemples (ajoutés aux données de l'utilisateur),
 // puis de les retirer une fois qu'on a fait le tour.
 export default function DemoDataControls() {
   const { i18n } = useLingui();
@@ -27,15 +27,22 @@ export default function DemoDataControls() {
     );
   }
 
-  if (state.todos.length > 0 || state.lists.length > 0) return null;
+  const isEmpty = state.todos.length === 0 && state.lists.length === 0;
 
   return (
     <div className="demo-data">
       <p>
-        <Trans id="demo.intro">
-          Votre liste est vide. Chargez des exemples pour découvrir le planning,
-          les listes, les priorités et les archives.
-        </Trans>
+        {isEmpty ? (
+          <Trans id="demo.intro">
+            Votre liste est vide. Chargez des exemples pour découvrir le
+            planning, les listes, les priorités et les archives.
+          </Trans>
+        ) : (
+          <Trans id="demo.introWithData">
+            Envie de voir toutes les fonctionnalités ? Chargez des exemples :
+            ils s'ajoutent à vos tâches et se retirent en un clic.
+          </Trans>
+        )}
       </p>
       <button type="button" onClick={() => actions.loadDemoData(i18n.locale)}>
         <Sparkles size={16} aria-hidden="true" />
