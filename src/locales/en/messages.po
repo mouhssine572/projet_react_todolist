@@ -31,85 +31,215 @@ msgid "app.title"
 msgstr "My Todo List"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoForm.jsx:6
+#: src/utils/priority.js:14
+msgid "priority.high"
+msgstr "High"
+
+#. js-lingui-explicit-id
+#: src/utils/priority.js:16
+msgid "priority.medium"
+msgstr "Medium"
+
+#. js-lingui-explicit-id
+#: src/utils/priority.js:18
+msgid "priority.low"
+msgstr "Low"
+
+#. js-lingui-explicit-id
+#: src/utils/priority.js:20
+msgid "priority.none"
+msgstr "None"
+
+#. js-lingui-explicit-id
+#: src/components/TodoList/TodoFields.jsx:28
+#: src/components/TodoList/TodoList.jsx:50
+msgid "lists.none"
+msgstr "No list"
+
+#. js-lingui-explicit-id
+#: src/components/TodoList/TodoForm.jsx:7
 msgid "todo.form.filter.all"
 msgstr "All"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoForm.jsx:9
+#: src/components/TodoList/TodoForm.jsx:10
 msgid "todo.form.filter.active"
 msgstr "Active"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoForm.jsx:13
+#: src/components/TodoList/TodoForm.jsx:14
 msgid "todo.form.filter.completed"
 msgstr "Completed"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoForm.jsx:36
-#: src/components/TodoList/TodoForm.jsx:37
+#: src/components/TodoList/TodoForm.jsx:46
+#: src/components/TodoList/TodoForm.jsx:47
 msgid "todo.form.placeholder"
 msgstr "Enter your next task..."
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoForm.jsx:43
+#: src/components/TodoList/TodoForm.jsx:53
 msgid "todo.form.add"
 msgstr "Add"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoForm.jsx:47
+#: src/components/TodoList/TodoForm.jsx:58
+#: src/components/TodoList/TodoItem.jsx:54
 msgid "todo.form.dueDate"
-msgstr "Due date (optional)"
+msgstr "Due date"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoForm.jsx:74
+#: src/components/TodoList/TodoForm.jsx:66
+#: src/components/TodoList/TodoItem.jsx:59
+msgid "todo.form.priority"
+msgstr "Priority"
+
+#. js-lingui-explicit-id
+#: src/components/TodoList/TodoForm.jsx:70
+#: src/components/TodoList/TodoItem.jsx:64
+msgid "todo.form.list"
+msgstr "List"
+
+#. js-lingui-explicit-id
+#: src/components/TodoList/TodoForm.jsx:93
+msgid "todo.form.sort"
+msgstr "Sort by"
+
+#. js-lingui-explicit-id
+#: src/components/TodoList/TodoForm.jsx:98
+msgid "todo.form.sort.created"
+msgstr "Date added"
+
+#. js-lingui-explicit-id
+#: src/components/TodoList/TodoForm.jsx:100
+msgid "todo.form.sort.priority"
+msgstr "Priority"
+
+#. js-lingui-explicit-id
+#: src/components/TodoList/TodoForm.jsx:102
+msgid "todo.form.sort.dueDate"
+msgstr "Due date"
+
+#. js-lingui-explicit-id
+#: src/components/TodoList/TodoForm.jsx:110
 msgid "todo.form.loading"
 msgstr "Loading ..."
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoForm.jsx:79
+#: src/components/TodoList/TodoForm.jsx:115
 msgid "todo.form.error"
 msgstr "Error: {error}"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoItem.jsx:73
+#: src/components/TodoList/TodoItem.jsx:47
 msgid "todo.item.edit"
 msgstr "Edit task"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoItem.jsx:81
+#: src/components/TodoList/TodoItem.jsx:67
+msgid "todo.item.save"
+msgstr "Save"
+
+#. js-lingui-explicit-id
+#: src/components/TodoList/TodoItem.jsx:70
+msgid "todo.item.cancel"
+msgstr "Cancel"
+
+#. js-lingui-explicit-id
+#: src/components/TodoList/TodoItem.jsx:118
 msgid "todo.item.editHint"
 msgstr "Double-click or press Enter to edit"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoItem.jsx:90
+#: src/components/TodoList/TodoItem.jsx:128
 msgid "todo.item.overdue"
 msgstr "Overdue"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoItem.jsx:98
+#: src/components/TodoList/TodoItem.jsx:139
+#: src/components/TodoList/TodoItem.jsx:140
+msgid "todo.item.editButton"
+msgstr "Edit"
+
+#. js-lingui-explicit-id
+#: src/components/TodoList/TodoItem.jsx:145
 msgid "todo.item.delete"
 msgstr "Delete"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoList.jsx:15
-msgid "todo.app.title"
-msgstr "My Todo List"
+#: src/components/TodoList/TodoList.jsx:27
+msgid "todo.list.noTasks"
+msgstr "No tasks to show"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoList.jsx:20
+#: src/components/TodoList/TodoList.jsx:76
+msgid "lists.sublists"
+msgstr "Sub-lists"
+
+#. js-lingui-explicit-id
+#: src/components/Lists/ListSidebar.jsx:182
+#: src/components/TodoList/TodoList.jsx:136
+msgid "lists.allTasks"
+msgstr "All tasks"
+
+#. js-lingui-explicit-id
+#: src/components/TodoList/TodoList.jsx:143
 msgid "todo.list.stats.completed"
 msgstr "tasks completed"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoList.jsx:21
+#: src/components/TodoList/TodoList.jsx:145
 msgid "todo.list.stats.remaining"
 msgstr "remaining"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoList.jsx:36
-msgid "todo.list.noTasks"
-msgstr "No tasks to show"
+#: src/components/Lists/ListSidebar.jsx:29
+msgid "lists.newSublist"
+msgstr "New sub-list"
+
+#. js-lingui-explicit-id
+#: src/components/Lists/ListSidebar.jsx:30
+msgid "lists.new"
+msgstr "New list"
+
+#. js-lingui-explicit-id
+#: src/components/Lists/ListSidebar.jsx:47
+msgid "lists.create"
+msgstr "Create"
+
+#. js-lingui-explicit-id
+#: src/components/Lists/ListSidebar.jsx:80
+#: src/components/Lists/ListSidebar.jsx:131
+#: src/components/Lists/ListSidebar.jsx:132
+msgid "lists.rename"
+msgstr "Rename list {name}"
+
+#. js-lingui-explicit-id
+#: src/components/Lists/ListSidebar.jsx:94
+msgid "lists.deleteConfirm"
+msgstr "Delete the list \"{name}\"? Its sub-lists and all their tasks will be deleted too."
+
+#. js-lingui-explicit-id
+#: src/components/Lists/ListSidebar.jsx:110
+msgid "lists.remaining"
+msgstr "{count, plural, one {# task left} other {# tasks left}}"
+
+#. js-lingui-explicit-id
+#: src/components/Lists/ListSidebar.jsx:122
+#: src/components/Lists/ListSidebar.jsx:123
+msgid "lists.addSublist"
+msgstr "Add a sub-list to {name}"
+
+#. js-lingui-explicit-id
+#: src/components/Lists/ListSidebar.jsx:140
+#: src/components/Lists/ListSidebar.jsx:141
+msgid "lists.delete"
+msgstr "Delete list {name}"
+
+#. js-lingui-explicit-id
+#: src/components/Lists/ListSidebar.jsx:179
+msgid "lists.title"
+msgstr "My lists"
 
 #. js-lingui-explicit-id
 #: src/components/Layout/Footer.jsx:7
@@ -137,6 +267,16 @@ msgid "Navbar.archives"
 msgstr "Archives"
 
 #. js-lingui-explicit-id
+#: src/components/Home/DayProgress.jsx:17
+msgid "home.day.remaining"
+msgstr "{percent}% of the day left ({hours} h {minutes})"
+
+#. js-lingui-explicit-id
+#: src/components/Home/DayProgress.jsx:33
+msgid "home.day.title"
+msgstr "Time left today"
+
+#. js-lingui-explicit-id
 #: src/components/Home/DayStats.jsx:13
 msgid "home.stats.today"
 msgstr "Today"
@@ -162,12 +302,12 @@ msgid "home.stats.remaining"
 msgstr "Remaining"
 
 #. js-lingui-explicit-id
-#: src/components/Home/Home.jsx:19
+#: src/components/Home/Home.jsx:20
 msgid "home.title"
 msgstr "Welcome"
 
 #. js-lingui-explicit-id
-#: src/components/Home/Home.jsx:29
+#: src/components/Home/Home.jsx:32
 msgid "home.seeTodos"
 msgstr "See all my tasks"
 

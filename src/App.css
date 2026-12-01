@@ -214,22 +214,37 @@ footer {
   box-sizing: inherit;
 }
 
-.due-date-field {
+.todo-form-options,
+.todo-form-view {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 10px 20px;
   margin-top: 15px;
   font-size: 16px;
 }
 
-.due-date-field input {
+.todo-form-options label,
+.todo-form-view label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.todo-form-view .filter-buttons {
+  margin-top: 0;
+}
+
+.todo-form input[type="date"],
+.todo-form select,
+.todo-edit-form input[type="date"],
+.todo-edit-form select {
   padding: 6px;
   font-size: 16px;
 }
 
 .todo-due-date {
-  margin-left: auto;
-  margin-right: 15px;
+  margin-left: 12px;
   font-size: 15px;
   color: #555555;
   white-space: nowrap;
@@ -238,4 +253,50 @@ footer {
 .todo-due-date.overdue {
   color: #c00000;
   font-weight: 600;
+}
+
+.priority-badge {
+  margin-left: 12px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.priority-high {
+  background: #fde2e2;
+  color: #a10000;
+}
+
+.priority-medium {
+  background: #fff0d1;
+  color: #8a5300;
+}
+
+.priority-low {
+  background: #e3effd;
+  color: #1d4f91;
+}
+
+.todo-actions {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  margin-right: 15px;
+}
+
+.todo-edit-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin-right: 25px;
+}
+
+.todo-edit-form input[type="text"] {
+  flex: 1 1 250px;
+  width: auto;
+  margin: 0;
 }

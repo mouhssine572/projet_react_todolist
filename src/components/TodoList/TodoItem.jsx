@@ -1,54 +1,102 @@
 import { useState } from "react";
 import { Trans, useLingui } from "@lingui/react";
+import { Pencil } from "lucide-react";
 import { useTodoContext } from "../../contexts/TodoContext";
 import { formatDateKey, todayKey } from "../../utils/date";
+import { ListSelect, PriorityBadge, PrioritySelect } from "./TodoFields";
+
+// Formulaire d'édition : texte, échéance, priorité et liste
+function TodoEditForm({ todo, onClose }) {
+  const { i18n } = useLingui();
+  const { actions } = useTodoContext();
+  const [text, setText] = useState(todo.text);
+  const [dueDate, setDueDate] = useState(todo.dueDate ?? "");
+  const [priority, setPriority] = useState(todo.priority ?? "");
+  const [listId, setListId] = useState(todo.listId ?? "");
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const trimmedText = text.trim();
+    if (!trimmedText) return;
+    actions.updateTodo(todo.id, {
+      text: trimmedText,
+      dueDate: dueDate || null,
+      priority: priority || null,
+      listId: listId || null,
+    });
+    onClose();
+  };
+
+  const handleKeyDown = (e) => {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      onClose();
+    }
+  };
+
+  return (
+    <form
+      className="todo-edit-form"
+      onSubmit={handleSubmit}
+      onKeyDown={handleKeyDown}
+    >
+      <input
+        type="text"
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        aria-label={i18n._("todo.item.edit")}
+        autoFocus
+      />
+      <input
+        type="date"
+        value={dueDate}
+        onChange={(e) => setDueDate(e.target.value)}
+        aria-label={i18n._("todo.form.dueDate")}
+      />
+      <PrioritySelect
+        value={priority}
+        onChange={setPriority}
+        aria-label={i18n._("todo.form.priority")}
+      />
+      <ListSelect
+        value={listId}
+        onChange={setListId}
+        aria-label={i18n._("todo.form.list")}
+      />
+      <button type="submit">
+        <Trans id="todo.item.save">Enregistrer</Trans>
+      </button>
+      <button type="button" onClick={onClose}>
+        <Trans id="todo.item.cancel">Annuler</Trans>
+      </button>
+    </form>
+  );
+}
 
 export default function TodoItem({ todo }) {
   const { i18n } = useLingui();
   const { actions } = useTodoContext();
-
-  // L'édition est un état purement visuel : il reste local au composant
-  // et n'est jamais enregistré avec la tâche.
+  // L'édition est un état purement visuel : il reste local au composant.
   const [isEditing, setIsEditing] = useState(false);
-  const [editText, setEditText] = useState(todo.text);
+
   const isOverdue =
     !todo.completed && todo.dueDate && todo.dueDate < todayKey();
-
-  const startEdit = () => {
-    setEditText(todo.text);
-    setIsEditing(true);
-  };
-
-  const cancelEdit = () => {
-    setEditText(todo.text);
-    setIsEditing(false);
-  };
-
-  const saveEdit = () => {
-    const trimmedText = editText.trim();
-    if (trimmedText && trimmedText !== todo.text) {
-      actions.updateTodoText(todo.id, trimmedText);
-    }
-    setIsEditing(false);
-  };
-
-  const handleEditKeyDown = (e) => {
-    if (e.key === "Escape") {
-      e.preventDefault();
-      cancelEdit();
-    } else if (e.key === "Enter") {
-      e.preventDefault();
-      saveEdit();
-    }
-  };
 
   // Permet d'éditer au clavier (Entrée ou F2), pas seulement au double-clic
   const handleTextKeyDown = (e) => {
     if (e.key === "Enter" || e.key === "F2") {
       e.preventDefault();
-      startEdit();
+      setIsEditing(true);
     }
   };
+
+  if (isEditing) {
+    return (
+      <div className="todo-container">
+        <TodoEditForm todo={todo} onClose={() => setIsEditing(false)} />
+      </div>
+    );
+  }
 
   return (
     <div className={`todo-container ${todo.completed ? "completed" : ""}`}>
@@ -63,26 +111,16 @@ export default function TodoItem({ todo }) {
         />
       </div>
 
-      {isEditing ? (
-        <input
-          type="text"
-          value={editText}
-          onChange={(e) => setEditText(e.target.value)}
-          onKeyDown={handleEditKeyDown}
-          onBlur={saveEdit}
-          aria-label={i18n._("todo.item.edit")}
-          autoFocus
-        />
-      ) : (
-        <p
-          tabIndex={0}
-          onDoubleClick={startEdit}
-          onKeyDown={handleTextKeyDown}
-          title={i18n._("todo.item.editHint")}
-        >
-          {todo.text}
-        </p>
-      )}
+      <p
+        tabIndex={0}
+        onDoubleClick={() => setIsEditing(true)}
+        onKeyDown={handleTextKeyDown}
+        title={i18n._("todo.item.editHint")}
+      >
+        {todo.text}
+      </p>
+
+      <PriorityBadge priority={todo.priority} />
 
       {todo.dueDate && (
         <span
@@ -93,7 +131,16 @@ export default function TodoItem({ todo }) {
         </span>
       )}
 
-      <div className="todo-actions-supprimer">
+      <div className="todo-actions">
+        <button
+          type="button"
+          className="icon-button"
+          onClick={() => setIsEditing(true)}
+          aria-label={i18n._("todo.item.editButton")}
+          title={i18n._("todo.item.editButton")}
+        >
+          <Pencil size={16} aria-hidden="true" />
+        </button>
         <button type="button" onClick={() => actions.deleteTodo(todo.id)}>
           <Trans id="todo.item.delete">Supprimer</Trans>
         </button>

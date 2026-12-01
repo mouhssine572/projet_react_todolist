@@ -12,3 +12,6 @@ export const PATHS = {
     href: "/archives",
   },
 };
+
+// Adresse de la page d'une liste, ex. /todos/<id>
+export const listHref = (listId) => `${PATHS.TODOS.href}/${listId}`;

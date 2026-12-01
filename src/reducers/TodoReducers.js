@@ -1,24 +1,37 @@
 export const TODO_ACTIONS = {
-  SET_TODOS: "SET_TODOS", // Remplace la liste complète (chargement initial, resynchronisation)
+  SET_DATA: "SET_DATA", // Remplace tâches et listes (chargement, resynchronisation)
   ADD: "ADD", // Ajoute une tâche
   UPDATE: "UPDATE", // Met à jour les champs d'une tâche existante
   DELETE: "DELETE", // Supprime une tâche
+  ADD_LIST: "ADD_LIST", // Ajoute une liste
+  UPDATE_LIST: "UPDATE_LIST", // Met à jour une liste (ex. renommage)
+  DELETE_LISTS: "DELETE_LISTS", // Supprime des listes et leurs tâches
   SET_FILTER: "SET_FILTER", // Change le filtre affiché (all, active, completed)
+  SET_SORT: "SET_SORT", // Change l'ordre d'affichage (created, priority, dueDate)
   SET_LOADING: "SET_LOADING", // Indique un chargement en cours
   SET_ERROR: "SET_ERROR", // Stocke le message de la dernière erreur
 };
 
 export const initialState = {
   todos: [],
+  lists: [],
   filter: "all", // all, active, completed
+  sort: "created", // created, priority, dueDate
   isLoading: true, // true tant que le chargement initial n'est pas terminé
   error: null,
 };
 
+const updateById = (items, id, fields) =>
+  items.map((item) => (item.id === id ? { ...item, ...fields } : item));
+
 export const todoReducer = (state, action) => {
   switch (action.type) {
-    case TODO_ACTIONS.SET_TODOS:
-      return { ...state, todos: action.payload };
+    case TODO_ACTIONS.SET_DATA:
+      return {
+        ...state,
+        todos: action.payload.todos,
+        lists: action.payload.lists,
+      };
 
     case TODO_ACTIONS.ADD:
       return { ...state, todos: [...state.todos, action.payload] };
@@ -26,10 +39,10 @@ export const todoReducer = (state, action) => {
     case TODO_ACTIONS.UPDATE:
       return {
         ...state,
-        todos: state.todos.map((todo) =>
-          todo.id === action.payload.id
-            ? { ...todo, ...action.payload.fields }
-            : todo,
+        todos: updateById(
+          state.todos,
+          action.payload.id,
+          action.payload.fields,
         ),
       };
 
@@ -39,8 +52,33 @@ export const todoReducer = (state, action) => {
         todos: state.todos.filter((todo) => todo.id !== action.payload),
       };
 
+    case TODO_ACTIONS.ADD_LIST:
+      return { ...state, lists: [...state.lists, action.payload] };
+
+    case TODO_ACTIONS.UPDATE_LIST:
+      return {
+        ...state,
+        lists: updateById(
+          state.lists,
+          action.payload.id,
+          action.payload.fields,
+        ),
+      };
+
+    case TODO_ACTIONS.DELETE_LISTS: {
+      const ids = action.payload;
+      return {
+        ...state,
+        lists: state.lists.filter((list) => !ids.includes(list.id)),
+        todos: state.todos.filter((todo) => !ids.includes(todo.listId)),
+      };
+    }
+
     case TODO_ACTIONS.SET_FILTER:
       return { ...state, filter: action.payload };
+
+    case TODO_ACTIONS.SET_SORT:
+      return { ...state, sort: action.payload };
 
     case TODO_ACTIONS.SET_LOADING:
       return { ...state, isLoading: action.payload };

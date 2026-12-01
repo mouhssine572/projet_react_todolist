@@ -27,6 +27,7 @@ function App() {
       <Routes>
         <Route path={PATHS.HOME.href} element={<Home />} />
         <Route path={PATHS.TODOS.href} element={<TodoList />} />
+        <Route path={`${PATHS.TODOS.href}/:listId`} element={<TodoList />} />
         <Route path={PATHS.ARCHIVES.href} element={<PageNotFinished />} />
         {/* Redirection de la racine vers home */}
         <Route path="/" element={<Navigate to={PATHS.HOME.href} replace />} />

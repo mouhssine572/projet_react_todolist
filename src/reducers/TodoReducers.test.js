@@ -30,6 +30,24 @@ describe("todoReducer", () => {
     expect(next.todos).toEqual([todo("2")]);
   });
 
+  it("supprime des listes et les tâches qu'elles contiennent", () => {
+    const state = {
+      ...initialState,
+      lists: [{ id: "a" }, { id: "b" }],
+      todos: [
+        { ...todo("1"), listId: "a" },
+        { ...todo("2"), listId: "b" },
+        { ...todo("3"), listId: null },
+      ],
+    };
+    const next = todoReducer(state, {
+      type: TODO_ACTIONS.DELETE_LISTS,
+      payload: ["a"],
+    });
+    expect(next.lists).toEqual([{ id: "b" }]);
+    expect(next.todos.map((t) => t.id)).toEqual(["2", "3"]);
+  });
+
   it("ne modifie pas l'état pour une action inconnue", () => {
     expect(todoReducer(initialState, { type: "INCONNUE" })).toBe(initialState);
   });

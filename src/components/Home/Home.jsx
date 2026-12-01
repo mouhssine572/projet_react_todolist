@@ -5,6 +5,7 @@ import { useTodoContext } from "../../contexts/TodoContext";
 import { todayKey } from "../../utils/date";
 import { PATHS } from "../../paths";
 import DayStats from "./DayStats";
+import DayProgress from "./DayProgress";
 import MyCalendar from "./Calendar";
 import "./Home.css";
 
@@ -18,6 +19,8 @@ export default function Home() {
       <h1>
         <Trans id="home.title">Bienvenue</Trans>
       </h1>
+
+      <DayProgress />
 
       <div className="home-content">
         <div className="home-summary">

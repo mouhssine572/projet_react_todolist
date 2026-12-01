@@ -1,0 +1,165 @@
+.todos-page {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.todos-page .todo-app {
+  flex: 1 1 500px;
+  min-width: 0;
+}
+
+.list-sidebar {
+  flex: 0 0 260px;
+  margin: 25px 0 25px 25px;
+  padding: 20px;
+  border: 1px solid #000000;
+}
+
+.list-sidebar h2 {
+  margin: 0 0 12px;
+  font-size: 20px;
+}
+
+/* Annule le style global des <ul> (affichés en ligne) */
+.list-tree {
+  display: block;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list-tree .list-tree {
+  padding-left: 16px;
+  border-left: 1px solid #cccccc;
+  margin-left: 8px;
+}
+
+.list-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.list-link {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  color: #000000;
+  text-decoration: none;
+  overflow: hidden;
+}
+
+.list-link:hover {
+  background: #f2f2f2;
+}
+
+.list-link.active {
+  background: #000000;
+  color: #ffffff;
+}
+
+.list-link-all {
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.list-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.list-count {
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+.list-row-actions {
+  display: flex;
+  opacity: 0.4;
+}
+
+.list-row:hover .list-row-actions,
+.list-row:focus-within .list-row-actions {
+  opacity: 1;
+}
+
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+
+.new-list-form,
+.rename-list-form {
+  display: flex;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.list-sidebar input[type="text"] {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  padding: 6px;
+  font-size: 15px;
+}
+
+.breadcrumb {
+  margin: 25px 25px 0;
+  font-size: 15px;
+}
+
+.breadcrumb a {
+  color: #555555;
+}
+
+.sublists {
+  margin: 0 25px 20px;
+}
+
+.sublists h2,
+.todo-group h2 {
+  font-size: 18px;
+  margin: 20px 25px 8px;
+}
+
+.sublists h2 {
+  margin-left: 0;
+}
+
+.sublist-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sublist-card {
+  display: flex;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 1px solid #000000;
+  border-radius: 8px;
+  color: #000000;
+  text-decoration: none;
+}
+
+.sublist-card:hover {
+  background: #000000;
+  color: #ffffff;
+}
+
+.sublist-stats {
+  opacity: 0.7;
+}
+
+.todo-group h2 a {
+  color: #000000;
+}

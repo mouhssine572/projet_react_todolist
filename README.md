@@ -10,9 +10,12 @@ Ce projet a commencé comme un projet de cours (FISA, semestre 6). Je le fais é
 
 ## Fonctionnalités
 
-- **Gérer ses tâches** : ajouter, cocher, modifier (double-clic, ou Entrée / F2 au clavier) et supprimer
-- **Filtrer** les tâches : toutes, actives ou terminées, avec un compteur de progression
-- **Sauvegarde automatique** dans le navigateur : les tâches sont conservées après un rechargement
+- **Gérer ses tâches** : ajouter, cocher, modifier (bouton, double-clic, ou Entrée / F2 au clavier) et supprimer
+- **Échéance et priorité** : chaque tâche peut avoir une date d'échéance (affichée en rouge si elle est dépassée) et une priorité haute, moyenne ou basse
+- **Listes et sous-listes** : ranger ses tâches dans des listes imbriquées sur plusieurs niveaux, les renommer, les supprimer ; la vue « Toutes les tâches » les regroupe par liste
+- **Filtrer et trier** : tâches toutes, actives ou terminées ; tri par date d'ajout, priorité ou échéance
+- **Accueil** : la part de la journée restante (en % et en heures), le résumé des tâches du jour (total, réalisées, restantes) et un calendrier qui marque les jours chargés
+- **Sauvegarde automatique** dans le navigateur : tâches et listes sont conservées après un rechargement
 - **Interface bilingue** français / anglais : la langue choisie est mémorisée, sinon celle du navigateur est utilisée
 - **Accessibilité** : barre de navigation pilotable aux flèches du clavier (modèle ARIA _menubar_), libellés ARIA, états `aria-pressed`
 - **Navigation** entre pages avec React Router, et pages d'erreur 404 / 503
@@ -32,12 +35,15 @@ Ce projet a commencé comme un projet de cours (FISA, semestre 6). Je le fais é
 ```
 src/
 ├── components/
-│   ├── TodoList/      # TodoList, TodoItem, TodoForm
+│   ├── Home/          # Accueil : barre de la journée, résumé du jour, calendrier
+│   ├── TodoList/      # Page des tâches, TodoItem, TodoForm, champs partagés
+│   ├── Lists/         # Arbre des listes (création, sous-listes, renommage)
 │   ├── Layout/        # Navbar, Footer, LangSelector
 │   └── ErrorPages/    # Pages 404 et 503
 ├── contexts/          # TodoContext (contexte + hook) et TodoProvider (logique)
 ├── reducers/          # todoReducer : toutes les transitions d'état
-├── services/          # todoStorage : accès aux données
+├── services/          # todoStorage : accès aux données (tâches et listes)
+├── utils/             # Dates, arbre des listes, priorités
 ├── locales/           # Traductions fr / en (.po)
 ├── i18n.js            # Chargement et choix de la langue
 └── paths.js           # Routes de l'application

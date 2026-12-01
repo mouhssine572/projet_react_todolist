@@ -1,54 +1,116 @@
-// Couche d'accès aux données des tâches.
+// Couche d'accès aux données (tâches et listes).
 //
 // Toutes les fonctions sont asynchrones et lèvent une erreur en cas d'échec :
-// le reste de l'application ne sait pas où les tâches sont stockées.
+// le reste de l'application ne sait pas où les données sont stockées.
 // Aujourd'hui c'est le localStorage du navigateur ; demain un vrai backend
 // (ex. Supabase) pourra remplacer ce fichier sans toucher aux composants.
+//
+// Tâche : { id, text, completed, dueDate, priority, listId, createdAt }
+//   dueDate  : "AAAA-MM-JJ" ou null
+//   priority : "high" | "medium" | "low" | null
+//   listId   : id de la liste, ou null si la tâche n'est dans aucune liste
+// Liste : { id, name, parentId, createdAt } (parentId null = liste racine)
 
-const STORAGE_KEY = "todolist.todos";
+import { getDescendantIds } from "../utils/lists";
 
-function readAll() {
-  const raw = localStorage.getItem(STORAGE_KEY);
+const TODOS_KEY = "todolist.todos";
+const LISTS_KEY = "todolist.lists";
+
+function readAll(key) {
+  const raw = localStorage.getItem(key);
   if (!raw) return [];
-  const todos = JSON.parse(raw);
-  if (!Array.isArray(todos)) {
-    throw new Error("Données de tâches invalides dans le stockage");
+  const items = JSON.parse(raw);
+  if (!Array.isArray(items)) {
+    throw new Error(`Données invalides dans le stockage (${key})`);
   }
-  return todos;
+  return items;
 }
 
-function writeAll(todos) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
+function writeAll(key, items) {
+  localStorage.setItem(key, JSON.stringify(items));
 }
+
+function updateItem(key, id, fields) {
+  const items = readAll(key);
+  const existing = items.find((item) => item.id === id);
+  if (!existing) {
+    throw new Error(`Élément introuvable : ${id}`);
+  }
+  const updated = { ...existing, ...fields };
+  writeAll(
+    key,
+    items.map((item) => (item.id === id ? updated : item)),
+  );
+  return updated;
+}
+
+// --- Tâches ---
 
 export async function fetchTodos() {
-  return readAll();
+  return readAll(TODOS_KEY);
 }
 
-// dueDate : "AAAA-MM-JJ" ou null si la tâche n'a pas d'échéance
-export async function createTodo(text, dueDate = null) {
+export async function createTodo({
+  text,
+  dueDate = null,
+  priority = null,
+  listId = null,
+}) {
   const todo = {
     id: crypto.randomUUID(),
     text,
     completed: false,
     dueDate,
+    priority,
+    listId,
     createdAt: new Date().toISOString(),
   };
-  writeAll([...readAll(), todo]);
+  writeAll(TODOS_KEY, [...readAll(TODOS_KEY), todo]);
   return todo;
 }
 
 export async function updateTodo(id, fields) {
-  const todos = readAll();
-  const existing = todos.find((todo) => todo.id === id);
-  if (!existing) {
-    throw new Error(`Tâche introuvable : ${id}`);
-  }
-  const updated = { ...existing, ...fields };
-  writeAll(todos.map((todo) => (todo.id === id ? updated : todo)));
-  return updated;
+  return updateItem(TODOS_KEY, id, fields);
 }
 
 export async function deleteTodo(id) {
-  writeAll(readAll().filter((todo) => todo.id !== id));
+  writeAll(
+    TODOS_KEY,
+    readAll(TODOS_KEY).filter((todo) => todo.id !== id),
+  );
+}
+
+// --- Listes ---
+
+export async function fetchLists() {
+  return readAll(LISTS_KEY);
+}
+
+export async function createList(name, parentId = null) {
+  const list = {
+    id: crypto.randomUUID(),
+    name,
+    parentId,
+    createdAt: new Date().toISOString(),
+  };
+  writeAll(LISTS_KEY, [...readAll(LISTS_KEY), list]);
+  return list;
+}
+
+export async function updateList(id, fields) {
+  return updateItem(LISTS_KEY, id, fields);
+}
+
+// Supprime la liste, toutes ses sous-listes et toutes leurs tâches
+export async function deleteList(id) {
+  const lists = readAll(LISTS_KEY);
+  const removedIds = getDescendantIds(lists, id);
+  writeAll(
+    LISTS_KEY,
+    lists.filter((list) => !removedIds.includes(list.id)),
+  );
+  writeAll(
+    TODOS_KEY,
+    readAll(TODOS_KEY).filter((todo) => !removedIds.includes(todo.listId)),
+  );
 }

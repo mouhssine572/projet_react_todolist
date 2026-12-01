@@ -1,13 +1,21 @@
 import { describe, it, expect } from "vitest";
-import { fetchTodos, createTodo, updateTodo, deleteTodo } from "./todoStorage";
+import {
+  fetchTodos,
+  createTodo,
+  updateTodo,
+  deleteTodo,
+  fetchLists,
+  createList,
+  deleteList,
+} from "./todoStorage";
 
-describe("todoStorage", () => {
+describe("todoStorage — tâches", () => {
   it("renvoie une liste vide au premier lancement", async () => {
     expect(await fetchTodos()).toEqual([]);
   });
 
   it("enregistre, modifie et supprime une tâche", async () => {
-    const created = await createTodo("Acheter du pain");
+    const created = await createTodo({ text: "Acheter du pain" });
     expect(await fetchTodos()).toEqual([created]);
 
     await updateTodo(created.id, { completed: true });
@@ -19,5 +27,22 @@ describe("todoStorage", () => {
 
   it("lève une erreur pour une tâche inexistante", async () => {
     await expect(updateTodo("inconnue", { text: "x" })).rejects.toThrow();
+  });
+});
+
+describe("todoStorage — listes", () => {
+  it("supprime une liste avec ses sous-listes et leurs tâches", async () => {
+    const travail = await createList("Travail");
+    const projet = await createList("Projet", travail.id);
+    const perso = await createList("Perso");
+    await createTodo({ text: "Dans travail", listId: travail.id });
+    await createTodo({ text: "Dans projet", listId: projet.id });
+    const kept = await createTodo({ text: "Dans perso", listId: perso.id });
+    const free = await createTodo({ text: "Sans liste" });
+
+    await deleteList(travail.id);
+
+    expect(await fetchLists()).toEqual([perso]);
+    expect(await fetchTodos()).toEqual([kept, free]);
   });
 });

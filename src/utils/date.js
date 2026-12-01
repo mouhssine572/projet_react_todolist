@@ -26,3 +26,19 @@ export function formatDateKey(key, locale) {
     year: "numeric",
   });
 }
+
+// Part de la journée restante (la journée commence à 00h00).
+// La fin de journée est calculée par date (et non +24 h) pour gérer
+// les changements d'heure, où une journée dure 23 h ou 25 h.
+export function getDayProgress(now = new Date()) {
+  const start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const end = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  const total = end - start;
+  const remaining = end - now;
+  const totalMinutesLeft = Math.ceil(remaining / 60000);
+  return {
+    remainingPercent: Math.round((remaining / total) * 100),
+    remainingHours: Math.floor(totalMinutesLeft / 60),
+    remainingMinutes: totalMinutesLeft % 60,
+  };
+}

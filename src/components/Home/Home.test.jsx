@@ -52,4 +52,17 @@ describe("Home", () => {
       await screen.findByText("Aucune tâche prévue ce jour."),
     ).toBeInTheDocument();
   });
+
+  it("affiche la part de la journée restante", async () => {
+    renderHome([]);
+    const bar = await screen.findByRole("progressbar", {
+      name: "Temps restant aujourd'hui",
+    });
+    const percent = Number(bar.getAttribute("aria-valuenow"));
+    expect(percent).toBeGreaterThanOrEqual(0);
+    expect(percent).toBeLessThanOrEqual(100);
+    expect(
+      screen.getByText(/^Il reste \d+ % de la journée/),
+    ).toBeInTheDocument();
+  });
 });

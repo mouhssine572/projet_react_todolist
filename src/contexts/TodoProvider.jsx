@@ -6,17 +6,42 @@ import {
   TODO_ACTIONS,
 } from "../reducers/TodoReducers.js";
 import * as todoStorage from "../services/todoStorage";
+import { getDescendantIds } from "../utils/lists";
+import { priorityRank } from "../utils/priority";
+
+// Fonctions de tri des tâches, selon state.sort
+const SORTERS = {
+  created: (a, b) => (a.createdAt ?? "").localeCompare(b.createdAt ?? ""),
+  priority: (a, b) =>
+    priorityRank(a.priority) - priorityRank(b.priority) ||
+    SORTERS.created(a, b),
+  // Tâches datées d'abord (de la plus proche à la plus lointaine), puis les autres
+  dueDate: (a, b) => {
+    if (a.dueDate && b.dueDate) return a.dueDate.localeCompare(b.dueDate);
+    if (a.dueDate) return -1;
+    if (b.dueDate) return 1;
+    return SORTERS.created(a, b);
+  },
+};
+
+const countStats = (todos) => {
+  const completed = todos.filter((todo) => todo.completed).length;
+  return { total: todos.length, completed, active: todos.length - completed };
+};
 
 export function TodoProvider({ children }) {
   // Le reducer est l'unique source de vérité côté interface.
   const [state, dispatch] = useReducer(todoReducer, initialState);
 
-  // Recharge la liste depuis le stockage. Sert au chargement initial
+  // Recharge tâches et listes depuis le stockage. Sert au chargement initial
   // et à revenir à un état cohérent après une erreur.
   const reload = useCallback(async () => {
     try {
-      const todos = await todoStorage.fetchTodos();
-      dispatch({ type: TODO_ACTIONS.SET_TODOS, payload: todos });
+      const [todos, lists] = await Promise.all([
+        todoStorage.fetchTodos(),
+        todoStorage.fetchLists(),
+      ]);
+      dispatch({ type: TODO_ACTIONS.SET_DATA, payload: { todos, lists } });
     } catch (err) {
       dispatch({ type: TODO_ACTIONS.SET_ERROR, payload: err.message });
     }
@@ -34,76 +59,104 @@ export function TodoProvider({ children }) {
     dispatch({ type: TODO_ACTIONS.SET_ERROR, payload: null });
     if (optimisticAction) dispatch(optimisticAction);
     try {
-      await persist();
+      return await persist();
     } catch (err) {
       dispatch({ type: TODO_ACTIONS.SET_ERROR, payload: err.message });
       await reload();
+      return null;
     }
   };
 
   const actions = {
-    addTodo: (text, dueDate = null) =>
+    // fields : { text, dueDate, priority, listId }
+    addTodo: (fields) =>
       runOptimistic(null, async () => {
         // L'id est généré par le stockage : on attend sa réponse avant d'afficher.
-        const todo = await todoStorage.createTodo(text, dueDate);
+        const todo = await todoStorage.createTodo(fields);
         dispatch({ type: TODO_ACTIONS.ADD, payload: todo });
+        return todo;
       }),
+
+    updateTodo: (id, fields) =>
+      runOptimistic(
+        { type: TODO_ACTIONS.UPDATE, payload: { id, fields } },
+        () => todoStorage.updateTodo(id, fields),
+      ),
+
+    toggleTodo: (id) => {
+      const todo = state.todos.find((t) => t.id === id);
+      if (!todo) return;
+      return actions.updateTodo(id, { completed: !todo.completed });
+    },
 
     deleteTodo: (id) =>
       runOptimistic({ type: TODO_ACTIONS.DELETE, payload: id }, () =>
         todoStorage.deleteTodo(id),
       ),
 
-    toggleTodo: (id) => {
-      const todo = state.todos.find((t) => t.id === id);
-      if (!todo) return;
-      const fields = { completed: !todo.completed };
+    // Renvoie la liste créée (ou null en cas d'erreur)
+    addList: (name, parentId = null) =>
+      runOptimistic(null, async () => {
+        const list = await todoStorage.createList(name, parentId);
+        dispatch({ type: TODO_ACTIONS.ADD_LIST, payload: list });
+        return list;
+      }),
+
+    renameList: (id, name) => {
+      const fields = { name };
       return runOptimistic(
-        { type: TODO_ACTIONS.UPDATE, payload: { id, fields } },
-        () => todoStorage.updateTodo(id, fields),
+        { type: TODO_ACTIONS.UPDATE_LIST, payload: { id, fields } },
+        () => todoStorage.updateList(id, fields),
       );
     },
 
-    updateTodoText: (id, text) => {
-      const fields = { text };
-      return runOptimistic(
-        { type: TODO_ACTIONS.UPDATE, payload: { id, fields } },
-        () => todoStorage.updateTodo(id, fields),
-      );
-    },
+    // Supprime la liste, ses sous-listes et toutes leurs tâches
+    deleteList: (id) =>
+      runOptimistic(
+        {
+          type: TODO_ACTIONS.DELETE_LISTS,
+          payload: getDescendantIds(state.lists, id),
+        },
+        () => todoStorage.deleteList(id),
+      ),
 
     setFilter: (filter) =>
       dispatch({ type: TODO_ACTIONS.SET_FILTER, payload: filter }),
+
+    setSort: (sort) => dispatch({ type: TODO_ACTIONS.SET_SORT, payload: sort }),
+  };
+
+  // Tâches d'une liste et de toutes ses sous-listes (toutes si listId est null)
+  const todosInTree = (listId) => {
+    if (!listId) return state.todos;
+    const ids = getDescendantIds(state.lists, listId);
+    return state.todos.filter((todo) => ids.includes(todo.listId));
   };
 
   const selectors = {
-    getTodos: () => {
-      switch (state.filter) {
-        case "active":
-          return state.todos.filter((todo) => !todo.completed);
-        case "completed":
-          return state.todos.filter((todo) => todo.completed);
-        default:
-          return state.todos;
+    // Tâches à afficher, filtrées et triées.
+    // listId : uniquement les tâches de cette liste ; undefined : toutes les tâches
+    getTodos: (listId) => {
+      let todos =
+        listId === undefined
+          ? state.todos
+          : state.todos.filter((todo) => (todo.listId ?? null) === listId);
+
+      if (state.filter === "active") {
+        todos = todos.filter((todo) => !todo.completed);
+      } else if (state.filter === "completed") {
+        todos = todos.filter((todo) => todo.completed);
       }
+
+      return [...todos].sort(SORTERS[state.sort] ?? SORTERS.created);
     },
 
-    getStats: () => {
-      const total = state.todos.length;
-      const completed = state.todos.filter((todo) => todo.completed).length;
-      return { total, completed, active: total - completed };
-    },
+    // Statistiques d'une liste, sous-listes comprises (toutes les tâches sans listId)
+    getStats: (listId = null) => countStats(todosInTree(listId)),
 
     // Statistiques des tâches dont l'échéance tombe le jour donné ("AAAA-MM-JJ")
-    getStatsForDate: (dateKey) => {
-      const todos = state.todos.filter((todo) => todo.dueDate === dateKey);
-      const completed = todos.filter((todo) => todo.completed).length;
-      return {
-        total: todos.length,
-        completed,
-        active: todos.length - completed,
-      };
-    },
+    getStatsForDate: (dateKey) =>
+      countStats(state.todos.filter((todo) => todo.dueDate === dateKey)),
 
     // Ensemble des jours qui ont au moins une tâche, pour le calendrier
     getDueDates: () =>
