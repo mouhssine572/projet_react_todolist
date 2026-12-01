@@ -1,10 +1,12 @@
 # Ma Todo List
 
+[![CI](https://github.com/mouhssine572/projet_react_todolist/actions/workflows/ci.yml/badge.svg)](https://github.com/mouhssine572/projet_react_todolist/actions/workflows/ci.yml)
+
 Application de gestion de tâches en **React**, bilingue français / anglais, utilisable entièrement au clavier.
 
 Ce projet a commencé comme un projet de cours (FISA, semestre 6). Je le fais évoluer vers une application complète : synchronisation entre appareils, puis application mobile (voir la [feuille de route](#feuille-de-route)).
 
-> 🚧 Démo en ligne : bientôt disponible.
+> **Démo en ligne : https://mouhssine572.github.io/projet_react_todolist/**
 
 ## Fonctionnalités
 
@@ -74,6 +76,10 @@ L'application est alors disponible sur http://localhost:5173.
 | `yarn check-all` | Lint + mise en forme + tests (à lancer avant un commit) |
 | `yarn extract`   | Met à jour les catalogues de traduction `.po`           |
 
+### Intégration continue et déploiement
+
+À chaque push et pull request, GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) lance le lint, la vérification de mise en forme, les tests et le build. Sur `main`, si tout passe, le site est déployé automatiquement sur GitHub Pages.
+
 ### Ajouter un texte traduit
 
 1. Dans le code, utiliser `<Trans id="ma.cle">Texte français</Trans>` ou `i18n._("ma.cle")`.
@@ -83,7 +89,7 @@ L'application est alors disponible sur http://localhost:5173.
 ## Feuille de route
 
 - [x] Remise en état du projet, correction des bugs, tests automatisés
-- [ ] Démo en ligne et intégration continue (GitHub Actions)
+- [x] Démo en ligne et intégration continue (GitHub Actions)
 - [ ] Nouvelles fonctionnalités (pages Tâches et Archives, menu mobile…)
 - [ ] Backend avec comptes utilisateurs et synchronisation entre appareils
 - [ ] Application installable (PWA) sur téléphone et ordinateur

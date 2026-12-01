@@ -10,7 +10,7 @@ export default function PageNotFound() {
       </h1>
       <p>
         <img
-          src="/error404.jpg"
+          src={`${import.meta.env.BASE_URL}error404.jpg`}
           alt={i18n._("error.404.alt")}
           style={{ width: "600px", height: "auto" }}
         />
