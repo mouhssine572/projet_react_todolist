@@ -85,3 +85,33 @@
   border-radius: 7px;
   transition: width 0.5s ease;
 }
+
+.demo-data {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-bottom: 25px;
+  padding: 16px 20px;
+  border: 1px dashed #000000;
+  border-radius: 8px;
+  background: #f7f7ff;
+}
+
+.demo-data p {
+  margin: 0;
+  flex: 1 1 300px;
+  color: #000000;
+}
+
+.demo-data button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+}
+
+.demo-data:not(.demo-data-loaded) button {
+  background-color: #211af4;
+}

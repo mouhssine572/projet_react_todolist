@@ -383,12 +383,32 @@ msgid "home.stats.remaining"
 msgstr "Remaining"
 
 #. js-lingui-explicit-id
-#: src/components/Home/Home.jsx:20
+#: src/components/Home/DemoDataControls.jsx:17
+msgid "demo.loaded"
+msgstr "Examples are being shown. Your own tasks and lists will be kept if you remove them."
+
+#. js-lingui-explicit-id
+#: src/components/Home/DemoDataControls.jsx:24
+msgid "demo.clear"
+msgstr "Remove the examples"
+
+#. js-lingui-explicit-id
+#: src/components/Home/DemoDataControls.jsx:35
+msgid "demo.intro"
+msgstr "Your list is empty. Load some examples to explore the planning, lists, priorities and archives."
+
+#. js-lingui-explicit-id
+#: src/components/Home/DemoDataControls.jsx:42
+msgid "demo.load"
+msgstr "Load examples"
+
+#. js-lingui-explicit-id
+#: src/components/Home/Home.jsx:21
 msgid "home.title"
 msgstr "Welcome"
 
 #. js-lingui-explicit-id
-#: src/components/Home/Home.jsx:32
+#: src/components/Home/Home.jsx:35
 msgid "home.seeTodos"
 msgstr "See all my tasks"
 

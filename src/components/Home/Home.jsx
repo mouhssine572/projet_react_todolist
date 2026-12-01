@@ -6,6 +6,7 @@ import { todayKey } from "../../utils/date";
 import { PATHS } from "../../paths";
 import DayStats from "./DayStats";
 import DayProgress from "./DayProgress";
+import DemoDataControls from "./DemoDataControls";
 import MyCalendar from "./Calendar";
 import "./Home.css";
 
@@ -19,6 +20,8 @@ export default function Home() {
       <h1>
         <Trans id="home.title">Bienvenue</Trans>
       </h1>
+
+      <DemoDataControls />
 
       <DayProgress />
 

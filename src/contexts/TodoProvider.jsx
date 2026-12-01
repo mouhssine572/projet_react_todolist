@@ -8,6 +8,7 @@ import {
 import * as todoStorage from "../services/todoStorage";
 import { getDescendantIds } from "../utils/lists";
 import { priorityRank } from "../utils/priority";
+import { buildDemoData } from "../data/demoData";
 
 // Fonctions de tri des tâches, selon state.sort
 const SORTERS = {
@@ -141,6 +142,20 @@ export function TodoProvider({ children }) {
           .map((todo) => actions.archiveTodo(todo.id)),
       ),
 
+    // Charge les listes et tâches d'exemple, dans la langue donnée
+    loadDemoData: (locale) =>
+      runOptimistic(null, async () => {
+        await todoStorage.addDemoData(buildDemoData(locale));
+        await reload();
+      }),
+
+    // Retire les exemples ; les tâches et listes de l'utilisateur sont conservées
+    clearDemoData: () =>
+      runOptimistic(null, async () => {
+        await todoStorage.removeDemoData();
+        await reload();
+      }),
+
     // Supprime définitivement toutes les tâches archivées
     emptyArchive: () =>
       Promise.all(
@@ -200,6 +215,11 @@ export function TodoProvider({ children }) {
     // Ensemble des jours qui ont au moins une tâche, pour le calendrier
     getDueDates: () =>
       new Set(activeTodos.map((todo) => todo.dueDate).filter(Boolean)),
+
+    // Vrai si des données d'exemple sont chargées
+    hasDemoData: () =>
+      state.todos.some((todo) => todo.demo) ||
+      state.lists.some((list) => list.demo),
 
     // Tâches archivées, les plus récentes en premier
     getArchivedTodos: () =>

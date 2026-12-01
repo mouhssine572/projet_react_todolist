@@ -116,3 +116,24 @@ export async function deleteList(id) {
     readAll(TODOS_KEY).filter((todo) => !removedIds.includes(todo.listId)),
   );
 }
+
+// --- Données d'exemple (marquées demo: true) ---
+
+// Retire les éléments d'exemple, sans toucher aux données de l'utilisateur
+export async function removeDemoData() {
+  writeAll(
+    LISTS_KEY,
+    readAll(LISTS_KEY).filter((list) => !list.demo),
+  );
+  writeAll(
+    TODOS_KEY,
+    readAll(TODOS_KEY).filter((todo) => !todo.demo),
+  );
+}
+
+// Ajoute les exemples (en remplaçant ceux déjà chargés, s'il y en a)
+export async function addDemoData({ lists, todos }) {
+  await removeDemoData();
+  writeAll(LISTS_KEY, [...readAll(LISTS_KEY), ...lists]);
+  writeAll(TODOS_KEY, [...readAll(TODOS_KEY), ...todos]);
+}

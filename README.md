@@ -21,6 +21,7 @@ L'application est organisée en cinq pages :
 Et aussi :
 
 - **Édition complète** d'une tâche (texte, échéance, priorité, liste) : bouton, double-clic, ou Entrée / F2 au clavier ; une échéance dépassée s'affiche en rouge
+- **Données d'exemple** : un bouton sur l'accueil remplit l'application avec des listes et des tâches réalistes, datées par rapport au jour courant, pour en faire le tour ; un second bouton les retire sans toucher aux vraies tâches
 - **Sauvegarde automatique** dans le navigateur : tâches et listes sont conservées après un rechargement
 - **Interface bilingue** français / anglais : la langue choisie est mémorisée, sinon celle du navigateur est utilisée
 - **Accessibilité** : barre de navigation pilotable aux flèches du clavier (modèle ARIA _menubar_), libellés ARIA, états `aria-pressed`
