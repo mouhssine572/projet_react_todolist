@@ -7,6 +7,7 @@ import Home from "./components/Home/Home";
 import ListsPage from "./components/Lists/ListsPage";
 import ListDetail from "./components/Lists/ListDetail";
 import ArchivePage from "./components/Archives/ArchivePage";
+import PlanningPage from "./components/Planning/PlanningPage";
 import Footer from "./components/Layout/Footer";
 import LangSelector from "./components/Layout/LangSelector";
 import Navbar from "./components/Layout/Navbar";
@@ -29,6 +30,7 @@ function App() {
       <Routes>
         <Route path={PATHS.HOME.href} element={<Home />} />
         <Route path={PATHS.TODOS.href} element={<TodoList />} />
+        <Route path={PATHS.PLANNING.href} element={<PlanningPage />} />
         <Route path={PATHS.LISTS.href} element={<ListsPage />} />
         <Route path={`${PATHS.LISTS.href}/:listId`} element={<ListDetail />} />
         <Route path={PATHS.ARCHIVES.href} element={<ArchivePage />} />

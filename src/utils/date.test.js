@@ -1,5 +1,12 @@
 import { describe, it, expect } from "vitest";
-import { toDateKey, fromDateKey, getDayProgress } from "./date";
+import {
+  toDateKey,
+  fromDateKey,
+  getDayProgress,
+  getWorkWeekKeys,
+  getWeekendKeys,
+  getMonthKeys,
+} from "./date";
 
 describe("utilitaires de date", () => {
   it("formate une date locale en AAAA-MM-JJ", () => {
@@ -34,5 +41,38 @@ describe("getDayProgress", () => {
       new Date(2026, 5, 10, 22, 30),
     );
     expect([remainingHours, remainingMinutes]).toEqual([1, 30]);
+  });
+});
+
+describe("périodes du planning", () => {
+  // Mercredi 2 décembre 2026
+  const wednesday = new Date(2026, 11, 2, 10, 0);
+
+  it("donne les jours du lundi au vendredi de la semaine", () => {
+    expect(getWorkWeekKeys(wednesday)).toEqual([
+      "2026-11-30",
+      "2026-12-01",
+      "2026-12-02",
+      "2026-12-03",
+      "2026-12-04",
+    ]);
+  });
+
+  it("donne le samedi et le dimanche de la semaine", () => {
+    expect(getWeekendKeys(wednesday)).toEqual(["2026-12-05", "2026-12-06"]);
+  });
+
+  it("un dimanche appartient à la semaine qui se termine ce jour-là", () => {
+    const sunday = new Date(2026, 11, 6);
+    expect(getWorkWeekKeys(sunday)[0]).toBe("2026-11-30");
+    expect(getWeekendKeys(sunday)).toEqual(["2026-12-05", "2026-12-06"]);
+  });
+
+  it("donne tous les jours du mois, y compris en février bissextile", () => {
+    const december = getMonthKeys(wednesday);
+    expect(december).toHaveLength(31);
+    expect(december[0]).toBe("2026-12-01");
+    expect(december.at(-1)).toBe("2026-12-31");
+    expect(getMonthKeys(new Date(2028, 1, 10))).toHaveLength(29);
   });
 });

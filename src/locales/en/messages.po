@@ -26,7 +26,7 @@ msgstr ""
 ": \n"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:22
+#: src/App.jsx:23
 msgid "app.title"
 msgstr "My Todo List"
 
@@ -193,9 +193,59 @@ msgid "todos.title"
 msgstr "Tasks"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoList.jsx:74
+#: src/components/TodoList/TodoList.jsx:71
 msgid "todos.archiveCompleted"
 msgstr "Archive completed tasks"
+
+#. js-lingui-explicit-id
+#: src/components/Planning/PlanningPage.jsx:25
+msgid "planning.today"
+msgstr "Today"
+
+#. js-lingui-explicit-id
+#: src/components/Planning/PlanningPage.jsx:27
+msgid "planning.tomorrow"
+msgstr "Tomorrow"
+
+#. js-lingui-explicit-id
+#: src/components/Planning/PlanningPage.jsx:29
+msgid "planning.weekend"
+msgstr "Weekend"
+
+#. js-lingui-explicit-id
+#: src/components/Planning/PlanningPage.jsx:31
+msgid "planning.week"
+msgstr "This week"
+
+#. js-lingui-explicit-id
+#: src/components/Planning/PlanningPage.jsx:33
+msgid "planning.month"
+msgstr "This month"
+
+#. js-lingui-explicit-id
+#: src/components/Planning/PlanningPage.jsx:96
+msgid "planning.nothing"
+msgstr "Nothing planned"
+
+#. js-lingui-explicit-id
+#: src/components/Planning/PlanningPage.jsx:118
+msgid "planning.overdue"
+msgstr "Overdue"
+
+#. js-lingui-explicit-id
+#: src/components/Planning/PlanningPage.jsx:145
+msgid "planning.monthEmpty"
+msgstr "No tasks due this month."
+
+#. js-lingui-explicit-id
+#: src/components/Planning/PlanningPage.jsx:189
+msgid "planning.title"
+msgstr "Planning"
+
+#. js-lingui-explicit-id
+#: src/components/Planning/PlanningPage.jsx:195
+msgid "planning.periods"
+msgstr "Time period"
 
 #. js-lingui-explicit-id
 #: src/components/Lists/ListDetail.jsx:30
@@ -273,22 +323,27 @@ msgid "app.footer.copyright"
 msgstr "© 2026 Mouhssine Bairoune"
 
 #. js-lingui-explicit-id
-#: src/components/Layout/Navbar.jsx:100
+#: src/components/Layout/Navbar.jsx:107
 msgid "Navbar.home"
 msgstr "Home"
 
 #. js-lingui-explicit-id
-#: src/components/Layout/Navbar.jsx:105
+#: src/components/Layout/Navbar.jsx:112
 msgid "Navbar.todos"
 msgstr "Tasks"
 
 #. js-lingui-explicit-id
-#: src/components/Layout/Navbar.jsx:110
+#: src/components/Layout/Navbar.jsx:117
+msgid "Navbar.planning"
+msgstr "Planning"
+
+#. js-lingui-explicit-id
+#: src/components/Layout/Navbar.jsx:122
 msgid "Navbar.lists"
 msgstr "Lists"
 
 #. js-lingui-explicit-id
-#: src/components/Layout/Navbar.jsx:115
+#: src/components/Layout/Navbar.jsx:127
 msgid "Navbar.archives"
 msgstr "Archives"
 

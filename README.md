@@ -10,10 +10,11 @@ Ce projet a commencé comme un projet de cours (FISA, semestre 6). Je le fais é
 
 ## Fonctionnalités
 
-L'application est organisée en quatre pages :
+L'application est organisée en cinq pages :
 
 - **Accueil** : la part de la journée restante (en % et en heures), le résumé des tâches du jour (total, réalisées, restantes) et un calendrier qui marque les jours chargés
 - **Tâches** : créer une tâche avec une échéance, une priorité (haute, moyenne, basse) et une liste ; toutes les tâches, regroupées par liste ; filtres (toutes, actives, terminées) et tri (date d'ajout, priorité, échéance)
+- **Planning** : les tâches à faire aujourd'hui (avec celles en retard), demain, ce week-end (une colonne par jour), cette semaine (cinq colonnes, du lundi au vendredi) ou ce mois-ci (jour par jour)
 - **Listes** : organiser ses listes en arbre, avec des sous-listes sur plusieurs niveaux (créer, renommer, supprimer) ; chaque liste a sa page avec ses sous-listes et ses tâches
 - **Archives** : les tâches archivées (une par une, ou toutes les tâches terminées d'un coup) sortent des listes et des statistiques ; on peut les restaurer ou les supprimer définitivement
 
@@ -42,6 +43,7 @@ src/
 ├── components/
 │   ├── Home/          # Accueil : barre de la journée, résumé du jour, calendrier
 │   ├── TodoList/      # Page Tâches, TodoItem, TodoForm, champs partagés
+│   ├── Planning/      # Page Planning (jour, week-end, semaine, mois)
 │   ├── Lists/         # Page Listes (arbre) et page d'une liste
 │   ├── Archives/      # Page Archives
 │   ├── Layout/        # Navbar, Footer, LangSelector
@@ -102,7 +104,7 @@ L'application est alors disponible sur http://localhost:5173.
 
 - [x] Remise en état du projet, correction des bugs, tests automatisés
 - [x] Démo en ligne et intégration continue (GitHub Actions)
-- [x] Pages Accueil, Tâches, Listes et Archives ; échéances, priorités, sous-listes
+- [x] Pages Accueil, Tâches, Planning, Listes et Archives ; échéances, priorités, sous-listes
 - [ ] Menu mobile
 - [ ] Backend avec comptes utilisateurs et synchronisation entre appareils
 - [ ] Application installable (PWA) sur téléphone et ordinateur

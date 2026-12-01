@@ -7,6 +7,10 @@ export const PATHS = {
     id: "todos",
     href: "/todos",
   },
+  PLANNING: {
+    id: "planning",
+    href: "/planning",
+  },
   LISTS: {
     id: "lists",
     href: "/lists",

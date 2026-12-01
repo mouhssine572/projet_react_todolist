@@ -42,3 +42,46 @@ export function getDayProgress(now = new Date()) {
     remainingMinutes: totalMinutesLeft % 60,
   };
 }
+
+export function addDays(date, days) {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
+}
+
+// Lundi de la semaine contenant la date (la semaine commence le lundi)
+export function startOfWeek(date) {
+  const day = date.getDay(); // 0 = dimanche … 6 = samedi
+  return addDays(date, day === 0 ? -6 : 1 - day);
+}
+
+// Du lundi au vendredi de la semaine en cours
+export function getWorkWeekKeys(now = new Date()) {
+  const monday = startOfWeek(now);
+  return [0, 1, 2, 3, 4].map((i) => toDateKey(addDays(monday, i)));
+}
+
+// Samedi et dimanche de la semaine en cours
+export function getWeekendKeys(now = new Date()) {
+  const monday = startOfWeek(now);
+  return [5, 6].map((i) => toDateKey(addDays(monday, i)));
+}
+
+// Tous les jours du mois en cours
+export function getMonthKeys(now = new Date()) {
+  const daysInMonth = new Date(
+    now.getFullYear(),
+    now.getMonth() + 1,
+    0,
+  ).getDate();
+  return Array.from({ length: daysInMonth }, (_, i) =>
+    toDateKey(new Date(now.getFullYear(), now.getMonth(), i + 1)),
+  );
+}
+
+// Intitulé d'un jour, ex. "mercredi 2 décembre" / "Wednesday, December 2"
+export function formatDayHeading(key, locale) {
+  return fromDateKey(key).toLocaleDateString(locale, {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+  });
+}

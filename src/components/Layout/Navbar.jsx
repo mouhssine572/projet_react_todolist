@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import {
   Archive,
+  CalendarDays,
   ChevronDown,
   FolderTree,
   ListCheck,
@@ -109,6 +110,11 @@ export default function Navbar() {
       ...PATHS.TODOS,
       icon: ListCheck,
       label: <Trans id="Navbar.todos">Tâches</Trans>,
+    },
+    {
+      ...PATHS.PLANNING,
+      icon: CalendarDays,
+      label: <Trans id="Navbar.planning">Planning</Trans>,
     },
     {
       ...PATHS.LISTS,

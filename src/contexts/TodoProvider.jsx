@@ -182,6 +182,21 @@ export function TodoProvider({ children }) {
     getStatsForDate: (dateKey) =>
       countStats(activeTodos.filter((todo) => todo.dueDate === dateKey)),
 
+    // Planning : tâches dont l'échéance tombe le jour donné, les plus prioritaires d'abord
+    getTodosDueOn: (dateKey) =>
+      activeTodos
+        .filter((todo) => todo.dueDate === dateKey)
+        .sort(SORTERS.priority),
+
+    // Planning : tâches non terminées dont l'échéance est passée
+    getOverdueTodos: (todayDateKey) =>
+      activeTodos
+        .filter(
+          (todo) =>
+            !todo.completed && todo.dueDate && todo.dueDate < todayDateKey,
+        )
+        .sort(SORTERS.dueDate),
+
     // Ensemble des jours qui ont au moins une tâche, pour le calendrier
     getDueDates: () =>
       new Set(activeTodos.map((todo) => todo.dueDate).filter(Boolean)),

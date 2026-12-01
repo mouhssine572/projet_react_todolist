@@ -1,0 +1,102 @@
+.planning-page {
+  padding: 0 25px;
+}
+
+.planning-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.planning-tabs button {
+  padding: 8px 14px;
+}
+
+.planning-day-title,
+.planning-overdue h2,
+.planning-month-day h2 {
+  font-size: 20px;
+  margin: 20px 0 8px;
+  text-transform: capitalize;
+}
+
+.planning-overdue h2 {
+  color: #c00000;
+}
+
+/* Colonnes : 5 pour la semaine, 2 pour le week-end */
+.planning-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.planning-column {
+  padding: 12px;
+  border: 1px solid #000000;
+  border-radius: 8px;
+  min-height: 160px;
+}
+
+.planning-column.is-today {
+  border-width: 3px;
+  border-color: #211af4;
+}
+
+.planning-column h2 {
+  margin: 0 0 10px;
+  font-size: 17px;
+  text-transform: capitalize;
+}
+
+/* Annule le style global des <ul> (affichés en ligne) */
+.planning-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.planning-card {
+  padding: 8px;
+  background: #f2f2f2;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.planning-card-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: #000000;
+  cursor: pointer;
+}
+
+.planning-card.completed .planning-card-text {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.planning-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 13px;
+  color: #555555;
+}
+
+/* Le badge a une marge pensée pour les lignes de tâche, inutile ici */
+.planning-card-meta .priority-badge {
+  margin-left: 0;
+}
+
+.planning-empty {
+  margin: 0;
+  font-size: 15px;
+  color: #777777;
+}
