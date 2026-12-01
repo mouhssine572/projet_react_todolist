@@ -1,16 +1,94 @@
-# React + Vite
+# Ma Todo List
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Application de gestion de tâches en **React**, bilingue français / anglais, utilisable entièrement au clavier.
 
-Currently, two official plugins are available:
+Ce projet a commencé comme un projet de cours (FISA, semestre 6). Je le fais évoluer vers une application complète : synchronisation entre appareils, puis application mobile (voir la [feuille de route](#feuille-de-route)).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+> 🚧 Démo en ligne : bientôt disponible.
 
-## React Compiler
+## Fonctionnalités
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Gérer ses tâches** : ajouter, cocher, modifier (double-clic, ou Entrée / F2 au clavier) et supprimer
+- **Filtrer** les tâches : toutes, actives ou terminées, avec un compteur de progression
+- **Sauvegarde automatique** dans le navigateur : les tâches sont conservées après un rechargement
+- **Interface bilingue** français / anglais : la langue choisie est mémorisée, sinon celle du navigateur est utilisée
+- **Accessibilité** : barre de navigation pilotable aux flèches du clavier (modèle ARIA _menubar_), libellés ARIA, états `aria-pressed`
+- **Navigation** entre pages avec React Router, et pages d'erreur 404 / 503
 
-## Expanding the ESLint configuration
+## Technologies
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+| Domaine    | Outils                                           |
+| ---------- | ------------------------------------------------ |
+| Interface  | React 19, React Router 7, lucide-react (icônes)  |
+| Traduction | Lingui 6 (catalogues `.po`)                      |
+| Build      | Vite 8                                           |
+| Tests      | Vitest, Testing Library, jsdom                   |
+| Qualité    | ESLint (règles React Hooks, CSS, JSON), Prettier |
+
+## Architecture
+
+```
+src/
+├── components/
+│   ├── TodoList/      # TodoList, TodoItem, TodoForm
+│   ├── Layout/        # Navbar, Footer, LangSelector
+│   └── ErrorPages/    # Pages 404 et 503
+├── contexts/          # TodoContext (contexte + hook) et TodoProvider (logique)
+├── reducers/          # todoReducer : toutes les transitions d'état
+├── services/          # todoStorage : accès aux données
+├── locales/           # Traductions fr / en (.po)
+├── i18n.js            # Chargement et choix de la langue
+└── paths.js           # Routes de l'application
+```
+
+Quelques choix techniques :
+
+- **Un seul état, géré par un reducer.** `TodoProvider` combine `useReducer` et un Context React. Les composants appellent des `actions` (`addTodo`, `toggleTodo`…) et lisent l'état via des `selectors` (`getTodos`, `getStats`) : ils ne savent pas comment les données sont stockées.
+- **Mises à jour optimistes.** L'interface change immédiatement, puis la modification est enregistrée. En cas d'échec, l'erreur est affichée et la liste est rechargée depuis le stockage.
+- **Stockage isolé et remplaçable.** `services/todoStorage.js` expose une API asynchrone (`fetchTodos`, `createTodo`, `updateTodo`, `deleteTodo`). Elle utilise aujourd'hui le `localStorage`. Un backend pourra la remplacer sans toucher aux composants.
+- **Traductions dans des fichiers `.po`.** Lingui extrait les textes du code (`yarn extract`), et le plugin Vite compile les catalogues au chargement.
+
+## Lancer le projet
+
+Prérequis : **Node.js 20.19+ ou 22.12+** et **Yarn 1**.
+
+```bash
+git clone https://github.com/mouhssine572/projet_react_todolist.git
+cd projet_react_todolist
+yarn install
+yarn dev
+```
+
+L'application est alors disponible sur http://localhost:5173.
+
+### Scripts
+
+| Commande         | Rôle                                                    |
+| ---------------- | ------------------------------------------------------- |
+| `yarn dev`       | Serveur de développement                                |
+| `yarn build`     | Build de production dans `dist/`                        |
+| `yarn preview`   | Sert le build de production en local                    |
+| `yarn test`      | Lance les tests une fois (`yarn test:watch` en continu) |
+| `yarn lint`      | Analyse le code avec ESLint                             |
+| `yarn format`    | Formate le code avec Prettier                           |
+| `yarn check-all` | Lint + mise en forme + tests (à lancer avant un commit) |
+| `yarn extract`   | Met à jour les catalogues de traduction `.po`           |
+
+### Ajouter un texte traduit
+
+1. Dans le code, utiliser `<Trans id="ma.cle">Texte français</Trans>` ou `i18n._("ma.cle")`.
+2. Lancer `yarn extract`.
+3. Renseigner la traduction (`msgstr`) dans `src/locales/fr/messages.po` et `src/locales/en/messages.po`.
+
+## Feuille de route
+
+- [x] Remise en état du projet, correction des bugs, tests automatisés
+- [ ] Démo en ligne et intégration continue (GitHub Actions)
+- [ ] Nouvelles fonctionnalités (pages Tâches et Archives, menu mobile…)
+- [ ] Backend avec comptes utilisateurs et synchronisation entre appareils
+- [ ] Application installable (PWA) sur téléphone et ordinateur
+- [ ] Application iPhone
+
+## Auteur
+
+**Mouhssine Bairoune** — [GitHub](https://github.com/mouhssine572)
