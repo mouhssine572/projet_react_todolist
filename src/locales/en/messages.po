@@ -198,52 +198,94 @@ msgid "todos.archiveCompleted"
 msgstr "Archive completed tasks"
 
 #. js-lingui-explicit-id
-#: src/components/Planning/PlanningPage.jsx:25
-msgid "planning.today"
-msgstr "Today"
+#: src/components/Planning/DayColumns.jsx:108
+msgid "planning.dnd.roleDescription"
+msgstr "draggable task"
 
 #. js-lingui-explicit-id
-#: src/components/Planning/PlanningPage.jsx:27
-msgid "planning.tomorrow"
-msgstr "Tomorrow"
+#: src/components/Planning/DayColumns.jsx:131
+#: src/components/Planning/DayColumns.jsx:132
+msgid "planning.dnd.move"
+msgstr "Move \"{text}\" to another day"
 
 #. js-lingui-explicit-id
-#: src/components/Planning/PlanningPage.jsx:29
-msgid "planning.weekend"
-msgstr "Weekend"
+#: src/components/Planning/DayColumns.jsx:191
+msgid "planning.dnd.instructions"
+msgstr "Press Space or Enter to pick up the task. Use the left and right arrow keys to change the day, then Space or Enter to drop it. Press Escape to cancel."
 
 #. js-lingui-explicit-id
-#: src/components/Planning/PlanningPage.jsx:31
-msgid "planning.week"
-msgstr "This week"
+#: src/components/Planning/DayColumns.jsx:195
+msgid "planning.dnd.start"
+msgstr "Picked up task \"{text}\"."
 
 #. js-lingui-explicit-id
-#: src/components/Planning/PlanningPage.jsx:33
-msgid "planning.month"
-msgstr "This month"
+#: src/components/Planning/DayColumns.jsx:198
+msgid "planning.dnd.over"
+msgstr "\"{text}\" is over {day}."
 
 #. js-lingui-explicit-id
-#: src/components/Planning/PlanningPage.jsx:96
+#: src/components/Planning/DayColumns.jsx:199
+msgid "planning.dnd.outside"
+msgstr "\"{text}\" is not over any day."
+
+#. js-lingui-explicit-id
+#: src/components/Planning/DayColumns.jsx:202
+msgid "planning.dnd.drop"
+msgstr "\"{text}\" moved to {day}."
+
+#. js-lingui-explicit-id
+#: src/components/Planning/DayColumns.jsx:203
+#: src/components/Planning/DayColumns.jsx:205
+msgid "planning.dnd.cancel"
+msgstr "Moving \"{text}\" was cancelled."
+
+#. js-lingui-explicit-id
+#: src/components/Planning/DayColumns.jsx:231
 msgid "planning.nothing"
 msgstr "Nothing planned"
 
 #. js-lingui-explicit-id
-#: src/components/Planning/PlanningPage.jsx:118
+#: src/components/Planning/PlanningPage.jsx:23
+msgid "planning.today"
+msgstr "Today"
+
+#. js-lingui-explicit-id
+#: src/components/Planning/PlanningPage.jsx:25
+msgid "planning.tomorrow"
+msgstr "Tomorrow"
+
+#. js-lingui-explicit-id
+#: src/components/Planning/PlanningPage.jsx:27
+msgid "planning.weekend"
+msgstr "Weekend"
+
+#. js-lingui-explicit-id
+#: src/components/Planning/PlanningPage.jsx:29
+msgid "planning.week"
+msgstr "This week"
+
+#. js-lingui-explicit-id
+#: src/components/Planning/PlanningPage.jsx:31
+msgid "planning.month"
+msgstr "This month"
+
+#. js-lingui-explicit-id
+#: src/components/Planning/PlanningPage.jsx:47
 msgid "planning.overdue"
 msgstr "Overdue"
 
 #. js-lingui-explicit-id
-#: src/components/Planning/PlanningPage.jsx:145
+#: src/components/Planning/PlanningPage.jsx:74
 msgid "planning.monthEmpty"
 msgstr "No tasks due this month."
 
 #. js-lingui-explicit-id
-#: src/components/Planning/PlanningPage.jsx:189
+#: src/components/Planning/PlanningPage.jsx:118
 msgid "planning.title"
 msgstr "Planning"
 
 #. js-lingui-explicit-id
-#: src/components/Planning/PlanningPage.jsx:195
+#: src/components/Planning/PlanningPage.jsx:124
 msgid "planning.periods"
 msgstr "Time period"
 

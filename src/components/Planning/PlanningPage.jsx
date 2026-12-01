@@ -4,16 +4,14 @@ import { useTodoContext } from "../../contexts/TodoContext";
 import {
   addDays,
   formatDayHeading,
-  fromDateKey,
   getMonthKeys,
   getWeekendKeys,
   getWorkWeekKeys,
   toDateKey,
   todayKey,
 } from "../../utils/date";
-import { getListPath } from "../../utils/lists";
 import { NoTasks, TodoItems } from "../TodoList/TodoItems";
-import { PriorityBadge } from "../TodoList/TodoFields";
+import DayColumns from "./DayColumns";
 import "./Planning.css";
 
 const VIEWS = ["today", "tomorrow", "weekend", "week", "month"];
@@ -32,75 +30,6 @@ function viewLabel(i18n, view) {
     default:
       return i18n._("planning.month");
   }
-}
-
-// Carte compacte, pour les colonnes de la semaine et du week-end
-function PlanningCard({ todo }) {
-  const { state, actions } = useTodoContext();
-  const listName = getListPath(state.lists, todo.listId)
-    .map((list) => list.name)
-    .join(" › ");
-
-  return (
-    <li className={`planning-card ${todo.completed ? "completed" : ""}`}>
-      <label className="planning-card-main">
-        <input
-          type="checkbox"
-          checked={todo.completed}
-          onChange={() => actions.toggleTodo(todo.id)}
-        />
-        <span className="planning-card-text">{todo.text}</span>
-      </label>
-      {(todo.priority || listName) && (
-        <div className="planning-card-meta">
-          <PriorityBadge priority={todo.priority} />
-          {listName && <span className="planning-card-list">{listName}</span>}
-        </div>
-      )}
-    </li>
-  );
-}
-
-// Une colonne par jour (semaine de travail ou week-end)
-function DayColumns({ dateKeys }) {
-  const { i18n } = useLingui();
-  const { selectors } = useTodoContext();
-  const today = todayKey();
-
-  return (
-    <div className="planning-columns">
-      {dateKeys.map((dateKey) => {
-        const todos = selectors.getTodosDueOn(dateKey);
-        const isToday = dateKey === today;
-        return (
-          <section
-            key={dateKey}
-            className={`planning-column ${isToday ? "is-today" : ""}`}
-            aria-labelledby={`planning-day-${dateKey}`}
-            aria-current={isToday ? "date" : undefined}
-          >
-            <h2 id={`planning-day-${dateKey}`}>
-              {fromDateKey(dateKey).toLocaleDateString(i18n.locale, {
-                weekday: "long",
-                day: "numeric",
-              })}
-            </h2>
-            {todos.length > 0 ? (
-              <ul className="planning-cards">
-                {todos.map((todo) => (
-                  <PlanningCard key={todo.id} todo={todo} />
-                ))}
-              </ul>
-            ) : (
-              <p className="planning-empty">
-                <Trans id="planning.nothing">Rien de prévu</Trans>
-              </p>
-            )}
-          </section>
-        );
-      })}
-    </div>
-  );
 }
 
 // Un seul jour ; pour aujourd'hui, on ajoute les tâches en retard
