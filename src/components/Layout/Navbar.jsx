@@ -1,9 +1,9 @@
-import React, { useState, useRef, useEffect } from "react";
-import { ArchiveX, ChevronDown, ListCheck, Home } from "lucide-react";
+import { useState, useRef, useEffect } from "react";
+import { ChevronDown, ListCheck, Home } from "lucide-react";
 import "./Navbar.css";
 import { Trans } from "@lingui/react";
 import { NavLink } from "react-router";
-import { PATHS } from "../../Paths";
+import { PATHS } from "../../paths";
 
 function RegularMenuItem({ item, handleKeyDown }) {
   return (
@@ -15,7 +15,7 @@ function RegularMenuItem({ item, handleKeyDown }) {
       onKeyDown={(e) => handleKeyDown(e, item.id, false)}
     >
       <item.icon className="navbar-icon" />
-      <Trans id={item.labelId} />
+      {item.label}
     </NavLink>
   );
 }
@@ -42,7 +42,7 @@ function DropdownMenuItem({
         onMouseEnter={() => setActiveDropdown(item.id)}
       >
         <item.icon className="navbar-icon" />
-        <Trans id={item.labelId} />
+        {item.label}
         <ChevronDown
           className={`navbar-chevron ${activeDropdown === item.id ? "navbar-chevron--rotated" : ""}`}
         />
@@ -81,7 +81,7 @@ function DropDownMenu({ handleSubmenuKeyDown, setActiveDropdown, item }) {
               handleSubmenuKeyDown(e, item.id, item.children, index)
             }
           >
-            <Trans id={child.labelId} />
+            {child.label}
           </NavLink>
         ))}
       </div>
@@ -90,29 +90,27 @@ function DropDownMenu({ handleSubmenuKeyDown, setActiveDropdown, item }) {
 }
 
 export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
   const menubarRef = useRef(null);
-  const mobileMenuRef = useRef(null);
 
   const navItems = [
     {
       ...PATHS.HOME,
       icon: Home,
-      labelId: "Navbar.home",
+      label: <Trans id="Navbar.home">Accueil</Trans>,
     },
     {
       ...PATHS.TODOS,
       icon: ListCheck,
-      labelId: "Navbar.todos",
+      label: <Trans id="Navbar.todos">Tâches</Trans>,
       children: [
         {
           ...PATHS.TODOS,
-          labelId: "Navbar.todos.list",
+          label: <Trans id="Navbar.todos.list">Liste des tâches</Trans>,
         },
         {
           ...PATHS.ARCHIVES,
-          labelId: "Navbar.archives",
+          label: <Trans id="Navbar.archives">Archives</Trans>,
         },
       ],
     },
@@ -203,8 +201,6 @@ export default function Navbar() {
   };
 
   const handleSubmenuKeyDown = (event, parentId, children, currentIndex) => {
-    const items = navItems;
-
     switch (event.key) {
       case "ArrowDown": {
         event.preventDefault();
@@ -272,13 +268,6 @@ export default function Navbar() {
     const handleClickOutside = (event) => {
       if (menubarRef.current && !menubarRef.current.contains(event.target)) {
         setActiveDropdown(null);
-      }
-      if (
-        mobileMenuRef.current &&
-        !mobileMenuRef.current.contains(event.target) &&
-        !event.target.closest('[aria-label="Toggle menu"]')
-      ) {
-        setIsOpen(false);
       }
     };
 

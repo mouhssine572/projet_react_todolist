@@ -26,68 +26,78 @@ msgstr ""
 ": \n"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:17
+#: src/App.jsx:19
 msgid "app.title"
 msgstr "My Todo List"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoForm.jsx:24
-msgid "todo.form.placeholder"
-msgstr "Enter your next task..."
-
-#. js-lingui-explicit-id
-#: src/components/TodoList/TodoForm.jsx:30
-msgid "todo.form.add"
-msgstr "Add"
-
-#. js-lingui-explicit-id
-#: src/components/TodoList/TodoForm.jsx:35
+#: src/components/TodoList/TodoForm.jsx:6
 msgid "todo.form.filter.all"
 msgstr "All"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoForm.jsx:38
+#: src/components/TodoList/TodoForm.jsx:9
 msgid "todo.form.filter.active"
 msgstr "Active"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoForm.jsx:41
+#: src/components/TodoList/TodoForm.jsx:13
 msgid "todo.form.filter.completed"
 msgstr "Completed"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoForm.jsx:46
+#: src/components/TodoList/TodoForm.jsx:34
+#: src/components/TodoList/TodoForm.jsx:35
+msgid "todo.form.placeholder"
+msgstr "Enter your next task..."
+
+#. js-lingui-explicit-id
+#: src/components/TodoList/TodoForm.jsx:41
+msgid "todo.form.add"
+msgstr "Add"
+
+#. js-lingui-explicit-id
+#: src/components/TodoList/TodoForm.jsx:63
 msgid "todo.form.loading"
 msgstr "Loading ..."
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoForm.jsx:47
+#: src/components/TodoList/TodoForm.jsx:68
 msgid "todo.form.error"
 msgstr "Error: {error}"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoItem.jsx:58
-#: src/components/TodoList/TodoItem.jsx:60
+#: src/components/TodoList/TodoItem.jsx:70
+msgid "todo.item.edit"
+msgstr "Edit task"
+
+#. js-lingui-explicit-id
+#: src/components/TodoList/TodoItem.jsx:78
+msgid "todo.item.editHint"
+msgstr "Double-click or press Enter to edit"
+
+#. js-lingui-explicit-id
+#: src/components/TodoList/TodoItem.jsx:86
 msgid "todo.item.delete"
 msgstr "Delete"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoList.jsx:17
+#: src/components/TodoList/TodoList.jsx:15
 msgid "todo.app.title"
 msgstr "My Todo List"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoList.jsx:22
+#: src/components/TodoList/TodoList.jsx:20
 msgid "todo.list.stats.completed"
 msgstr "tasks completed"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoList.jsx:26
+#: src/components/TodoList/TodoList.jsx:21
 msgid "todo.list.stats.remaining"
 msgstr "remaining"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoList.jsx:44
+#: src/components/TodoList/TodoList.jsx:36
 msgid "todo.list.noTasks"
 msgstr "No tasks to show"
 
@@ -97,29 +107,34 @@ msgid "app.footer.copyright"
 msgstr "© 2026 Mouhssine Bairoune"
 
 #. js-lingui-explicit-id
-#: src/components/Layout/Header.jsx:11
-msgid "app.nav.home"
-msgstr ""
+#: src/components/Layout/Navbar.jsx:100
+msgid "Navbar.home"
+msgstr "Home"
 
 #. js-lingui-explicit-id
-#: src/components/Layout/Header.jsx:16
-msgid "app.nav.lists"
-msgstr ""
+#: src/components/Layout/Navbar.jsx:105
+msgid "Navbar.todos"
+msgstr "Tasks"
 
 #. js-lingui-explicit-id
-#: src/components/Layout/Header.jsx:21
-msgid "app.nav.contact"
-msgstr ""
+#: src/components/Layout/Navbar.jsx:109
+msgid "Navbar.todos.list"
+msgstr "Task list"
 
 #. js-lingui-explicit-id
-#: src/components/ErrorPages/PageNotFinished.jsx:9
+#: src/components/Layout/Navbar.jsx:113
+msgid "Navbar.archives"
+msgstr "Archives"
+
+#. js-lingui-explicit-id
+#: src/components/ErrorPages/PageNotFinished.jsx:7
 msgid "error.503.service.unavailable"
-msgstr ""
+msgstr "503 - Service Unavailable"
 
 #. js-lingui-explicit-id
 #: src/components/ErrorPages/PageNotFinished.jsx:12
 msgid "error.503.description"
-msgstr ""
+msgstr "The service you are looking for is currently unavailable."
 
 #. js-lingui-explicit-id
 #: src/components/ErrorPages/PageNotFound.jsx:9

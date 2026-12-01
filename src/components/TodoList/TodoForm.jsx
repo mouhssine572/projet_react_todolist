@@ -1,7 +1,18 @@
+import { useState } from "react";
 import { Trans, useLingui } from "@lingui/react";
 import { useTodoContext } from "../../contexts/TodoContext";
 
-import { useState } from "react";
+const FILTERS = [
+  { value: "all", label: <Trans id="todo.form.filter.all">Tous</Trans> },
+  {
+    value: "active",
+    label: <Trans id="todo.form.filter.active">Actifs</Trans>,
+  },
+  {
+    value: "completed",
+    label: <Trans id="todo.form.filter.completed">Terminés</Trans>,
+  },
+];
 
 export default function TodoForm() {
   const { i18n } = useLingui();
@@ -21,6 +32,7 @@ export default function TodoForm() {
       <input
         type="text"
         placeholder={i18n._("todo.form.placeholder")}
+        aria-label={i18n._("todo.form.placeholder")}
         value={taskText}
         onChange={(event) => setTaskText(event.target.value)}
       />
@@ -30,37 +42,24 @@ export default function TodoForm() {
       </button>
 
       <div className="filter-buttons">
-        <button
-          className={state.filter == "all" ? "filter-btn-active" : "filter-btn"}
-          type="button"
-          onClick={() => actions.setFilter("all")}
-        >
-          <Trans id="todo.form.filter.all">Tous</Trans>
-        </button>
-        <button
-          className={
-            state.filter == "active" ? "filter-btn-active" : "filter-btn"
-          }
-          type="button"
-          onClick={() => actions.setFilter("active")}
-        >
-          <Trans id="todo.form.filter.active">Actifs</Trans>
-        </button>
-        <button
-          className={
-            state.filter == "completed" ? "filter-btn-active" : "filter-btn"
-          }
-          type="button"
-          onClick={() => actions.setFilter("completed")}
-        >
-          <Trans id="todo.form.filter.completed">Terminés</Trans>
-        </button>
+        {FILTERS.map(({ value, label }) => (
+          <button
+            key={value}
+            type="button"
+            className={
+              state.filter === value ? "filter-btn-active" : "filter-btn"
+            }
+            aria-pressed={state.filter === value}
+            onClick={() => actions.setFilter(value)}
+          >
+            {label}
+          </button>
+        ))}
       </div>
 
-      <div className="form-status">
+      <div className="form-status" role="status">
         {state.isLoading && (
           <p>
-            {" "}
             <Trans id="todo.form.loading">Chargement...</Trans>
           </p>
         )}

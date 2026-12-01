@@ -1,8 +1,8 @@
-import React from "react";
-import { Trans } from "@lingui/react";
-import { i18n } from "../../i18n";
+import { Trans, useLingui } from "@lingui/react";
 
 export default function PageNotFound() {
+  const { i18n } = useLingui();
+
   return (
     <div className="page-not-found">
       <h1>

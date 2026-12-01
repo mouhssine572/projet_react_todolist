@@ -1,11 +1,21 @@
-import { activate } from "../../i18n.js";
-import React from "react";
+import { useLingui } from "@lingui/react";
+import { activate, LOCALES } from "../../i18n";
 
 export default function LangSelector() {
+  const { i18n } = useLingui();
+
   return (
     <div className="lang-selector">
-      <button onClick={() => activate("en")}>EN</button>
-      <button onClick={() => activate("fr")}>FR</button>
+      {LOCALES.map((locale) => (
+        <button
+          key={locale}
+          type="button"
+          aria-pressed={i18n.locale === locale}
+          onClick={() => activate(locale)}
+        >
+          {locale.toUpperCase()}
+        </button>
+      ))}
     </div>
   );
 }

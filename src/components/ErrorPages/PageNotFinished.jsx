@@ -1,6 +1,4 @@
-import React from "react";
 import { Trans } from "@lingui/react";
-import { i18n } from "../../i18n";
 
 export default function PageNotFinished() {
   return (
