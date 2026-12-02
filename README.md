@@ -17,9 +17,11 @@
 
 Une application de gestion de tâches en **React**, pensée autour du planning : on voit ce qu'il y a à faire aujourd'hui, cette semaine ou cette année, et on réorganise en glissant les cases. Elle fonctionne sur ordinateur et sur téléphone, en clair et en sombre, en français et en anglais.
 
+🎓 Projet réalisé en semestre 6 à l'**ENSICAEN**, filière informatique, puis enrichi.
+
 > Dans la démo, cliquez sur **Charger des exemples** pour la remplir de tâches réalistes. Rien à installer, aucun compte : les données restent dans votre navigateur.
 
-_**In English:** a planner-style to-do app built with React 19. Drag and drop, recurring tasks with tracking, nested subtasks, dark mode, French and English UI, keyboard support, automated tests and continuous deployment. [Live demo](https://mouhssine572.github.io/projet_react_todolist/)._
+_**In English:** a planner-style to-do app built with React 19. Drag and drop, recurring tasks with tracking, nested subtasks, dark mode, French and English UI, keyboard support, automated tests and continuous deployment. Started as a third-year project at ENSICAEN (French engineering school), computer science. [Live demo](https://mouhssine572.github.io/projet_react_todolist/)._
 
 ## Aperçu
 
@@ -131,4 +133,4 @@ L'application est alors disponible sur http://localhost:5173.
 
 **Mouhssine Bairoune** · [GitHub](https://github.com/mouhssine572)
 
-Commencé comme projet de cours (FISA, semestre 6), puis repris et développé en application complète.
+Projet réalisé en semestre 6 à l'**ENSICAEN**, filière informatique (FISA), puis développé en application complète.
