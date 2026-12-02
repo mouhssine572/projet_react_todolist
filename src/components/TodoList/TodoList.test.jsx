@@ -162,4 +162,38 @@ describe("Page Tâches", () => {
       .map((todo) => todo.id);
     expect(archived).toEqual(["1", "2", "3"]);
   });
+
+  it("recherche par mots-clés et filtre les tâches sans date", async () => {
+    const user = userEvent.setup();
+    const dueDate = "2030-01-05";
+    renderApp("/todos", {
+      lists: [{ id: "maison", name: "Maison", parentId: null }],
+      todos: [
+        { id: "1", text: "Préparer la fête", listId: "maison" },
+        { id: "2", text: "Payer le loyer", listId: "maison", dueDate },
+        { id: "3", text: "Préparer l'oral", dueDate },
+      ],
+    });
+    await screen.findByText("Préparer la fête");
+    const shown = () =>
+      [...document.querySelectorAll(".todo-container .todo-open")].map(
+        (button) => button.textContent,
+      );
+    const search = screen.getByRole("searchbox", {
+      name: "Rechercher une tâche",
+    });
+
+    await user.type(search, "preparer");
+    expect(shown()).toEqual(["Préparer la fête", "Préparer l'oral"]);
+    // Le nom de la liste compte aussi
+    await user.type(search, " maison");
+    expect(shown()).toEqual(["Préparer la fête"]);
+    await user.clear(search);
+    expect(shown()).toHaveLength(3);
+
+    await user.click(screen.getByRole("button", { name: "Sans date" }));
+    expect(shown()).toEqual(["Préparer la fête"]);
+    await user.type(search, "loyer");
+    expect(screen.getByText("Aucune tâche affichée.")).toBeInTheDocument();
+  });
 });

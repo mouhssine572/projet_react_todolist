@@ -105,27 +105,27 @@ msgstr "Task"
 #: src/components/TodoList/NewTodoDialog.jsx:78
 #: src/components/TodoList/TodoDialog.jsx:184
 #: src/components/TodoList/TodoFields.jsx:105
-#: src/components/TodoList/TodoForm.jsx:89
+#: src/components/TodoList/TodoForm.jsx:77
 msgid "todo.milestone"
 msgstr "Milestone"
 
 #. js-lingui-explicit-id
 #: src/components/TodoList/NewTodoDialog.jsx:81
 #: src/components/TodoList/SubtaskForm.jsx:59
-#: src/components/TodoList/TodoForm.jsx:59
+#: src/components/TodoList/TodoForm.jsx:47
 msgid "todo.form.add"
 msgstr "Add"
 
 #. js-lingui-explicit-id
 #: src/components/TodoList/PropertyFields.jsx:10
 #: src/components/TodoList/SubtaskForm.jsx:51
-#: src/components/TodoList/TodoForm.jsx:64
+#: src/components/TodoList/TodoForm.jsx:52
 msgid "todo.form.dueDate"
 msgstr "Due date"
 
 #. js-lingui-explicit-id
 #: src/components/TodoList/PropertyFields.jsx:18
-#: src/components/TodoList/TodoForm.jsx:72
+#: src/components/TodoList/TodoForm.jsx:60
 msgid "todo.form.quarter"
 msgstr "Time of day"
 
@@ -134,14 +134,14 @@ msgstr "Time of day"
 #: src/components/Planning/PlanningFilters.jsx:43
 #: src/components/TodoList/PropertyFields.jsx:22
 #: src/components/TodoList/SubtaskForm.jsx:56
-#: src/components/TodoList/TodoForm.jsx:76
+#: src/components/TodoList/TodoForm.jsx:64
 msgid "todo.form.priority"
 msgstr "Priority"
 
 #. js-lingui-explicit-id
 #: src/components/Planning/PlanningFilters.jsx:28
 #: src/components/TodoList/PropertyFields.jsx:29
-#: src/components/TodoList/TodoForm.jsx:80
+#: src/components/TodoList/TodoForm.jsx:68
 msgid "todo.form.list"
 msgstr "List"
 
@@ -219,7 +219,7 @@ msgstr "Delete"
 #. js-lingui-explicit-id
 #: src/components/Planning/PlanningFilters.jsx:39
 #: src/components/TodoList/TodoFields.jsx:47
-#: src/components/TodoList/TodoList.jsx:28
+#: src/components/TodoList/TodoList.jsx:40
 msgid "lists.none"
 msgstr "No list"
 
@@ -250,53 +250,65 @@ msgid "todo.dialog.open"
 msgstr "View and edit the task"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoForm.jsx:7
+#: src/components/TodoList/TodoFilters.jsx:5
 msgid "todo.form.filter.all"
 msgstr "All"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoForm.jsx:10
+#: src/components/TodoList/TodoFilters.jsx:8
 msgid "todo.form.filter.active"
 msgstr "Active"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoForm.jsx:14
+#: src/components/TodoList/TodoFilters.jsx:12
 msgid "todo.form.filter.completed"
 msgstr "Completed"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoForm.jsx:52
-#: src/components/TodoList/TodoForm.jsx:53
-msgid "todo.form.placeholder"
-msgstr "Enter your next task..."
+#: src/components/TodoList/TodoFilters.jsx:30
+#: src/components/TodoList/TodoFilters.jsx:36
+#: src/components/TodoList/TodoFilters.jsx:37
+msgid "todos.search"
+msgstr "Search tasks"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoForm.jsx:111
+#: src/components/TodoList/TodoFilters.jsx:60
+msgid "todos.undated"
+msgstr "No date"
+
+#. js-lingui-explicit-id
+#: src/components/TodoList/TodoFilters.jsx:64
 msgid "todo.form.sort"
 msgstr "Sort by"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoForm.jsx:116
+#: src/components/TodoList/TodoFilters.jsx:69
 msgid "todo.form.sort.created"
 msgstr "Date added"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoForm.jsx:118
+#: src/components/TodoList/TodoFilters.jsx:70
 msgid "todo.form.sort.priority"
 msgstr "Priority"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoForm.jsx:120
+#: src/components/TodoList/TodoFilters.jsx:71
 msgid "todo.form.sort.dueDate"
 msgstr "Due date"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoForm.jsx:128
+#: src/components/TodoList/TodoForm.jsx:40
+#: src/components/TodoList/TodoForm.jsx:41
+msgid "todo.form.placeholder"
+msgstr "Enter your next task..."
+
+#. js-lingui-explicit-id
+#: src/components/TodoList/TodoForm.jsx:84
 msgid "todo.form.loading"
 msgstr "Loading ..."
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoForm.jsx:133
+#: src/components/TodoList/TodoForm.jsx:89
 msgid "todo.form.error"
 msgstr "Error: {error}"
 
@@ -316,12 +328,12 @@ msgid "todo.list.stats.remaining"
 msgstr "remaining"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoList.jsx:58
+#: src/components/TodoList/TodoList.jsx:72
 msgid "todos.title"
 msgstr "Tasks"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoList.jsx:71
+#: src/components/TodoList/TodoList.jsx:92
 msgid "todos.archiveCompleted"
 msgstr "Archive completed tasks"
 

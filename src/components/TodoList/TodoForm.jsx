@@ -3,18 +3,6 @@ import { Trans, useLingui } from "@lingui/react";
 import { useTodoContext } from "../../contexts/TodoContext";
 import { ListSelect, PrioritySelect, QuarterSelect } from "./TodoFields";
 
-const FILTERS = [
-  { value: "all", label: <Trans id="todo.form.filter.all">Tous</Trans> },
-  {
-    value: "active",
-    label: <Trans id="todo.form.filter.active">Actifs</Trans>,
-  },
-  {
-    value: "completed",
-    label: <Trans id="todo.form.filter.completed">Terminés</Trans>,
-  },
-];
-
 // currentListId : liste affichée, proposée par défaut pour la nouvelle tâche
 export default function TodoForm({ currentListId = null }) {
   const { i18n } = useLingui();
@@ -87,38 +75,6 @@ export default function TodoForm({ currentListId = null }) {
             onChange={(event) => setMilestone(event.target.checked)}
           />
           <Trans id="todo.milestone">Tâche phare</Trans>
-        </label>
-      </div>
-
-      <div className="todo-form-view">
-        <div className="segments">
-          {FILTERS.map(({ value, label }) => (
-            <button
-              key={value}
-              type="button"
-              className={
-                state.filter === value ? "segment is-active" : "segment"
-              }
-              aria-pressed={state.filter === value}
-              onClick={() => actions.setFilter(value)}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-
-        <label>
-          <Trans id="todo.form.sort">Trier par</Trans>
-          <select
-            value={state.sort}
-            onChange={(event) => actions.setSort(event.target.value)}
-          >
-            <option value="created">{i18n._("todo.form.sort.created")}</option>
-            <option value="priority">
-              {i18n._("todo.form.sort.priority")}
-            </option>
-            <option value="dueDate">{i18n._("todo.form.sort.dueDate")}</option>
-          </select>
         </label>
       </div>
 
