@@ -11,6 +11,7 @@ export const TODO_ACTIONS = {
   SET_FILTER: "SET_FILTER", // Change le filtre affiché (all, active, completed)
   SET_SORT: "SET_SORT", // Change l'ordre d'affichage (created, priority, dueDate)
   OPEN_TODO: "OPEN_TODO", // Ouvre la fenêtre d'une tâche (null : la ferme)
+  OPEN_NEW_TODO: "OPEN_NEW_TODO", // Ouvre la fenêtre de création (null : la ferme)
   SET_LOADING: "SET_LOADING", // Indique un chargement en cours
   SET_ERROR: "SET_ERROR", // Stocke le message de la dernière erreur
 };
@@ -21,6 +22,7 @@ export const initialState = {
   filter: "all", // all, active, completed
   sort: "created", // created, priority, dueDate
   openTodoId: null, // tâche affichée dans la fenêtre de détail
+  newTodo: null, // valeurs de départ de la tâche en cours de création
   isLoading: true, // true tant que le chargement initial n'est pas terminé
   error: null,
 };
@@ -88,6 +90,9 @@ export const todoReducer = (state, action) => {
 
     case TODO_ACTIONS.OPEN_TODO:
       return { ...state, openTodoId: action.payload };
+
+    case TODO_ACTIONS.OPEN_NEW_TODO:
+      return { ...state, newTodo: action.payload };
 
     case TODO_ACTIONS.SET_LOADING:
       return { ...state, isLoading: action.payload };

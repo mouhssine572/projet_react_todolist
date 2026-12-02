@@ -1,5 +1,5 @@
-import { Trans, useLingui } from "@lingui/react";
-import { Archive } from "lucide-react";
+import { useLingui } from "@lingui/react";
+import { Archive, Trash2 } from "lucide-react";
 import { useTodoContext } from "../../contexts/TodoContext";
 import { formatDateKey, isOverdue } from "../../utils/date";
 import {
@@ -24,46 +24,50 @@ export default function TodoItem({ todo, depth = 0 }) {
       className={`todo-container ${todo.completed ? "completed" : ""}`}
       style={{ "--depth": depth }}
     >
-      <div className="checkbox-wrapper-14">
-        <input
-          id={`todo-${todo.id}`}
-          type="checkbox"
-          className="switch"
-          checked={todo.completed}
-          onChange={() => actions.toggleTodo(todo.id)}
-          aria-label={todo.text}
-        />
-      </div>
-
-      <OverdueMark todo={todo} />
-      <MilestoneStar todo={todo} />
+      <input
+        id={`todo-${todo.id}`}
+        type="checkbox"
+        checked={Boolean(todo.completed)}
+        onChange={() => actions.toggleTodo(todo.id)}
+        aria-label={todo.text}
+      />
 
       <div className="todo-main">
-        <TodoOpenButton todo={todo} />
+        <div className="todo-title">
+          <OverdueMark todo={todo} />
+          <MilestoneStar todo={todo} />
+          <TodoOpenButton todo={todo} />
+        </div>
         <TodoRelations todo={todo} />
       </div>
 
-      <PriorityBadge priority={todo.priority} />
-
-      {todo.dueDate && (
-        <span className={`todo-due-date ${isOverdue(todo) ? "overdue" : ""}`}>
-          {formatDateKey(todo.dueDate, i18n.locale)}
-        </span>
-      )}
-
-      <div className="todo-actions">
-        <button
-          type="button"
-          className="icon-button"
-          onClick={() => actions.archiveTodo(todo.id)}
-          aria-label={i18n._("todo.item.archive")}
-          title={i18n._("todo.item.archive")}
-        >
-          <Archive size={16} aria-hidden="true" />
-        </button>
-        <button type="button" onClick={() => deleteTodo(todo)}>
-          <Trans id="todo.item.delete">Supprimer</Trans>
-        </button>
+      <div className="todo-details">
+        <PriorityBadge priority={todo.priority} />
+        {todo.dueDate && (
+          <span className={`todo-due-date ${isOverdue(todo) ? "overdue" : ""}`}>
+            {formatDateKey(todo.dueDate, i18n.locale)}
+          </span>
+        )}
+        <div className="todo-actions">
+          <button
+            type="button"
+            className="icon-button"
+            onClick={() => actions.archiveTodo(todo.id)}
+            aria-label={i18n._("todo.item.archive")}
+            title={i18n._("todo.item.archive")}
+          >
+            <Archive size={16} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            className="icon-button"
+            onClick={() => deleteTodo(todo)}
+            aria-label={i18n._("todo.item.delete")}
+            title={i18n._("todo.item.delete")}
+          >
+            <Trash2 size={16} aria-hidden="true" />
+          </button>
+        </div>
       </div>
     </div>
   );

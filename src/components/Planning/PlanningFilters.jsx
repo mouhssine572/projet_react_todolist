@@ -13,7 +13,7 @@ export default function PlanningFilters({ filters, onChange, onReset }) {
 
   const toggle = (name) => ({
     type: "button",
-    className: filters[name] ? "filter-btn-active" : "filter-btn",
+    className: filters[name] ? "chip is-active" : "chip",
     "aria-pressed": filters[name],
     onClick: () => onChange(name, filters[name] ? "" : "1"),
   });
@@ -64,11 +64,7 @@ export default function PlanningFilters({ filters, onChange, onReset }) {
         </Trans>
       </button>
       {isActive && (
-        <button
-          type="button"
-          className="planning-filters-reset"
-          onClick={onReset}
-        >
+        <button type="button" className="link-button" onClick={onReset}>
           <Trans id="planning.filters.reset">Effacer les filtres</Trans>
         </button>
       )}

@@ -26,7 +26,7 @@ msgstr ""
 ": \n"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:25
+#: src/App.jsx:26
 msgid "app.title"
 msgstr "My Todo List"
 
@@ -71,10 +71,79 @@ msgid "quarter.4"
 msgstr "6 pm – 12 am"
 
 #. js-lingui-explicit-id
-#: src/components/Planning/PlanningPage.jsx:76
+#: src/components/Planning/PlanningPage.jsx:82
 #: src/utils/quarter.js:21
 msgid "quarter.none"
 msgstr "No set time"
+
+#. js-lingui-explicit-id
+#: src/components/Planning/PlanningPage.jsx:242
+#: src/components/TodoList/NewTodoDialog.jsx:43
+msgid "todo.new.title"
+msgstr "New task"
+
+#. js-lingui-explicit-id
+#: src/components/TodoList/NewTodoDialog.jsx:49
+#: src/components/TodoList/NewTodoDialog.jsx:50
+#: src/components/TodoList/TodoDialog.jsx:128
+#: src/components/TodoList/TodoDialog.jsx:129
+msgid "todo.dialog.close"
+msgstr "Close"
+
+#. js-lingui-explicit-id
+#: src/components/TodoList/NewTodoDialog.jsx:68
+msgid "todo.new.placeholder"
+msgstr "What needs doing?"
+
+#. js-lingui-explicit-id
+#: src/components/TodoList/NewTodoDialog.jsx:69
+#: src/components/TodoList/TodoDialog.jsx:142
+msgid "todo.dialog.text"
+msgstr "Task"
+
+#. js-lingui-explicit-id
+#: src/components/TodoList/NewTodoDialog.jsx:78
+#: src/components/TodoList/TodoDialog.jsx:184
+#: src/components/TodoList/TodoFields.jsx:105
+#: src/components/TodoList/TodoForm.jsx:89
+msgid "todo.milestone"
+msgstr "Milestone"
+
+#. js-lingui-explicit-id
+#: src/components/TodoList/NewTodoDialog.jsx:81
+#: src/components/TodoList/SubtaskForm.jsx:59
+#: src/components/TodoList/TodoForm.jsx:59
+msgid "todo.form.add"
+msgstr "Add"
+
+#. js-lingui-explicit-id
+#: src/components/TodoList/PropertyFields.jsx:10
+#: src/components/TodoList/SubtaskForm.jsx:51
+#: src/components/TodoList/TodoForm.jsx:64
+msgid "todo.form.dueDate"
+msgstr "Due date"
+
+#. js-lingui-explicit-id
+#: src/components/TodoList/PropertyFields.jsx:18
+#: src/components/TodoList/TodoForm.jsx:72
+msgid "todo.form.quarter"
+msgstr "Time of day"
+
+#. js-lingui-explicit-id
+#: src/components/Planning/CardContent.jsx:50
+#: src/components/Planning/PlanningFilters.jsx:43
+#: src/components/TodoList/PropertyFields.jsx:22
+#: src/components/TodoList/SubtaskForm.jsx:56
+#: src/components/TodoList/TodoForm.jsx:76
+msgid "todo.form.priority"
+msgstr "Priority"
+
+#. js-lingui-explicit-id
+#: src/components/Planning/PlanningFilters.jsx:28
+#: src/components/TodoList/PropertyFields.jsx:29
+#: src/components/TodoList/TodoForm.jsx:80
+msgid "todo.form.list"
+msgstr "List"
 
 #. js-lingui-explicit-id
 #: src/components/TodoList/SubtaskForm.jsx:36
@@ -88,114 +157,62 @@ msgid "todo.subtask.placeholder"
 msgstr "New subtask"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/SubtaskForm.jsx:51
-#: src/components/TodoList/TodoDialog.jsx:168
-#: src/components/TodoList/TodoForm.jsx:64
-msgid "todo.form.dueDate"
-msgstr "Due date"
-
-#. js-lingui-explicit-id
-#: src/components/Planning/CardContent.jsx:50
-#: src/components/Planning/PlanningFilters.jsx:43
-#: src/components/TodoList/SubtaskForm.jsx:56
-#: src/components/TodoList/TodoDialog.jsx:183
-#: src/components/TodoList/TodoForm.jsx:76
-msgid "todo.form.priority"
-msgstr "Priority"
-
-#. js-lingui-explicit-id
-#: src/components/TodoList/SubtaskForm.jsx:59
-#: src/components/TodoList/TodoForm.jsx:59
-msgid "todo.form.add"
-msgstr "Add"
-
-#. js-lingui-explicit-id
-#: src/components/TodoList/TodoDialog.jsx:39
+#: src/components/TodoList/TodoDialog.jsx:33
 msgid "todo.dialog.subtasks"
 msgstr "Subtasks"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoDialog.jsx:134
-#: src/components/TodoList/TodoDialog.jsx:135
-msgid "todo.dialog.close"
-msgstr "Close"
-
-#. js-lingui-explicit-id
-#: src/components/TodoList/TodoDialog.jsx:149
-msgid "todo.dialog.text"
-msgstr "Task"
-
-#. js-lingui-explicit-id
-#: src/components/TodoList/TodoDialog.jsx:158
+#: src/components/TodoList/TodoDialog.jsx:151
 msgid "todo.dialog.status"
 msgstr "Status"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoDialog.jsx:163
+#: src/components/TodoList/TodoDialog.jsx:156
 msgid "todo.dialog.status.todo"
 msgstr "To do"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoDialog.jsx:164
+#: src/components/TodoList/TodoDialog.jsx:157
 msgid "todo.dialog.status.done"
 msgstr "Done"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoDialog.jsx:176
-#: src/components/TodoList/TodoForm.jsx:72
-msgid "todo.form.quarter"
-msgstr "Time of day"
-
-#. js-lingui-explicit-id
-#: src/components/Planning/PlanningFilters.jsx:28
-#: src/components/TodoList/TodoDialog.jsx:190
-#: src/components/TodoList/TodoForm.jsx:80
-msgid "todo.form.list"
-msgstr "List"
-
-#. js-lingui-explicit-id
-#: src/components/TodoList/TodoDialog.jsx:194
+#: src/components/TodoList/TodoDialog.jsx:162
 msgid "todo.subtask.parent"
 msgstr "Parent task"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoDialog.jsx:207
+#: src/components/TodoList/TodoDialog.jsx:175
 msgid "todo.dialog.openParent"
 msgstr "View “{text}”"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoDialog.jsx:216
-#: src/components/TodoList/TodoFields.jsx:105
-#: src/components/TodoList/TodoForm.jsx:89
-msgid "todo.milestone"
-msgstr "Milestone"
-
-#. js-lingui-explicit-id
-#: src/components/TodoList/TodoDialog.jsx:220
+#: src/components/TodoList/TodoDialog.jsx:188
 msgid "todo.dialog.createdAt"
 msgstr "Created on {date}"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoDialog.jsx:229
+#: src/components/TodoList/TodoDialog.jsx:197
 msgid "todo.item.save"
 msgstr "Save"
 
 #. js-lingui-explicit-id
 #: src/components/Archives/ArchivePage.jsx:47
-#: src/components/TodoList/TodoDialog.jsx:245
+#: src/components/TodoList/TodoDialog.jsx:213
 msgid "archives.restore"
 msgstr "Restore"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoDialog.jsx:256
-#: src/components/TodoList/TodoItem.jsx:59
-#: src/components/TodoList/TodoItem.jsx:60
+#: src/components/TodoList/TodoDialog.jsx:224
+#: src/components/TodoList/TodoItem.jsx:56
+#: src/components/TodoList/TodoItem.jsx:57
 msgid "todo.item.archive"
 msgstr "Archive"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoDialog.jsx:261
+#: src/components/TodoList/TodoDialog.jsx:229
 #: src/components/TodoList/TodoItem.jsx:65
+#: src/components/TodoList/TodoItem.jsx:66
 msgid "todo.item.delete"
 msgstr "Delete"
 
@@ -331,7 +348,7 @@ msgstr "Move \"{text}\" to another column"
 
 #. js-lingui-explicit-id
 #: src/components/Planning/BoardColumns.jsx:143
-#: src/components/Planning/StaticColumns.jsx:30
+#: src/components/Planning/StaticColumns.jsx:40
 msgid "planning.nothing"
 msgstr "Nothing planned"
 
@@ -367,6 +384,11 @@ msgid "planning.dnd.cancel"
 msgstr "Moving \"{text}\" was cancelled."
 
 #. js-lingui-explicit-id
+#: src/components/Planning/ColumnTitle.jsx:8
+msgid "planning.addTo"
+msgstr "Add a task: {column}"
+
+#. js-lingui-explicit-id
 #: src/components/Planning/PlanningFilters.jsx:25
 msgid "planning.filters"
 msgstr "Filters"
@@ -392,62 +414,62 @@ msgid "planning.filters.subtasks"
 msgstr "Subtasks of milestones"
 
 #. js-lingui-explicit-id
-#: src/components/Planning/PlanningFilters.jsx:72
+#: src/components/Planning/PlanningFilters.jsx:68
 msgid "planning.filters.reset"
 msgstr "Clear filters"
 
 #. js-lingui-explicit-id
-#: src/components/Planning/PlanningPage.jsx:36
+#: src/components/Planning/PlanningPage.jsx:42
 msgid "planning.today"
 msgstr "Today"
 
 #. js-lingui-explicit-id
-#: src/components/Planning/PlanningPage.jsx:38
+#: src/components/Planning/PlanningPage.jsx:44
 msgid "planning.tomorrow"
 msgstr "Tomorrow"
 
 #. js-lingui-explicit-id
-#: src/components/Planning/PlanningPage.jsx:40
+#: src/components/Planning/PlanningPage.jsx:46
 msgid "planning.weekend"
 msgstr "Weekend"
 
 #. js-lingui-explicit-id
-#: src/components/Planning/PlanningPage.jsx:42
+#: src/components/Planning/PlanningPage.jsx:48
 msgid "planning.week"
 msgstr "This week"
 
 #. js-lingui-explicit-id
-#: src/components/Planning/PlanningPage.jsx:44
+#: src/components/Planning/PlanningPage.jsx:50
 msgid "planning.month"
 msgstr "This month"
 
 #. js-lingui-explicit-id
-#: src/components/Planning/PlanningPage.jsx:46
+#: src/components/Planning/PlanningPage.jsx:52
 msgid "planning.semester"
 msgstr "This semester"
 
 #. js-lingui-explicit-id
-#: src/components/Planning/PlanningPage.jsx:48
+#: src/components/Planning/PlanningPage.jsx:54
 msgid "planning.year"
 msgstr "This year"
 
 #. js-lingui-explicit-id
-#: src/components/Planning/PlanningPage.jsx:70
+#: src/components/Planning/PlanningPage.jsx:76
 msgid "planning.overdue"
 msgstr "Overdue"
 
 #. js-lingui-explicit-id
-#: src/components/Planning/PlanningPage.jsx:130
+#: src/components/Planning/PlanningPage.jsx:139
 msgid "planning.weekNumber"
 msgstr "Week {number}"
 
 #. js-lingui-explicit-id
-#: src/components/Planning/PlanningPage.jsx:198
+#: src/components/Planning/PlanningPage.jsx:234
 msgid "planning.title"
 msgstr "Planning"
 
 #. js-lingui-explicit-id
-#: src/components/Planning/PlanningPage.jsx:204
+#: src/components/Planning/PlanningPage.jsx:249
 msgid "planning.periods"
 msgstr "Time period"
 
@@ -613,7 +635,7 @@ msgid "home.title"
 msgstr "Welcome"
 
 #. js-lingui-explicit-id
-#: src/components/Home/Home.jsx:35
+#: src/components/Home/Home.jsx:34
 msgid "home.seeTodos"
 msgstr "See all my tasks"
 

@@ -23,10 +23,9 @@ export default function Home() {
 
       <DemoDataControls />
 
-      <TimeProgress />
-
       <div className="home-content">
         <div className="home-summary">
+          <TimeProgress />
           <DayStats
             dateKey={selectedDate}
             stats={selectors.getStatsForDate(selectedDate)}

@@ -1,58 +1,43 @@
-.planning-page {
-  padding: 0 25px;
-}
-
 .planning-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 20px;
-}
-
-.planning-tabs button {
-  padding: 8px 14px;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 14px;
+  overflow-x: auto;
 }
 
 .planning-filters {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 14px;
+  gap: 8px 12px;
   margin-bottom: 20px;
-  font-size: 15px;
 }
 
 .planning-filters label {
   display: flex;
   align-items: center;
   gap: 6px;
+  font-size: 14px;
+  color: var(--muted);
 }
 
 .planning-filters select {
-  max-width: 200px;
-  padding: 6px;
-  font-size: 15px;
+  max-width: 190px;
+  height: 34px;
 }
 
 .planning-filters button {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin: 0;
-  padding: 6px 12px;
-  font-size: 15px;
+  height: 34px;
+  font-size: 14px;
 }
 
-.planning-filters .planning-filters-reset {
-  background: none;
-  color: var(--link);
-  text-decoration: underline;
+.planning-panel {
+  animation: fade-in var(--speed) ease-out;
 }
 
 .planning-day-title {
-  margin: 0 0 12px;
-  font-size: 20px;
-  color: var(--ink);
+  margin-bottom: 12px;
+  color: var(--muted);
 }
 
 .planning-day-title::first-letter {
@@ -61,13 +46,7 @@
 
 /* Bandeaux au-dessus des quarts de journée : en retard, sans moment précis */
 .planning-tray {
-  margin-bottom: 16px;
-}
-
-.planning-tray h2 {
-  margin: 0 0 8px;
-  font-size: 17px;
-  text-align: left;
+  margin-bottom: 18px;
 }
 
 .planning-tray-overdue h2 {
@@ -87,70 +66,153 @@
   gap: 12px;
 }
 
+/* Quarts de journée et semaines du mois : 4 colonnes ; mois : 6 par rangée */
+.planning-columns-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.planning-columns-6 {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+
 .planning-column {
-  padding: 12px;
+  min-height: 130px;
+  padding: 10px;
   border: 1px solid var(--line);
-  border-radius: 8px;
-  min-height: 160px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition:
+    background-color var(--speed) ease,
+    border-color var(--speed) ease;
 }
 
 .planning-column.is-today {
-  border-width: 3px;
   border-color: var(--link);
 }
 
-.planning-column h2 {
-  margin: 0 0 10px;
-  font-size: 17px;
-  text-transform: capitalize;
+.planning-column.is-today h2 {
+  color: var(--link);
+}
+
+/* Colonne survolée pendant le déplacement */
+.planning-column.is-over {
+  border-color: var(--link);
+  background: var(--highlight);
+}
+
+.planning-column-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-height: 28px;
+  margin-bottom: 8px;
+}
+
+.planning-column-header h2 {
+  font-size: 15px;
+}
+
+.planning-column .planning-column-header {
+  padding-left: 4px;
+}
+
+.planning-column-header h2::first-letter {
+  text-transform: uppercase;
 }
 
 .planning-column-range {
   font-size: 13px;
   font-weight: 400;
-  text-transform: none;
   white-space: nowrap;
   color: var(--muted);
 }
 
-/* Annule le style global des <ul> (affichés en ligne) */
+.planning-add {
+  flex: none;
+}
+
+.planning-empty {
+  padding-left: 4px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
 .planning-cards {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
 }
 
+/* Couleur de la carte selon la priorité (gris clair sans priorité) */
 .planning-card {
   position: relative;
-  padding: 8px;
+  padding: 9px;
+  border-radius: var(--radius-small);
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  hyphens: auto;
   cursor: grab;
   /* Sur tactile, on laisse le défilement vertical ; l'appui long démarre le déplacement */
   touch-action: manipulation;
-  background: var(--panel);
-  border-radius: 6px;
-  font-size: 15px;
-  transition: transform 0.15s ease;
+  transition:
+    transform var(--speed) ease,
+    box-shadow var(--speed) ease;
+}
+
+.planning-card.priority-high {
+  background: var(--high-card);
+}
+
+.planning-card.priority-medium {
+  background: var(--medium-card);
+}
+
+.planning-card.priority-low {
+  background: var(--low-card);
+}
+
+/* Cartes sans glisser-déposer */
+.planning-card.is-static {
+  cursor: pointer;
 }
 
 /* Au survol, la case s'agrandit légèrement (sauf celle qu'on déplace) */
 .planning-card:hover:not(.planning-card-overlay) {
   z-index: 2;
-  transform: scale(1.04);
+  transform: scale(1.03);
+  box-shadow: var(--shadow-raised);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .planning-card {
-    transition: none;
-  }
+/* Carte d'origine pendant le déplacement */
+.planning-card.is-dragging {
+  opacity: 0.35;
 }
 
-/* Cartes sans glisser-déposer */
-.planning-card.is-static {
-  cursor: default;
-  overflow-wrap: anywhere;
+/* Copie qui suit le pointeur */
+.planning-card-overlay {
+  cursor: grabbing;
+  box-shadow: var(--shadow-raised);
+  transform: rotate(2deg);
+}
+
+.planning-card-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+}
+
+/* Alignés sur la première ligne du nom */
+.planning-card input[type="checkbox"] {
+  margin-top: 2px;
+}
+
+.planning-card .milestone-star {
+  margin-top: 3px;
 }
 
 /* Toute la carte ouvre la fenêtre de la tâche ; la case à cocher et la poignée
@@ -172,7 +234,7 @@
 
 .planning-card:has(.planning-card-text:focus-visible) {
   outline: 2px solid var(--link);
-  outline-offset: 1px;
+  outline-offset: 2px;
 }
 
 .planning-card input[type="checkbox"],
@@ -181,102 +243,48 @@
   z-index: 1;
 }
 
-.planning-card input[type="checkbox"] {
-  flex: none;
-  margin: 4px;
-}
-
-.planning-card.completed .planning-card-text {
-  text-decoration: line-through;
-  opacity: 0.6;
-}
-
-/* Couleur de la carte selon la priorité (gris clair sans priorité) */
-.planning-card.priority-high {
-  background: var(--high-card);
-}
-
-.planning-card.priority-medium {
-  background: var(--medium-card);
-}
-
-.planning-card.priority-low {
-  background: var(--low-card);
-}
-
 /* Avancement des sous-tâches, ex. 2/3 */
 .planning-card-progress {
   flex: none;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
+  line-height: 21px;
+  font-variant-numeric: tabular-nums;
   color: var(--muted);
 }
 
-.planning-empty {
-  margin: 0;
-  font-size: 15px;
-  color: var(--muted);
-}
-
-.planning-card-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 4px;
-}
-
-.planning-card-handle {
-  flex: none;
-  padding: 2px;
-  background: transparent;
-  color: var(--muted);
-  cursor: grab;
-}
-
-.planning-card-handle:hover,
-.planning-card-handle:focus-visible {
-  background: var(--strong-bg);
-  color: var(--strong-text);
-}
-
-/* Carte d'origine pendant le déplacement */
-.planning-card.is-dragging {
-  opacity: 0.35;
-}
-
-/* Copie qui suit le pointeur */
-.planning-card-overlay {
-  cursor: grabbing;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-  transform: rotate(2deg);
-}
-
-/* Colonne survolée pendant le déplacement */
-.planning-column.is-over {
-  background: var(--highlight);
-  border-style: dashed;
-}
-
-/* Quarts de journée et semaines du mois : 4 colonnes ; mois : 6 par rangée */
-.planning-columns-4 {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-.planning-columns-6 {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 8px;
-}
-
-.planning-columns-6 .planning-column {
-  padding: 8px;
+/* Avec une date, l'avancement se met sur sa ligne : plus de place pour le nom */
+.planning-card-date + .planning-card-row .planning-card-progress {
+  position: absolute;
+  top: 8px;
+  right: 9px;
 }
 
 .planning-card-date {
   display: block;
-  margin: 0 4px 4px;
+  margin-bottom: 3px;
   font-size: 13px;
-  text-align: left;
-  font-weight: 600;
   color: var(--muted);
+}
+
+.planning-card-handle {
+  flex: none;
+  margin: -1px -4px -1px 0;
+  padding: 3px 1px;
+  cursor: grab;
+}
+
+/* Avec une souris, la poignée n'apparaît qu'au survol ou au clavier */
+@media (hover: hover) {
+  .planning-card-handle {
+    opacity: 0;
+    transition: opacity var(--speed) ease;
+  }
+
+  .planning-card:hover .planning-card-handle,
+  .planning-card-handle:focus-visible {
+    opacity: 1;
+  }
 }
 
 @media (max-width: 900px) {
@@ -294,10 +302,8 @@
   .planning-columns-6 {
     grid-template-columns: minmax(0, 1fr);
   }
-}
 
-/* L'étoile reste sur la première ligne du nom */
-.planning-card .milestone-star {
-  align-self: flex-start;
-  margin-top: 4px;
+  .planning-column {
+    min-height: 0;
+  }
 }

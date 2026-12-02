@@ -14,7 +14,7 @@ L'application est organisée en cinq pages :
 
 - **Accueil** : le temps restant dans la journée, la semaine, le mois et l'année (en % et en heures ou en jours), le résumé des tâches du jour (total, réalisées, restantes) et un calendrier qui marque les jours chargés
 - **Tâches** : créer une tâche avec une échéance, une priorité (haute, moyenne, basse) et une liste ; toutes les tâches, regroupées par liste ; filtres (toutes, actives, terminées) et tri (date d'ajout, priorité, échéance)
-- **Planning** : toutes les périodes en colonnes. Aujourd'hui et demain en quatre quarts de six heures (Q1 à Q4), le week-end et la semaine par jour, le mois en quatre semaines, le semestre et l'année par mois ; la couleur d'une carte indique sa priorité et une tâche mère affiche l'avancement de ses sous-tâches (2/3) ; on glisse une tâche d'un jour ou d'un quart à l'autre, à la souris, au doigt ou au clavier ; filtres par liste, par priorité, sur les tâches phares et sur leurs sous-tâches
+- **Planning** : toutes les périodes en colonnes. Aujourd'hui et demain en quatre quarts de six heures (Q1 à Q4), le week-end et la semaine par jour, le mois en quatre semaines, le semestre et l'année par mois ; la couleur d'une carte indique sa priorité et une tâche mère affiche l'avancement de ses sous-tâches (2/3) ; un bouton + général et un par colonne créent une tâche avec la date déjà remplie ; on glisse une tâche d'un jour ou d'un quart à l'autre, à la souris, au doigt ou au clavier ; filtres par liste, par priorité, sur les tâches phares et sur leurs sous-tâches
 - **Listes** : organiser ses listes en arbre, avec des sous-listes sur plusieurs niveaux (créer, renommer, supprimer) ; chaque liste a sa page avec ses sous-listes et ses tâches
 - **Archives** : les tâches archivées (une par une, ou toutes les tâches terminées d'un coup) sortent des listes et des statistiques ; on peut les restaurer ou les supprimer définitivement
 
@@ -110,7 +110,7 @@ L'application est alors disponible sur http://localhost:5173.
 - [x] Remise en état du projet, correction des bugs, tests automatisés
 - [x] Démo en ligne et intégration continue (GitHub Actions)
 - [x] Pages Accueil, Tâches, Planning, Listes et Archives ; échéances, priorités, sous-listes, sous-tâches
-- [ ] Menu mobile
+- [x] Menu mobile (barre de navigation en bas de l'écran)
 - [ ] Backend avec comptes utilisateurs et synchronisation entre appareils
 - [ ] Application installable (PWA) sur téléphone et ordinateur
 - [ ] Application iPhone

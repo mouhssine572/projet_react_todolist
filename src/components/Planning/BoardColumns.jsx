@@ -122,7 +122,7 @@ function Cards({ todos, columnId, dateFormat }) {
 }
 
 function Column({ column }) {
-  const { id, title, range, todos, isCurrent } = column;
+  const { id, title, range, todos, isCurrent, onAdd } = column;
   const { setNodeRef, isOver } = useDroppable({ id });
 
   return (
@@ -135,7 +135,7 @@ function Column({ column }) {
       aria-labelledby={`planning-column-${id}`}
       aria-current={isCurrent ? "date" : undefined}
     >
-      <ColumnTitle id={id} title={title} range={range} />
+      <ColumnTitle id={id} title={title} range={range} onAdd={onAdd} />
       {todos.length > 0 ? (
         <Cards todos={todos} columnId={id} />
       ) : (
@@ -147,7 +147,7 @@ function Column({ column }) {
   );
 }
 
-// columns : [{ id, title, range, todos, isCurrent }]
+// columns : [{ id, title, range, todos, isCurrent, onAdd }]
 // trays : bandeaux au-dessus des colonnes, d'où l'on peut prendre des tâches
 //         [{ id, title, todos, dateFormat }] ; un bandeau vide n'est pas affiché
 // onDrop(todo, columnId) : la tâche a changé de colonne

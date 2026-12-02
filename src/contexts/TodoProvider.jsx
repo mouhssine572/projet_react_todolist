@@ -146,6 +146,13 @@ export function TodoProvider({ children }) {
 
     closeTodo: () => dispatch({ type: TODO_ACTIONS.OPEN_TODO, payload: null }),
 
+    // Fenêtre de création ; defaults : champs déjà remplis (date, liste…)
+    openNewTodo: (defaults = {}) =>
+      dispatch({ type: TODO_ACTIONS.OPEN_NEW_TODO, payload: defaults }),
+
+    closeNewTodo: () =>
+      dispatch({ type: TODO_ACTIONS.OPEN_NEW_TODO, payload: null }),
+
     setFilter: (filter) =>
       dispatch({ type: TODO_ACTIONS.SET_FILTER, payload: filter }),
 

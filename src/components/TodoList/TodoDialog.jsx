@@ -3,17 +3,11 @@ import { Trans, useLingui } from "@lingui/react";
 import { Archive, ArchiveRestore, Trash2, X } from "lucide-react";
 import { useTodoContext } from "../../contexts/TodoContext";
 import { formatDateKey, toDateKey } from "../../utils/date";
+import DialogFrame from "./DialogFrame";
+import PropertyFields from "./PropertyFields";
 import SubtaskForm from "./SubtaskForm";
-import {
-  ListSelect,
-  MilestoneStar,
-  OverdueMark,
-  ParentSelect,
-  PrioritySelect,
-  QuarterSelect,
-} from "./TodoFields";
+import { MilestoneStar, OverdueMark, ParentSelect } from "./TodoFields";
 import { useDeleteTodo } from "./useDeleteTodo";
-import "./TodoDialog.css";
 
 // Valeurs des champs du formulaire ("" = aucun)
 const toFields = (todo, parent) => ({
@@ -76,7 +70,7 @@ function Subtasks({ todo, onOpen }) {
   );
 }
 
-function TodoDetails({ todo, formRef }) {
+function TodoDetails({ todo }) {
   const { i18n } = useLingui();
   const { actions, selectors } = useTodoContext();
   const deleteTodo = useDeleteTodo();
@@ -123,7 +117,7 @@ function TodoDetails({ todo, formRef }) {
   return (
     <div className="todo-dialog-content">
       <header>
-        <h2 id="todo-dialog-title" ref={titleRef} tabIndex={-1}>
+        <h2 id="todo-dialog-title" ref={titleRef} tabIndex={-1} data-autofocus>
           <OverdueMark todo={{ ...fields, archived: todo.archived }} />{" "}
           <MilestoneStar todo={fields} /> {todo.text}
         </h2>
@@ -140,7 +134,6 @@ function TodoDetails({ todo, formRef }) {
 
       {/* data-dirty : un clic hors de la fenêtre ne doit pas perdre de saisie */}
       <form
-        ref={formRef}
         data-dirty={isDirty}
         className="todo-dialog-form"
         onSubmit={handleSubmit}
@@ -164,32 +157,7 @@ function TodoDetails({ todo, formRef }) {
             <option value="done">{i18n._("todo.dialog.status.done")}</option>
           </select>
         </label>
-        <label>
-          <Trans id="todo.form.dueDate">Échéance</Trans>
-          <input
-            type="date"
-            value={fields.dueDate}
-            onChange={(e) => setField("dueDate")(e.target.value)}
-          />
-        </label>
-        <label>
-          <Trans id="todo.form.quarter">Moment</Trans>
-          <QuarterSelect
-            value={fields.quarter}
-            onChange={setField("quarter")}
-          />
-        </label>
-        <label>
-          <Trans id="todo.form.priority">Priorité</Trans>
-          <PrioritySelect
-            value={fields.priority}
-            onChange={setField("priority")}
-          />
-        </label>
-        <label>
-          <Trans id="todo.form.list">Liste</Trans>
-          <ListSelect value={fields.listId} onChange={setField("listId")} />
-        </label>
+        <PropertyFields fields={fields} setField={setField} />
         <label className="todo-dialog-wide">
           <Trans id="todo.subtask.parent">Tâche mère</Trans>
           <ParentSelect
@@ -265,42 +233,15 @@ function TodoDetails({ todo, formRef }) {
   );
 }
 
-// <dialog> natif : le navigateur garde le focus dans la fenêtre et le rend à
-// l'élément d'origine à la fermeture
-function DialogFrame({ todo }) {
-  const { actions } = useTodoContext();
-  const dialogRef = useRef(null);
-  const formRef = useRef(null);
-
-  useLayoutEffect(() => {
-    const dialog = dialogRef.current;
-    dialog.showModal();
-    dialog.querySelector("#todo-dialog-title")?.focus();
-    return () => dialog.close();
-  }, []);
-
-  const handleBackdropClick = (e) => {
-    const isDirty = formRef.current?.dataset.dirty === "true";
-    if (e.target === dialogRef.current && !isDirty) actions.closeTodo();
-  };
-
-  return (
-    <dialog
-      ref={dialogRef}
-      className="todo-dialog"
-      aria-labelledby="todo-dialog-title"
-      onCancel={actions.closeTodo} // touche Échap
-      onClick={handleBackdropClick}
-    >
-      <TodoDetails key={todo.id} todo={todo} formRef={formRef} />
-    </dialog>
-  );
-}
-
 // Fenêtre d'une tâche : toutes ses informations, et le seul endroit où on les
 // modifie. S'ouvre avec actions.openTodo(id), depuis n'importe quelle page.
 export default function TodoDialog() {
-  const { state } = useTodoContext();
+  const { state, actions } = useTodoContext();
   const todo = state.todos.find((t) => t.id === state.openTodoId);
-  return todo ? <DialogFrame todo={todo} /> : null;
+  if (!todo) return null;
+  return (
+    <DialogFrame titleId="todo-dialog-title" onClose={actions.closeTodo}>
+      <TodoDetails key={todo.id} todo={todo} />
+    </DialogFrame>
+  );
 }

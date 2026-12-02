@@ -1,30 +1,31 @@
-.archive-page {
-  padding: 0 25px;
-}
-
 .archive-intro {
+  max-width: 65ch;
+  margin: -10px 0 20px;
+  font-size: 15px;
   color: var(--muted);
 }
 
-/* Annule le style global des <ul> (affichés en ligne) */
 .archived-list {
-  display: block;
-  margin: 0 0 20px;
-  padding: 0;
-  list-style: none;
+  margin-bottom: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
 }
 
 .archived-item {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--line-soft);
+  gap: 8px 12px;
+  padding: 12px 14px;
+}
+
+.archived-item + .archived-item {
+  border-top: 1px solid var(--line);
 }
 
 .archived-main {
-  flex: 1;
-  text-align: left;
+  flex: 1 1 240px;
   min-width: 0;
 }
 
@@ -34,12 +35,7 @@
   gap: 6px;
 }
 
-.archived-item.completed .archived-text {
-  text-decoration: line-through;
-}
-
 .archived-meta {
-  margin: 2px 0 0;
   font-size: 14px;
   color: var(--muted);
 }
@@ -47,16 +43,9 @@
 .archived-actions {
   display: flex;
   align-items: center;
-}
-
-.archived-actions button,
-.danger-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 10px;
+  gap: 4px;
 }
 
 .danger-button {
-  background-color: #a10000;
+  color: var(--danger);
 }

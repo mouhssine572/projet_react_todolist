@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Routes, Route, Navigate } from "react-router";
 import { useLingui } from "@lingui/react";
 import { TodoProvider } from "./contexts/TodoProvider";
+import NewTodoDialog from "./components/TodoList/NewTodoDialog";
 import TodoDialog from "./components/TodoList/TodoDialog";
 import TodoList from "./components/TodoList/TodoList";
 import Home from "./components/Home/Home";
@@ -27,11 +28,13 @@ function App() {
 
   return (
     <TodoProvider>
-      <Navbar />
-      <div className="page-options">
-        <LangSelector />
-        <ThemeToggle />
-      </div>
+      <header className="app-header">
+        <Navbar />
+        <div className="page-options">
+          <LangSelector />
+          <ThemeToggle />
+        </div>
+      </header>
       <Routes>
         <Route path={PATHS.HOME.href} element={<Home />} />
         <Route path={PATHS.TODOS.href} element={<TodoList />} />
@@ -46,6 +49,7 @@ function App() {
       </Routes>
       <Footer />
       <TodoDialog />
+      <NewTodoDialog />
     </TodoProvider>
   );
 }

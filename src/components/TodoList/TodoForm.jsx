@@ -91,13 +91,13 @@ export default function TodoForm({ currentListId = null }) {
       </div>
 
       <div className="todo-form-view">
-        <div className="filter-buttons">
+        <div className="segments">
           {FILTERS.map(({ value, label }) => (
             <button
               key={value}
               type="button"
               className={
-                state.filter === value ? "filter-btn-active" : "filter-btn"
+                state.filter === value ? "segment is-active" : "segment"
               }
               aria-pressed={state.filter === value}
               onClick={() => actions.setFilter(value)}

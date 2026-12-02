@@ -1,5 +1,7 @@
+import { useEffect } from "react";
 import { useSearchParams } from "react-router";
 import { Trans, useLingui } from "@lingui/react";
+import { Plus } from "lucide-react";
 import { useTodoContext } from "../../contexts/TodoContext";
 import {
   addDays,
@@ -12,7 +14,11 @@ import {
   toDateKey,
   todayKey,
 } from "../../utils/date";
-import { createTodoFilter, readFilters } from "../../utils/planningFilters";
+import {
+  NONE,
+  createTodoFilter,
+  readFilters,
+} from "../../utils/planningFilters";
 import { QUARTERS, quarterHours, quarterOf } from "../../utils/quarter";
 import BoardColumns from "./BoardColumns";
 import PlanningFilters from "./PlanningFilters";
@@ -52,7 +58,7 @@ function viewLabel(i18n, view) {
 // Un jour en quatre quarts de six heures. Au-dessus : les tâches sans moment
 // précis et, pour aujourd'hui, celles en retard ; on les glisse dans un quart
 // pour les planifier.
-function QuarterColumns({ dateKey, todosOn, overdue = [] }) {
+function QuarterColumns({ dateKey, todosOn, onAdd, overdue = [] }) {
   const { i18n } = useLingui();
   const { actions } = useTodoContext();
   const todos = todosOn(dateKey);
@@ -83,6 +89,7 @@ function QuarterColumns({ dateKey, todosOn, overdue = [] }) {
           range: quarterHours(i18n, quarter),
           todos: todos.filter((todo) => todo.quarter === quarter),
           isCurrent: quarter === currentQuarter,
+          onAdd: () => onAdd({ dueDate: dateKey, quarter }),
         }))}
         onDrop={(todo, columnId) =>
           actions.updateTodo(todo.id, {
@@ -96,7 +103,7 @@ function QuarterColumns({ dateKey, todosOn, overdue = [] }) {
 }
 
 // Une colonne par jour (semaine de travail, week-end)
-function DayColumns({ dateKeys, todosOn }) {
+function DayColumns({ dateKeys, todosOn, onAdd }) {
   const { i18n } = useLingui();
   const { actions } = useTodoContext();
   return (
@@ -109,6 +116,7 @@ function DayColumns({ dateKeys, todosOn }) {
         }),
         todos: todosOn(dateKey),
         isCurrent: dateKey === todayKey(),
+        onAdd: dateKey < todayKey() ? null : () => onAdd({ dueDate: dateKey }),
       }))}
       onDrop={(todo, dateKey) =>
         actions.updateTodo(todo.id, { dueDate: dateKey })
@@ -118,13 +126,14 @@ function DayColumns({ dateKeys, todosOn }) {
 }
 
 // Le mois en quatre semaines
-function WeekColumns({ todosOn }) {
+function WeekColumns({ todosOn, onAdd }) {
   const { i18n } = useLingui();
   const dayOf = (dateKey) => fromDateKey(dateKey).getDate();
   return (
     <StaticColumns
       perRow={4}
       todosOn={todosOn}
+      onAdd={(dueDate) => onAdd({ dueDate })}
       columns={getMonthWeeks().map((dateKeys, i) => ({
         id: `week-${i + 1}`,
         title: i18n._("planning.weekNumber", { number: i + 1 }),
@@ -136,7 +145,7 @@ function WeekColumns({ todosOn }) {
 }
 
 // Une colonne par mois (semestre, année)
-function MonthColumns({ period, todosOn }) {
+function MonthColumns({ period, todosOn, onAdd }) {
   const { i18n } = useLingui();
   const days = getPeriodKeys(period);
   // "2026-07-01" -> "2026-07"
@@ -146,6 +155,7 @@ function MonthColumns({ period, todosOn }) {
     <StaticColumns
       perRow={6}
       todosOn={todosOn}
+      onAdd={(dueDate) => onAdd({ dueDate })}
       columns={months.map((month) => ({
         id: month,
         title: fromDateKey(`${month}-01`).toLocaleDateString(i18n.locale, {
@@ -160,7 +170,7 @@ function MonthColumns({ period, todosOn }) {
 // Page "Planning" : les tâches à faire sur une période (du jour à l'année)
 export default function PlanningPage() {
   const { i18n } = useLingui();
-  const { state, selectors } = useTodoContext();
+  const { state, actions, selectors } = useTodoContext();
   const [searchParams, setSearchParams] = useSearchParams();
   const view = VIEWS.includes(searchParams.get("view"))
     ? searchParams.get("view")
@@ -181,6 +191,31 @@ export default function PlanningPage() {
   };
   const selectView = (nextView) => setParam("view", nextView);
 
+  // La nouvelle tâche reprend les filtres en place, pour rester visible
+  const addTodo = (defaults) =>
+    actions.openNewTodo({
+      listId: filters.list === NONE ? "" : filters.list,
+      priority: filters.priority === NONE ? "" : filters.priority,
+      milestone: filters.milestones,
+      ...defaults,
+    });
+
+  // Jour proposé par le bouton général : le premier jour à venir de la vue
+  const defaultDate = () => {
+    if (view === "tomorrow") return toDateKey(addDays(now, 1));
+    if (view === "weekend") {
+      return getWeekendKeys(now).find((key) => key >= todayKey());
+    }
+    return todayKey();
+  };
+
+  // Sur téléphone, les onglets défilent : on garde l'onglet actif visible
+  useEffect(() => {
+    document
+      .getElementById(`planning-tab-${view}`)
+      ?.scrollIntoView?.({ block: "nearest", inline: "center" });
+  }, [view]);
+
   // Flèches gauche / droite pour passer d'un onglet à l'autre (modèle ARIA "tabs")
   const handleTabKeyDown = (e) => {
     const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
@@ -194,12 +229,22 @@ export default function PlanningPage() {
 
   return (
     <main className="planning-page">
-      <h1>
-        <Trans id="planning.title">Planning</Trans>
-      </h1>
+      <div className="page-header">
+        <h1>
+          <Trans id="planning.title">Planning</Trans>
+        </h1>
+        <button
+          type="button"
+          className="primary-button"
+          onClick={() => addTodo({ dueDate: defaultDate() })}
+        >
+          <Plus size={18} aria-hidden="true" />
+          <Trans id="todo.new.title">Nouvelle tâche</Trans>
+        </button>
+      </div>
 
       <div
-        className="planning-tabs"
+        className="planning-tabs segments"
         role="tablist"
         aria-label={i18n._("planning.periods")}
         onKeyDown={handleTabKeyDown}
@@ -213,7 +258,7 @@ export default function PlanningPage() {
             aria-selected={view === v}
             aria-controls="planning-panel"
             tabIndex={view === v ? 0 : -1}
-            className={view === v ? "filter-btn-active" : "filter-btn"}
+            className={view === v ? "segment is-active" : "segment"}
             onClick={() => selectView(v)}
           >
             {viewLabel(i18n, v)}
@@ -228,7 +273,9 @@ export default function PlanningPage() {
       />
 
       <div
+        key={view} // relance le fondu à chaque changement d'onglet
         id="planning-panel"
+        className="planning-panel"
         role="tabpanel"
         aria-labelledby={`planning-tab-${view}`}
       >
@@ -236,6 +283,7 @@ export default function PlanningPage() {
           <QuarterColumns
             dateKey={todayKey()}
             todosOn={todosOn}
+            onAdd={addTodo}
             overdue={selectors
               .getOverdueTodos(todayKey())
               .filter(matchesFilters)}
@@ -245,17 +293,26 @@ export default function PlanningPage() {
           <QuarterColumns
             dateKey={toDateKey(addDays(now, 1))}
             todosOn={todosOn}
+            onAdd={addTodo}
           />
         )}
         {view === "weekend" && (
-          <DayColumns dateKeys={getWeekendKeys(now)} todosOn={todosOn} />
+          <DayColumns
+            dateKeys={getWeekendKeys(now)}
+            todosOn={todosOn}
+            onAdd={addTodo}
+          />
         )}
         {view === "week" && (
-          <DayColumns dateKeys={getWorkWeekKeys(now)} todosOn={todosOn} />
+          <DayColumns
+            dateKeys={getWorkWeekKeys(now)}
+            todosOn={todosOn}
+            onAdd={addTodo}
+          />
         )}
-        {view === "month" && <WeekColumns todosOn={todosOn} />}
+        {view === "month" && <WeekColumns todosOn={todosOn} onAdd={addTodo} />}
         {(view === "semester" || view === "year") && (
-          <MonthColumns period={view} todosOn={todosOn} />
+          <MonthColumns period={view} todosOn={todosOn} onAdd={addTodo} />
         )}
       </div>
     </main>

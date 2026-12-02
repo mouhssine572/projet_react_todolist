@@ -1,109 +1,94 @@
+/* Palette et réglages de base. Une seule couleur d'accent (primary) ; les
+   priorités sont les seules autres couleurs. */
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-
-  /* Fonds */
+  /* Fonds, du plus lointain au plus proche */
+  --bg: #f5f6f8;
   --surface: #ffffff;
   --raised: #ffffff; /* fenêtre */
-  --panel: #f2f2f2; /* encadrés, cartes sans priorité */
-  --track: #e5e5e5;
-  --highlight: #f1f1ff;
+  --panel: #eff1f4; /* boutons, contrôles, cartes sans priorité */
+  --panel-hover: #e4e7ec;
+  --highlight: #eceefd;
   /* Textes et traits */
-  --ink: #000000;
-  --muted: #555555;
-  --line: #000000;
-  --line-soft: #e2e4e8;
-  /* Boutons ; strong : survol et élément actif */
-  --button: #999a9b;
-  --strong-bg: #000000;
-  --strong-text: #ffffff;
-  --primary: #211af4;
-  --link: #211af4;
-  --danger: #c00000;
-  --star: #c2410c;
-  --footer: #999a9b;
-  --footer-text: #000000;
-  --nav-active: #3182ce;
-  --nav-active-bg: #ebf8ff;
-  --calendar: #000000;
-  --calendar-weekend: #ea0808;
+  --ink: #1b1d26;
+  --muted: #5d6270;
+  --line: #e2e5ea;
+  --line-strong: #c3c8d2;
+  /* Accent et signaux */
+  --primary: #3b43d6;
+  --primary-hover: #2d34b4;
+  --link: #3b43d6;
+  --danger: #b42318;
+  --star: #c2570c;
+  --shadow: 0 1px 2px rgba(20, 24, 40, 0.06);
+  --shadow-raised: 0 6px 18px rgba(20, 24, 40, 0.14);
 
   /* Priorités : badge (fond, texte) et carte du planning */
-  --high-bg: #fde2e2;
-  --high-text: #a10000;
-  --high-card: #fbcaca;
-  --medium-bg: #fff0d1;
-  --medium-text: #8a5300;
-  --medium-card: #ffe3a8;
-  --low-bg: #e3effd;
-  --low-text: #1d4f91;
-  --low-card: #cfe3fb;
+  --high-bg: #fde7e4;
+  --high-text: #9b1c12;
+  --high-card: #fcdedb;
+  --medium-bg: #fdf0d0;
+  --medium-text: #7d4e00;
+  --medium-card: #fcecc4;
+  --low-bg: #e4eefc;
+  --low-text: #1f4f8f;
+  --low-card: #dbe8fb;
 
-  --sans: system-ui, "Segoe UI", Roboto, sans-serif;
-  --heading: system-ui, "Segoe UI", Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  --radius: 12px;
+  --radius-small: 8px;
+  --speed: 160ms;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
+  font:
+    16px/1.5 system-ui,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
   color-scheme: light;
-  color: var(--text);
+  color: var(--ink);
   background: var(--bg);
-  font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
 }
 
 /* Mode sombre : data-theme est posé sur <html> par index.html, puis par le bouton
    de thème (src/theme.js) */
 :root[data-theme="dark"] {
-  --text: #b3b8c4;
-  --text-h: #f3f4f6;
-  --bg: #16171d;
-  --border: #2e303a;
-  --code-bg: #1f2028;
+  --bg: #13141a;
+  --surface: #1b1d25;
+  --raised: #21242e;
+  --panel: #2a2d38;
+  --panel-hover: #363a47;
+  --highlight: #282c50;
+  --ink: #eceef3;
+  --muted: #a7adbb;
+  --line: #2c303b;
+  --line-strong: #4d5362;
+  --primary: #5960e8;
+  --primary-hover: #6e75f2;
+  --link: #a3aaff;
+  --danger: #ff9c92;
+  --star: #f9b94a;
+  --shadow: none;
+  --shadow-raised: 0 6px 18px rgba(0, 0, 0, 0.45);
 
-  --surface: #16171d;
-  --raised: #1f2129;
-  --panel: #262932;
-  --track: #3a3e4a;
-  --highlight: #23264a;
-  --ink: #f3f4f6;
-  --muted: #b3b8c4;
-  --line: #565b69;
-  --line-soft: #343843;
-  --button: #4b505d;
-  --strong-bg: #f3f4f6;
-  --strong-text: #16171d;
-  --primary: #4f46e5;
-  --link: #9aa5ff;
-  --danger: #ff8f8f;
-  --star: #fbbf24;
-  --footer: #262932;
-  --footer-text: #d5d8df;
-  --nav-active: #8ccbff;
-  --nav-active-bg: #1b3550;
-  --calendar: #262932;
-  --calendar-weekend: #ff8f8f;
-
-  --high-bg: #5c1f24;
-  --high-text: #ffc2c2;
-  --high-card: #6b252b;
-  --medium-bg: #54400f;
-  --medium-text: #ffdb94;
-  --medium-card: #5f4812;
-  --low-bg: #1c3a5e;
-  --low-text: #b7d7ff;
-  --low-card: #1f4570;
+  --high-bg: #4b2427;
+  --high-text: #ffc4bd;
+  --high-card: #4b2427;
+  --medium-bg: #463715;
+  --medium-text: #f8d88f;
+  --medium-card: #463715;
+  --low-bg: #1f3653;
+  --low-text: #bcd8ff;
+  --low-card: #1f3653;
 
   color-scheme: dark;
+}
+
+/* Pas d'animation si l'appareil le demande */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --speed: 0ms;
+  }
 }
 
 body {
@@ -111,57 +96,43 @@ body {
 }
 
 #root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
   min-height: 100svh;
   display: flex;
   flex-direction: column;
-  box-sizing: border-box;
 }
 
 h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
+h2,
+h3,
 p {
   margin: 0;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+h1 {
+  font-size: 30px;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+h2 {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: var(--link);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
 }
