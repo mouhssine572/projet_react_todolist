@@ -3,7 +3,7 @@ import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { activate } from "../../i18n";
 import { renderApp, storedTodos } from "../../test/renderApp";
-import { getPeriodKeys, getWorkWeekKeys, todayKey } from "../../utils/date";
+import { getWorkWeekKeys, todayKey } from "../../utils/date";
 
 const BIRTHDAY = "Préparer l'anniversaire";
 
@@ -69,19 +69,43 @@ describe("Sous-tâches", () => {
     ).toBeInTheDocument();
   });
 
-  it("affiche la tâche mère dans les colonnes du planning", async () => {
-    const monday = getWorkWeekKeys()[0];
-    renderApp("/planning?view=week", {
-      todos: [
-        { id: "p", text: BIRTHDAY, dueDate: getPeriodKeys("year").at(-1) },
-        { id: "s", text: "Acheter le cadeau", parentId: "p", dueDate: monday },
-      ],
-    });
-    const card = (
-      await screen.findByRole("checkbox", { name: "Acheter le cadeau" })
-    ).closest("li");
-    expect(within(card).getByText(BIRTHDAY)).toHaveClass("todo-parent");
-  });
+  it.each(["week", "semester"])(
+    "cartes allégées du planning (%s) : couleur de priorité et avancement",
+    async (view) => {
+      const day = getWorkWeekKeys()[0];
+      // Le lundi peut tomber dans le semestre précédent
+      const dueDate = view === "week" ? day : todayKey();
+      const child = (id, completed) => ({
+        id,
+        text: `Étape ${id}`,
+        parentId: "p",
+        completed,
+        dueDate,
+        listId: "maison",
+      });
+      renderApp(`/planning?view=${view}`, {
+        lists,
+        todos: [
+          { id: "p", text: BIRTHDAY, dueDate, priority: "high" },
+          child("a", true),
+          child("b", true),
+          child("c", false),
+        ],
+      });
+
+      const cardOf = async (name) =>
+        (await screen.findByRole("checkbox", { name })).closest("li");
+      const parent = await cardOf(BIRTHDAY);
+      expect(parent).toHaveClass("priority-high");
+      expect(within(parent).getByText("2/3")).toBeInTheDocument();
+
+      // Ni liste, ni tâche mère, ni avancement sur une sous-tâche simple
+      const step = await cardOf("Étape c");
+      expect(within(step).queryByText(BIRTHDAY)).not.toBeInTheDocument();
+      expect(within(step).queryByText("Maison")).not.toBeInTheDocument();
+      expect(within(step).queryByText(/\d\/\d/)).not.toBeInTheDocument();
+    },
+  );
 
   it("affiche la tâche mère dans la vue du jour", async () => {
     renderApp("/planning", {

@@ -31,22 +31,22 @@ msgid "app.title"
 msgstr "Ma Todo List"
 
 #. js-lingui-explicit-id
-#: src/utils/priority.js:14
+#: src/utils/priority.js:19
 msgid "priority.high"
 msgstr "Haute"
 
 #. js-lingui-explicit-id
-#: src/utils/priority.js:16
+#: src/utils/priority.js:21
 msgid "priority.medium"
 msgstr "Moyenne"
 
 #. js-lingui-explicit-id
-#: src/utils/priority.js:18
+#: src/utils/priority.js:23
 msgid "priority.low"
 msgstr "Basse"
 
 #. js-lingui-explicit-id
-#: src/utils/priority.js:20
+#: src/utils/priority.js:25
 msgid "priority.none"
 msgstr "Aucune"
 
@@ -70,6 +70,7 @@ msgid "todo.form.dueDate"
 msgstr "Échéance"
 
 #. js-lingui-explicit-id
+#: src/components/Planning/CardContent.jsx:27
 #: src/components/TodoList/SubtaskForm.jsx:65
 #: src/components/TodoList/TodoForm.jsx:66
 #: src/components/TodoList/TodoItem.jsx:70
@@ -99,6 +100,7 @@ msgid "todo.subtask.noParent"
 msgstr "Aucune tâche mère"
 
 #. js-lingui-explicit-id
+#: src/components/Planning/CardContent.jsx:13
 #: src/components/TodoList/TodoFields.jsx:68
 msgid "todo.subtask.progress"
 msgstr "{completed}/{total} {total, plural, one {sous-tâche} other {sous-tâches}}"
@@ -245,50 +247,50 @@ msgid "todos.archiveCompleted"
 msgstr "Archiver les tâches terminées"
 
 #. js-lingui-explicit-id
-#: src/components/Planning/DayColumns.jsx:73
+#: src/components/Planning/DayColumns.jsx:74
 msgid "planning.dnd.roleDescription"
 msgstr "tâche déplaçable"
 
 #. js-lingui-explicit-id
-#: src/components/Planning/DayColumns.jsx:96
 #: src/components/Planning/DayColumns.jsx:97
+#: src/components/Planning/DayColumns.jsx:98
 msgid "planning.dnd.move"
 msgstr "Déplacer « {text} » vers un autre jour"
 
 #. js-lingui-explicit-id
-#: src/components/Planning/DayColumns.jsx:156
+#: src/components/Planning/DayColumns.jsx:157
 msgid "planning.dnd.instructions"
 msgstr "Appuyez sur Espace ou Entrée pour attraper la tâche. Utilisez les flèches gauche et droite pour changer de jour, puis Espace ou Entrée pour la déposer. Échap annule le déplacement."
 
 #. js-lingui-explicit-id
-#: src/components/Planning/DayColumns.jsx:160
+#: src/components/Planning/DayColumns.jsx:161
 msgid "planning.dnd.start"
 msgstr "Tâche « {text} » attrapée."
 
 #. js-lingui-explicit-id
-#: src/components/Planning/DayColumns.jsx:163
+#: src/components/Planning/DayColumns.jsx:164
 msgid "planning.dnd.over"
 msgstr "« {text} » au-dessus de {day}."
 
 #. js-lingui-explicit-id
-#: src/components/Planning/DayColumns.jsx:167
+#: src/components/Planning/DayColumns.jsx:168
 msgid "planning.dnd.outside"
 msgstr "« {text} » n'est au-dessus d'aucun jour."
 
 #. js-lingui-explicit-id
-#: src/components/Planning/DayColumns.jsx:170
+#: src/components/Planning/DayColumns.jsx:171
 msgid "planning.dnd.drop"
 msgstr "« {text} » déplacée à {day}."
 
 #. js-lingui-explicit-id
-#: src/components/Planning/DayColumns.jsx:174
-#: src/components/Planning/DayColumns.jsx:176
+#: src/components/Planning/DayColumns.jsx:175
+#: src/components/Planning/DayColumns.jsx:177
 msgid "planning.dnd.cancel"
 msgstr "Déplacement de « {text} » annulé."
 
 #. js-lingui-explicit-id
-#: src/components/Planning/DayColumns.jsx:202
-#: src/components/Planning/MonthColumns.jsx:56
+#: src/components/Planning/DayColumns.jsx:203
+#: src/components/Planning/MonthColumns.jsx:57
 msgid "planning.nothing"
 msgstr "Rien de prévu"
 

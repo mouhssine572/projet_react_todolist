@@ -7,6 +7,11 @@ export function priorityRank(priority) {
   return RANK[priority] ?? PRIORITIES.length;
 }
 
+// Classe CSS qui donne sa couleur à une carte ou à un badge
+export function priorityClass(priority) {
+  return priority ? `priority-${priority}` : "";
+}
+
 // Appels explicites à i18n._ pour que `yarn extract` trouve les textes
 export function priorityLabel(i18n, priority) {
   switch (priority) {

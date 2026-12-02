@@ -61,6 +61,7 @@
 }
 
 .planning-card {
+  position: relative;
   padding: 8px;
   cursor: grab;
   /* Sur tactile, on laisse le défilement vertical ; l'appui long démarre le déplacement */
@@ -83,19 +84,25 @@
   opacity: 0.6;
 }
 
-.planning-card-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  margin-top: 6px;
-  font-size: 13px;
-  color: #555555;
+/* Couleur de la carte selon la priorité (gris clair sans priorité) */
+.planning-card.priority-high {
+  background: #fbcaca;
 }
 
-/* Le badge a une marge pensée pour les lignes de tâche, inutile ici */
-.planning-card-meta .priority-badge {
-  margin-left: 0;
+.planning-card.priority-medium {
+  background: #ffe3a8;
+}
+
+.planning-card.priority-low {
+  background: #cfe3fb;
+}
+
+/* Avancement des sous-tâches, ex. 2/3 */
+.planning-card-progress {
+  flex: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333333;
 }
 
 .planning-empty {
@@ -180,8 +187,4 @@
   .planning-months {
     grid-template-columns: minmax(0, 1fr);
   }
-}
-
-.planning-card .todo-relation {
-  margin-top: 4px;
 }

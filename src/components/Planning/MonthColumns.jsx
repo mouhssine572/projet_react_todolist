@@ -1,6 +1,7 @@
 import { Trans, useLingui } from "@lingui/react";
 import { useTodoContext } from "../../contexts/TodoContext";
 import { fromDateKey, todayKey } from "../../utils/date";
+import { priorityClass } from "../../utils/priority";
 import CardContent from "./CardContent";
 
 // Une colonne par mois : les tâches du mois, dans l'ordre des jours
@@ -36,7 +37,7 @@ export default function MonthColumns({ dateKeys }) {
                 {todos.map((todo) => (
                   <li
                     key={todo.id}
-                    className={`planning-card ${todo.completed ? "completed" : ""}`}
+                    className={`planning-card ${priorityClass(todo.priority)} ${todo.completed ? "completed" : ""}`}
                   >
                     <time
                       className="planning-card-date"

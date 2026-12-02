@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react";
 import { useTodoContext } from "../../contexts/TodoContext";
-import { PRIORITIES, priorityLabel } from "../../utils/priority";
+import { PRIORITIES, priorityClass, priorityLabel } from "../../utils/priority";
 import { flattenListTree } from "../../utils/lists";
 import { nestTodos } from "../../utils/subtasks";
 
@@ -84,7 +84,7 @@ export function PriorityBadge({ priority }) {
   const { i18n } = useLingui();
   if (!priority) return null;
   return (
-    <span className={`priority-badge priority-${priority}`}>
+    <span className={`priority-badge ${priorityClass(priority)}`}>
       {priorityLabel(i18n, priority)}
     </span>
   );

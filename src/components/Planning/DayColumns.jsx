@@ -16,6 +16,7 @@ import { Trans, useLingui } from "@lingui/react";
 import { GripVertical } from "lucide-react";
 import { useTodoContext } from "../../contexts/TodoContext";
 import { fromDateKey, todayKey } from "../../utils/date";
+import { priorityClass } from "../../utils/priority";
 import CardContent from "./CardContent";
 
 // Glisser-déposer entre les colonnes (semaine, week-end) : déposer une tâche
@@ -80,7 +81,7 @@ function PlanningCard({ todo }) {
     <li
       ref={setNodeRef}
       {...pointerListeners}
-      className={`planning-card ${todo.completed ? "completed" : ""} ${
+      className={`planning-card ${priorityClass(todo.priority)} ${todo.completed ? "completed" : ""} ${
         isDragging ? "is-dragging" : ""
       }`}
     >
@@ -210,7 +211,9 @@ export default function DayColumns({ dateKeys }) {
       {/* Copie de la carte qui suit le pointeur pendant le déplacement */}
       <DragOverlay>
         {activeTodo && (
-          <div className="planning-card planning-card-overlay">
+          <div
+            className={`planning-card planning-card-overlay ${priorityClass(activeTodo.priority)}`}
+          >
             <CardContent todo={activeTodo} />
           </div>
         )}
