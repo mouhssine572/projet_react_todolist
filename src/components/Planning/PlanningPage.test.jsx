@@ -5,7 +5,8 @@ import { activate } from "../../i18n";
 import { renderApp, storedTodos } from "../../test/renderApp";
 import {
   addDays,
-  getMonthKeys,
+  getPeriodBounds,
+  getPeriodKeys,
   getWeekendKeys,
   getWorkWeekKeys,
   toDateKey,
@@ -111,7 +112,7 @@ describe("Page Planning", () => {
   });
 
   it("Ce mois-ci : les tâches du mois regroupées par jour", async () => {
-    const days = getMonthKeys(now);
+    const days = getPeriodKeys("month", now);
     renderApp("/planning?view=month", {
       todos: [
         todo("1", "Début du mois", days[0]),
@@ -124,5 +125,36 @@ describe("Page Planning", () => {
     expect(screen.getByText("Fin du mois")).toBeInTheDocument();
     expect(screen.queryByText("Le mois prochain")).not.toBeInTheDocument();
     expect(within(panel()).getAllByRole("region")).toHaveLength(2);
+  });
+
+  it.each([
+    ["semester", "Ce semestre"],
+    ["year", "Cette année"],
+  ])("%s : les tâches de la période, jour par jour", async (view, tab) => {
+    const user = userEvent.setup();
+    const days = getPeriodKeys(view, now);
+    const { start, end } = getPeriodBounds(view, now);
+    renderApp("/planning", {
+      todos: [
+        todo("1", "Premier jour", days[0]),
+        todo("2", "Dernier jour", days.at(-1)),
+        todo("3", "Avant la période", toDateKey(addDays(start, -1))),
+        todo("4", "Après la période", toDateKey(end)),
+      ],
+    });
+
+    await user.click(await screen.findByRole("tab", { name: tab }));
+    const regions = within(panel()).getAllByRole("region");
+    expect(regions).toHaveLength(2);
+    expect(within(regions[0]).getByText("Premier jour")).toBeInTheDocument();
+    expect(within(regions[1]).getByText("Dernier jour")).toBeInTheDocument();
+  });
+
+  it.each([
+    ["semester", "Aucune tâche prévue ce semestre."],
+    ["year", "Aucune tâche prévue cette année."],
+  ])("%s : message quand rien n'est prévu", async (view, message) => {
+    renderApp(`/planning?view=${view}`, { todos: [] });
+    expect(await screen.findByText(message)).toBeInTheDocument();
   });
 });

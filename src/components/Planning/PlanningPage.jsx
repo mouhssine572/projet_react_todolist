@@ -4,7 +4,7 @@ import { useTodoContext } from "../../contexts/TodoContext";
 import {
   addDays,
   formatDayHeading,
-  getMonthKeys,
+  getPeriodKeys,
   getWeekendKeys,
   getWorkWeekKeys,
   toDateKey,
@@ -14,7 +14,9 @@ import { NoTasks, TodoItems } from "../TodoList/TodoItems";
 import DayColumns from "./DayColumns";
 import "./Planning.css";
 
-const VIEWS = ["today", "tomorrow", "weekend", "week", "month"];
+// Périodes longues, affichées jour par jour
+const LONG_PERIODS = ["month", "semester", "year"];
+const VIEWS = ["today", "tomorrow", "weekend", "week", ...LONG_PERIODS];
 
 // Appels explicites à i18n._ pour que `yarn extract` trouve les textes
 function viewLabel(i18n, view) {
@@ -27,8 +29,23 @@ function viewLabel(i18n, view) {
       return i18n._("planning.weekend");
     case "week":
       return i18n._("planning.week");
-    default:
+    case "month":
       return i18n._("planning.month");
+    case "semester":
+      return i18n._("planning.semester");
+    default:
+      return i18n._("planning.year");
+  }
+}
+
+function emptyLabel(i18n, period) {
+  switch (period) {
+    case "month":
+      return i18n._("planning.monthEmpty");
+    case "semester":
+      return i18n._("planning.semesterEmpty");
+    default:
+      return i18n._("planning.yearEmpty");
   }
 }
 
@@ -60,29 +77,25 @@ function DayView({ dateKey, showOverdue = false }) {
   );
 }
 
-// Le mois : les jours qui ont des tâches, dans l'ordre
-function MonthView({ dateKeys }) {
+// Mois, semestre ou année : les jours qui ont des tâches, dans l'ordre
+function PeriodView({ period }) {
   const { i18n } = useLingui();
   const { selectors } = useTodoContext();
-  const days = dateKeys
+  const days = getPeriodKeys(period)
     .map((dateKey) => ({ dateKey, todos: selectors.getTodosDueOn(dateKey) }))
     .filter((day) => day.todos.length > 0);
 
   if (days.length === 0) {
-    return (
-      <p className="no-tasks">
-        <Trans id="planning.monthEmpty">Aucune tâche prévue ce mois-ci.</Trans>
-      </p>
-    );
+    return <p className="no-tasks">{emptyLabel(i18n, period)}</p>;
   }
 
   return days.map(({ dateKey, todos }) => (
     <section
       key={dateKey}
-      className="planning-month-day"
-      aria-labelledby={`planning-month-${dateKey}`}
+      className="planning-period-day"
+      aria-labelledby={`planning-period-${dateKey}`}
     >
-      <h2 id={`planning-month-${dateKey}`}>
+      <h2 id={`planning-period-${dateKey}`}>
         {formatDayHeading(dateKey, i18n.locale)}
       </h2>
       <TodoItems todos={todos} />
@@ -90,7 +103,7 @@ function MonthView({ dateKeys }) {
   ));
 }
 
-// Page "Planning" : les tâches à faire sur une période (jour, week-end, semaine, mois)
+// Page "Planning" : les tâches à faire sur une période (du jour à l'année)
 export default function PlanningPage() {
   const { i18n } = useLingui();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -152,7 +165,7 @@ export default function PlanningPage() {
         )}
         {view === "weekend" && <DayColumns dateKeys={getWeekendKeys(now)} />}
         {view === "week" && <DayColumns dateKeys={getWorkWeekKeys(now)} />}
-        {view === "month" && <MonthView dateKeys={getMonthKeys(now)} />}
+        {LONG_PERIODS.includes(view) && <PeriodView period={view} />}
       </div>
     </main>
   );

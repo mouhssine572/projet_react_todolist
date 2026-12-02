@@ -15,7 +15,7 @@
 
 .planning-day-title,
 .planning-overdue h2,
-.planning-month-day h2 {
+.planning-period-day h2 {
   font-size: 20px;
   margin: 20px 0 8px;
   text-transform: capitalize;

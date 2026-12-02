@@ -5,7 +5,7 @@ import {
   getPeriodProgress,
   getWorkWeekKeys,
   getWeekendKeys,
-  getMonthKeys,
+  getPeriodKeys,
 } from "./date";
 
 describe("utilitaires de date", () => {
@@ -80,10 +80,29 @@ describe("périodes du planning", () => {
   });
 
   it("donne tous les jours du mois, y compris en février bissextile", () => {
-    const december = getMonthKeys(wednesday);
+    const december = getPeriodKeys("month", wednesday);
     expect(december).toHaveLength(31);
     expect(december[0]).toBe("2026-12-01");
     expect(december.at(-1)).toBe("2026-12-31");
-    expect(getMonthKeys(new Date(2028, 1, 10))).toHaveLength(29);
+    expect(getPeriodKeys("month", new Date(2028, 1, 10))).toHaveLength(29);
+  });
+
+  it("semestre : de janvier à juin, puis de juillet à décembre", () => {
+    const first = getPeriodKeys("semester", new Date(2026, 5, 30, 23, 30));
+    expect(first).toHaveLength(181);
+    expect(first[0]).toBe("2026-01-01");
+    expect(first.at(-1)).toBe("2026-06-30");
+
+    const second = getPeriodKeys("semester", new Date(2026, 6, 1));
+    expect(second).toHaveLength(184);
+    expect(second[0]).toBe("2026-07-01");
+    expect(second.at(-1)).toBe("2026-12-31");
+  });
+
+  it("année : du 1er janvier au 31 décembre", () => {
+    const year = getPeriodKeys("year", wednesday);
+    expect(year).toHaveLength(365);
+    expect(year[0]).toBe("2026-01-01");
+    expect(year.at(-1)).toBe("2026-12-31");
   });
 });

@@ -198,94 +198,114 @@ msgid "todos.archiveCompleted"
 msgstr "Archiver les tâches terminées"
 
 #. js-lingui-explicit-id
-#: src/components/Planning/DayColumns.jsx:108
+#: src/components/Planning/DayColumns.jsx:103
 msgid "planning.dnd.roleDescription"
 msgstr "tâche déplaçable"
 
 #. js-lingui-explicit-id
-#: src/components/Planning/DayColumns.jsx:131
-#: src/components/Planning/DayColumns.jsx:132
+#: src/components/Planning/DayColumns.jsx:126
+#: src/components/Planning/DayColumns.jsx:127
 msgid "planning.dnd.move"
 msgstr "Déplacer « {text} » vers un autre jour"
 
 #. js-lingui-explicit-id
-#: src/components/Planning/DayColumns.jsx:191
+#: src/components/Planning/DayColumns.jsx:186
 msgid "planning.dnd.instructions"
 msgstr "Appuyez sur Espace ou Entrée pour attraper la tâche. Utilisez les flèches gauche et droite pour changer de jour, puis Espace ou Entrée pour la déposer. Échap annule le déplacement."
 
 #. js-lingui-explicit-id
-#: src/components/Planning/DayColumns.jsx:195
+#: src/components/Planning/DayColumns.jsx:190
 msgid "planning.dnd.start"
 msgstr "Tâche « {text} » attrapée."
 
 #. js-lingui-explicit-id
-#: src/components/Planning/DayColumns.jsx:198
+#: src/components/Planning/DayColumns.jsx:193
 msgid "planning.dnd.over"
 msgstr "« {text} » au-dessus de {day}."
 
 #. js-lingui-explicit-id
-#: src/components/Planning/DayColumns.jsx:199
+#: src/components/Planning/DayColumns.jsx:197
 msgid "planning.dnd.outside"
 msgstr "« {text} » n'est au-dessus d'aucun jour."
 
 #. js-lingui-explicit-id
-#: src/components/Planning/DayColumns.jsx:202
+#: src/components/Planning/DayColumns.jsx:200
 msgid "planning.dnd.drop"
 msgstr "« {text} » déplacée à {day}."
 
 #. js-lingui-explicit-id
-#: src/components/Planning/DayColumns.jsx:203
-#: src/components/Planning/DayColumns.jsx:205
+#: src/components/Planning/DayColumns.jsx:204
+#: src/components/Planning/DayColumns.jsx:206
 msgid "planning.dnd.cancel"
 msgstr "Déplacement de « {text} » annulé."
 
 #. js-lingui-explicit-id
-#: src/components/Planning/DayColumns.jsx:231
+#: src/components/Planning/DayColumns.jsx:232
 msgid "planning.nothing"
 msgstr "Rien de prévu"
 
 #. js-lingui-explicit-id
-#: src/components/Planning/PlanningPage.jsx:23
+#: src/components/Planning/PlanningPage.jsx:25
 msgid "planning.today"
 msgstr "Aujourd'hui"
 
 #. js-lingui-explicit-id
-#: src/components/Planning/PlanningPage.jsx:25
+#: src/components/Planning/PlanningPage.jsx:27
 msgid "planning.tomorrow"
 msgstr "Demain"
 
 #. js-lingui-explicit-id
-#: src/components/Planning/PlanningPage.jsx:27
+#: src/components/Planning/PlanningPage.jsx:29
 msgid "planning.weekend"
 msgstr "Week-end"
 
 #. js-lingui-explicit-id
-#: src/components/Planning/PlanningPage.jsx:29
+#: src/components/Planning/PlanningPage.jsx:31
 msgid "planning.week"
 msgstr "Cette semaine"
 
 #. js-lingui-explicit-id
-#: src/components/Planning/PlanningPage.jsx:31
+#: src/components/Planning/PlanningPage.jsx:33
 msgid "planning.month"
 msgstr "Ce mois-ci"
 
 #. js-lingui-explicit-id
-#: src/components/Planning/PlanningPage.jsx:47
-msgid "planning.overdue"
-msgstr "En retard"
+#: src/components/Planning/PlanningPage.jsx:35
+msgid "planning.semester"
+msgstr "Ce semestre"
 
 #. js-lingui-explicit-id
-#: src/components/Planning/PlanningPage.jsx:74
+#: src/components/Planning/PlanningPage.jsx:37
+msgid "planning.year"
+msgstr "Cette année"
+
+#. js-lingui-explicit-id
+#: src/components/Planning/PlanningPage.jsx:44
 msgid "planning.monthEmpty"
 msgstr "Aucune tâche prévue ce mois-ci."
 
 #. js-lingui-explicit-id
-#: src/components/Planning/PlanningPage.jsx:118
+#: src/components/Planning/PlanningPage.jsx:46
+msgid "planning.semesterEmpty"
+msgstr "Aucune tâche prévue ce semestre."
+
+#. js-lingui-explicit-id
+#: src/components/Planning/PlanningPage.jsx:48
+msgid "planning.yearEmpty"
+msgstr "Aucune tâche prévue cette année."
+
+#. js-lingui-explicit-id
+#: src/components/Planning/PlanningPage.jsx:64
+msgid "planning.overdue"
+msgstr "En retard"
+
+#. js-lingui-explicit-id
+#: src/components/Planning/PlanningPage.jsx:131
 msgid "planning.title"
 msgstr "Planning"
 
 #. js-lingui-explicit-id
-#: src/components/Planning/PlanningPage.jsx:124
+#: src/components/Planning/PlanningPage.jsx:137
 msgid "planning.periods"
 msgstr "Période affichée"
 

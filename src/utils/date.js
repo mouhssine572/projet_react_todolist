@@ -28,8 +28,9 @@ export function formatDateKey(key, locale) {
 }
 
 // Début et fin d'une période contenant la date : "day", "week" (du lundi
-// au dimanche), "month" ou "year". Les bornes sont calculées par date (et
-// non en ajoutant 24 h) pour gérer les changements d'heure.
+// au dimanche), "month", "semester" (janvier à juin ou juillet à décembre)
+// ou "year". Les bornes sont calculées par date (et non en ajoutant 24 h)
+// pour gérer les changements d'heure.
 export function getPeriodBounds(period, now = new Date()) {
   const y = now.getFullYear();
   const m = now.getMonth();
@@ -41,6 +42,13 @@ export function getPeriodBounds(period, now = new Date()) {
     }
     case "month":
       return { start: new Date(y, m, 1), end: new Date(y, m + 1, 1) };
+    case "semester": {
+      const firstMonth = m < 6 ? 0 : 6;
+      return {
+        start: new Date(y, firstMonth, 1),
+        end: new Date(y, firstMonth + 6, 1),
+      };
+    }
     case "year":
       return { start: new Date(y, 0, 1), end: new Date(y + 1, 0, 1) };
     default:
@@ -85,16 +93,14 @@ export function getWeekendKeys(now = new Date()) {
   return [5, 6].map((i) => toDateKey(addDays(monday, i)));
 }
 
-// Tous les jours du mois en cours
-export function getMonthKeys(now = new Date()) {
-  const daysInMonth = new Date(
-    now.getFullYear(),
-    now.getMonth() + 1,
-    0,
-  ).getDate();
-  return Array.from({ length: daysInMonth }, (_, i) =>
-    toDateKey(new Date(now.getFullYear(), now.getMonth(), i + 1)),
-  );
+// Tous les jours de la période en cours (voir getPeriodBounds)
+export function getPeriodKeys(period, now = new Date()) {
+  const { start, end } = getPeriodBounds(period, now);
+  const keys = [];
+  for (let day = start; day < end; day = addDays(day, 1)) {
+    keys.push(toDateKey(day));
+  }
+  return keys;
 }
 
 // Intitulé d'un jour, ex. "mercredi 2 décembre" / "Wednesday, December 2"
