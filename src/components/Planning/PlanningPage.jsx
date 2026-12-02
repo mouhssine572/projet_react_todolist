@@ -4,16 +4,19 @@ import { useTodoContext } from "../../contexts/TodoContext";
 import {
   addDays,
   formatDayHeading,
+  fromDateKey,
+  getMonthWeeks,
   getPeriodKeys,
   getWeekendKeys,
   getWorkWeekKeys,
   toDateKey,
   todayKey,
 } from "../../utils/date";
-import { NoTasks } from "../TodoList/TodoItems";
-import CardList from "./CardList";
-import DayColumns from "./DayColumns";
-import MonthColumns from "./MonthColumns";
+import { createTodoFilter, readFilters } from "../../utils/planningFilters";
+import { QUARTERS, quarterHours, quarterOf } from "../../utils/quarter";
+import BoardColumns from "./BoardColumns";
+import PlanningFilters from "./PlanningFilters";
+import StaticColumns from "./StaticColumns";
 import "./Planning.css";
 
 const VIEWS = [
@@ -46,79 +49,137 @@ function viewLabel(i18n, view) {
   }
 }
 
-// Un seul jour ; pour aujourd'hui, on ajoute les tâches en retard
-function DayView({ dateKey, showOverdue = false }) {
+// Un jour en quatre quarts de six heures. Au-dessus : les tâches sans moment
+// précis et, pour aujourd'hui, celles en retard ; on les glisse dans un quart
+// pour les planifier.
+function QuarterColumns({ dateKey, todosOn, overdue = [] }) {
   const { i18n } = useLingui();
-  const { selectors } = useTodoContext();
-  const todos = selectors.getTodosDueOn(dateKey);
-  const overdue = showOverdue ? selectors.getOverdueTodos(dateKey) : [];
+  const { actions } = useTodoContext();
+  const todos = todosOn(dateKey);
+  const currentQuarter = dateKey === todayKey() ? quarterOf(new Date()) : null;
 
   return (
     <>
-      {overdue.length > 0 && (
-        <section className="planning-overdue" aria-labelledby="overdue-title">
-          <h2 id="overdue-title">
-            <Trans id="planning.overdue">En retard</Trans>
-          </h2>
-          <CardList
-            todos={overdue}
-            dateFormat={{ weekday: "long", day: "numeric", month: "long" }}
-          />
-        </section>
-      )}
-
-      <section aria-labelledby="planning-day-title">
-        <h2 id="planning-day-title" className="planning-day-title">
-          {formatDayHeading(dateKey, i18n.locale)}
-        </h2>
-        {todos.length > 0 ? <CardList todos={todos} /> : <NoTasks />}
-      </section>
+      <p className="planning-day-title">
+        {formatDayHeading(dateKey, i18n.locale)}
+      </p>
+      <BoardColumns
+        trays={[
+          {
+            id: "overdue",
+            title: i18n._("planning.overdue"),
+            todos: overdue,
+            dateFormat: { weekday: "long", day: "numeric", month: "long" },
+          },
+          {
+            id: "unplaced",
+            title: i18n._("quarter.none"),
+            todos: todos.filter((todo) => !todo.quarter),
+          },
+        ]}
+        columns={QUARTERS.map((quarter) => ({
+          id: `q${quarter}`,
+          title: `Q${quarter}`,
+          range: quarterHours(i18n, quarter),
+          todos: todos.filter((todo) => todo.quarter === quarter),
+          isCurrent: quarter === currentQuarter,
+        }))}
+        onDrop={(todo, columnId) =>
+          actions.updateTodo(todo.id, {
+            dueDate: dateKey,
+            quarter: Number(columnId.slice(1)),
+          })
+        }
+      />
     </>
   );
 }
 
-// Mois ou année : les jours qui ont des tâches, dans l'ordre
-function PeriodView({ period }) {
+// Une colonne par jour (semaine de travail, week-end)
+function DayColumns({ dateKeys, todosOn }) {
   const { i18n } = useLingui();
-  const { selectors } = useTodoContext();
-  const days = getPeriodKeys(period)
-    .map((dateKey) => ({ dateKey, todos: selectors.getTodosDueOn(dateKey) }))
-    .filter((day) => day.todos.length > 0);
+  const { actions } = useTodoContext();
+  return (
+    <BoardColumns
+      columns={dateKeys.map((dateKey) => ({
+        id: dateKey,
+        title: fromDateKey(dateKey).toLocaleDateString(i18n.locale, {
+          weekday: "long",
+          day: "numeric",
+        }),
+        todos: todosOn(dateKey),
+        isCurrent: dateKey === todayKey(),
+      }))}
+      onDrop={(todo, dateKey) =>
+        actions.updateTodo(todo.id, { dueDate: dateKey })
+      }
+    />
+  );
+}
 
-  if (days.length === 0) {
-    return (
-      <p className="no-tasks">
-        {period === "month"
-          ? i18n._("planning.monthEmpty")
-          : i18n._("planning.yearEmpty")}
-      </p>
-    );
-  }
+// Le mois en quatre semaines
+function WeekColumns({ todosOn }) {
+  const { i18n } = useLingui();
+  const dayOf = (dateKey) => fromDateKey(dateKey).getDate();
+  return (
+    <StaticColumns
+      perRow={4}
+      todosOn={todosOn}
+      columns={getMonthWeeks().map((dateKeys, i) => ({
+        id: `week-${i + 1}`,
+        title: i18n._("planning.weekNumber", { number: i + 1 }),
+        range: `${dayOf(dateKeys[0])} – ${dayOf(dateKeys.at(-1))}`,
+        dateKeys,
+      }))}
+    />
+  );
+}
 
-  return days.map(({ dateKey, todos }) => (
-    <section
-      key={dateKey}
-      className="planning-period-day"
-      aria-labelledby={`planning-period-${dateKey}`}
-    >
-      <h2 id={`planning-period-${dateKey}`}>
-        {formatDayHeading(dateKey, i18n.locale)}
-      </h2>
-      <CardList todos={todos} />
-    </section>
-  ));
+// Une colonne par mois (semestre, année)
+function MonthColumns({ period, todosOn }) {
+  const { i18n } = useLingui();
+  const days = getPeriodKeys(period);
+  // "2026-07-01" -> "2026-07"
+  const monthOf = (dateKey) => dateKey.slice(0, 7);
+  const months = [...new Set(days.map(monthOf))];
+  return (
+    <StaticColumns
+      perRow={6}
+      todosOn={todosOn}
+      columns={months.map((month) => ({
+        id: month,
+        title: fromDateKey(`${month}-01`).toLocaleDateString(i18n.locale, {
+          month: "long",
+        }),
+        dateKeys: days.filter((dateKey) => monthOf(dateKey) === month),
+      }))}
+    />
+  );
 }
 
 // Page "Planning" : les tâches à faire sur une période (du jour à l'année)
 export default function PlanningPage() {
   const { i18n } = useLingui();
+  const { state, selectors } = useTodoContext();
   const [searchParams, setSearchParams] = useSearchParams();
   const view = VIEWS.includes(searchParams.get("view"))
     ? searchParams.get("view")
     : "today";
   const now = new Date();
 
-  const selectView = (nextView) => setSearchParams({ view: nextView });
+  const filters = readFilters(searchParams, state.lists);
+  const matchesFilters = createTodoFilter(filters, state);
+  const todosOn = (dateKey) =>
+    selectors.getTodosDueOn(dateKey).filter(matchesFilters);
+
+  // Change un paramètre de l'adresse en gardant les autres ("" : le retire)
+  const setParam = (name, value) => {
+    const next = new URLSearchParams(searchParams);
+    if (value) next.set(name, value);
+    else next.delete(name);
+    setSearchParams(next);
+  };
+  const selectView = (nextView) => setParam("view", nextView);
 
   // Flèches gauche / droite pour passer d'un onglet à l'autre (modèle ARIA "tabs")
   const handleTabKeyDown = (e) => {
@@ -160,22 +221,42 @@ export default function PlanningPage() {
         ))}
       </div>
 
+      <PlanningFilters
+        filters={filters}
+        onChange={setParam}
+        onReset={() => setSearchParams({ view })}
+      />
+
       <div
         id="planning-panel"
         role="tabpanel"
         aria-labelledby={`planning-tab-${view}`}
       >
-        {view === "today" && <DayView dateKey={todayKey()} showOverdue />}
+        {view === "today" && (
+          <QuarterColumns
+            dateKey={todayKey()}
+            todosOn={todosOn}
+            overdue={selectors
+              .getOverdueTodos(todayKey())
+              .filter(matchesFilters)}
+          />
+        )}
         {view === "tomorrow" && (
-          <DayView dateKey={toDateKey(addDays(now, 1))} />
+          <QuarterColumns
+            dateKey={toDateKey(addDays(now, 1))}
+            todosOn={todosOn}
+          />
         )}
-        {view === "weekend" && <DayColumns dateKeys={getWeekendKeys(now)} />}
-        {view === "week" && <DayColumns dateKeys={getWorkWeekKeys(now)} />}
-        {view === "month" && <PeriodView period="month" />}
-        {view === "semester" && (
-          <MonthColumns dateKeys={getPeriodKeys("semester", now)} />
+        {view === "weekend" && (
+          <DayColumns dateKeys={getWeekendKeys(now)} todosOn={todosOn} />
         )}
-        {view === "year" && <PeriodView period="year" />}
+        {view === "week" && (
+          <DayColumns dateKeys={getWorkWeekKeys(now)} todosOn={todosOn} />
+        )}
+        {view === "month" && <WeekColumns todosOn={todosOn} />}
+        {(view === "semester" || view === "year") && (
+          <MonthColumns period={view} todosOn={todosOn} />
+        )}
       </div>
     </main>
   );

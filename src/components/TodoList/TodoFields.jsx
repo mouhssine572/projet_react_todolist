@@ -3,6 +3,7 @@ import { Star } from "lucide-react";
 import { useTodoContext } from "../../contexts/TodoContext";
 import { PRIORITIES, priorityClass, priorityLabel } from "../../utils/priority";
 import { flattenListTree } from "../../utils/lists";
+import { QUARTERS, quarterHours } from "../../utils/quarter";
 import { nestTodos } from "../../utils/subtasks";
 
 // Champs partagés par le formulaire d'ajout et l'édition d'une tâche.
@@ -16,6 +17,21 @@ export function PrioritySelect({ value, onChange, ...props }) {
       {PRIORITIES.map((priority) => (
         <option key={priority} value={priority}>
           {priorityLabel(i18n, priority)}
+        </option>
+      ))}
+    </select>
+  );
+}
+
+// Moment de la journée ("" = aucun)
+export function QuarterSelect({ value, onChange, ...props }) {
+  const { i18n } = useLingui();
+  return (
+    <select value={value} onChange={(e) => onChange(e.target.value)} {...props}>
+      <option value="">{quarterHours(i18n, null)}</option>
+      {QUARTERS.map((quarter) => (
+        <option key={quarter} value={quarter}>
+          {`Q${quarter} · ${quarterHours(i18n, quarter)}`}
         </option>
       ))}
     </select>

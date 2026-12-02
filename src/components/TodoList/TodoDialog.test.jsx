@@ -48,7 +48,7 @@ describe("Fenêtre d'une tâche", () => {
     expect(view.getByRole("checkbox", { name: "Cadeau" })).toBeChecked();
   });
 
-  it("modifie le statut et l'étoile, puis se ferme", async () => {
+  it("modifie le statut, le moment et l'étoile, puis se ferme", async () => {
     const user = userEvent.setup();
     const view = await open(user);
     expect(
@@ -57,10 +57,15 @@ describe("Fenêtre d'une tâche", () => {
 
     await user.selectOptions(view.getByLabelText("Statut"), "Terminée");
     await user.click(view.getByRole("checkbox", { name: "Tâche phare" }));
+    await user.selectOptions(view.getByLabelText("Moment"), "2");
     await user.click(view.getByRole("button", { name: "Enregistrer" }));
 
     expect(isClosed()).toBe(true);
-    expect(stored("mere")).toMatchObject({ completed: true, milestone: false });
+    expect(stored("mere")).toMatchObject({
+      completed: true,
+      milestone: false,
+      quarter: 2,
+    });
     expect(screen.queryByRole("img", { name: "Tâche phare" })).toBeNull();
   });
 

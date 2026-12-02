@@ -118,10 +118,6 @@ footer {
   cursor: pointer;
 }
 
-.todo-open:hover {
-  text-decoration: underline;
-}
-
 .completed > .todo-open,
 .completed > .todo-main > .todo-open {
   text-decoration: line-through;

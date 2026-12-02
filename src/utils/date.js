@@ -103,6 +103,17 @@ export function getPeriodKeys(period, now = new Date()) {
   return keys;
 }
 
+// Le mois en quatre semaines : 1-7, 8-14, 15-21, et du 22 à la fin du mois
+export function getMonthWeeks(now = new Date()) {
+  const days = getPeriodKeys("month", now);
+  return [
+    days.slice(0, 7),
+    days.slice(7, 14),
+    days.slice(14, 21),
+    days.slice(21),
+  ];
+}
+
 // Intitulé d'un jour, ex. "mercredi 2 décembre" / "Wednesday, December 2"
 export function formatDayHeading(key, locale) {
   return fromDateKey(key).toLocaleDateString(locale, {

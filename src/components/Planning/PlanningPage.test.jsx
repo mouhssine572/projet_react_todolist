@@ -111,20 +111,49 @@ describe("Page Planning", () => {
     expect(storedTodos().find((t) => t.id === "2").completed).toBe(true);
   });
 
-  it("Ce mois-ci : les tâches du mois regroupées par jour", async () => {
+  it("Aujourd'hui : quatre quarts, et à part les tâches sans moment précis", async () => {
+    renderApp("/planning", {
+      todos: [
+        todo("1", "Petit-déjeuner", today, { quarter: 2 }),
+        todo("2", "Cinéma", today, { quarter: 4 }),
+        todo("3", "Un jour", today),
+      ],
+    });
+    await screen.findByText("Cinéma");
+    const region = (name) => within(screen.getByRole("region", { name }));
+    expect(region(/^Q1/).getByText("Rien de prévu")).toBeInTheDocument();
+    expect(region(/^Q2/).getByText("Petit-déjeuner")).toBeInTheDocument();
+    expect(region(/^Q4/).getByText("Cinéma")).toBeInTheDocument();
+    expect(
+      region("Sans moment précis").getByText("Un jour"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("region", { name: /^Q/, current: "date" }),
+    ).toHaveAttribute(
+      "data-column",
+      `q${Math.floor(new Date().getHours() / 6) + 1}`,
+    );
+  });
+
+  it("Ce mois-ci : quatre semaines", async () => {
     const days = getPeriodKeys("month", now);
     renderApp("/planning?view=month", {
       todos: [
         todo("1", "Début du mois", days[0]),
-        todo("2", "Fin du mois", days.at(-1)),
-        todo("3", "Le mois prochain", nextMonth),
+        todo("2", "Le 8", days[7]),
+        todo("3", "Fin du mois", days.at(-1)),
+        todo("4", "Le mois prochain", nextMonth),
       ],
     });
 
-    expect(await screen.findByText("Début du mois")).toBeInTheDocument();
-    expect(screen.getByText("Fin du mois")).toBeInTheDocument();
+    await screen.findByText("Début du mois");
+    const columns = within(panel()).getAllByRole("region");
+    expect(columns).toHaveLength(4);
+    expect(columns[0]).toHaveAccessibleName("Semaine 1 1 – 7");
+    expect(within(columns[0]).getByText("Début du mois")).toBeInTheDocument();
+    expect(within(columns[1]).getByText("Le 8")).toBeInTheDocument();
+    expect(within(columns[3]).getByText("Fin du mois")).toBeInTheDocument();
     expect(screen.queryByText("Le mois prochain")).not.toBeInTheDocument();
-    expect(within(panel()).getAllByRole("region")).toHaveLength(2);
   });
 
   it("Ce semestre : six colonnes, une par mois", async () => {
@@ -163,7 +192,7 @@ describe("Page Planning", () => {
     expect(storedTodos().find((t) => t.id === "3").completed).toBe(true);
   });
 
-  it("Cette année : les tâches de l'année regroupées par jour", async () => {
+  it("Cette année : douze mois", async () => {
     const days = getPeriodKeys("year", now);
     const { start, end } = getPeriodBounds("year", now);
     renderApp("/planning?view=year", {
@@ -175,16 +204,52 @@ describe("Page Planning", () => {
       ],
     });
 
-    expect(await screen.findByText("Premier jour")).toBeInTheDocument();
-    const regions = within(panel()).getAllByRole("region");
-    expect(regions).toHaveLength(2);
-    expect(within(regions[1]).getByText("Dernier jour")).toBeInTheDocument();
+    await screen.findByText("Premier jour");
+    const columns = within(panel()).getAllByRole("region");
+    expect(columns).toHaveLength(12);
+    expect(within(columns[0]).getByText("Premier jour")).toBeInTheDocument();
+    expect(within(columns[11]).getByText("Dernier jour")).toBeInTheDocument();
+    expect(screen.queryByText("L'an dernier")).not.toBeInTheDocument();
+    expect(screen.queryByText("L'an prochain")).not.toBeInTheDocument();
   });
 
-  it("Cette année : message quand rien n'est prévu", async () => {
-    renderApp("/planning?view=year", { todos: [] });
-    expect(
-      await screen.findByText("Aucune tâche prévue cette année."),
-    ).toBeInTheDocument();
+  it("filtre par liste, priorité et tâches phares, en gardant les filtres d'un onglet à l'autre", async () => {
+    const user = userEvent.setup();
+    renderApp("/planning", {
+      lists: [
+        { id: "maison", name: "Maison", parentId: null },
+        { id: "travail", name: "Travail", parentId: null },
+      ],
+      todos: [
+        todo("1", "Anniversaire", today, { milestone: true, listId: "maison" }),
+        todo("2", "Gâteau", today, { parentId: "1", priority: "high" }),
+        todo("3", "Rapport", today, { listId: "travail", priority: "high" }),
+        todo("4", "Oubliée", yesterday, { listId: "travail" }),
+        todo("5", "Réunion", tomorrow, { listId: "travail" }),
+        todo("6", "Ménage", tomorrow, { listId: "maison" }),
+      ],
+    });
+    await screen.findByText("Anniversaire");
+    const shown = () =>
+      within(panel())
+        .queryAllByRole("checkbox")
+        .map((checkbox) => checkbox.getAttribute("aria-label"))
+        .sort();
+    const toggle = (name) => user.click(screen.getByRole("button", { name }));
+
+    await toggle("Tâches phares");
+    expect(shown()).toEqual(["Anniversaire"]);
+    await toggle("Sous-tâches des tâches phares");
+    expect(shown()).toEqual(["Anniversaire", "Gâteau"]);
+    await user.selectOptions(screen.getByLabelText("Priorité"), "Haute");
+    expect(shown()).toEqual(["Gâteau"]);
+
+    await toggle("Effacer les filtres");
+    expect(shown()).toHaveLength(4);
+
+    await user.selectOptions(screen.getByLabelText("Liste"), "Travail");
+    expect(shown()).toEqual(["Oubliée", "Rapport"]);
+    await user.click(screen.getByRole("tab", { name: "Demain" }));
+    expect(shown()).toEqual(["Réunion"]);
   });
 });

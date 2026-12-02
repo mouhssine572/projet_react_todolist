@@ -9,6 +9,7 @@ import {
   MilestoneStar,
   ParentSelect,
   PrioritySelect,
+  QuarterSelect,
 } from "./TodoFields";
 import { useDeleteTodo } from "./useDeleteTodo";
 import "./TodoDialog.css";
@@ -19,6 +20,7 @@ const toFields = (todo, parent) => ({
   completed: Boolean(todo.completed),
   milestone: Boolean(todo.milestone),
   dueDate: todo.dueDate ?? "",
+  quarter: String(todo.quarter ?? ""),
   priority: todo.priority ?? "",
   listId: todo.listId ?? "",
   parentId: parent?.id ?? "",
@@ -97,6 +99,7 @@ function TodoDetails({ todo, formRef }) {
         ...fields,
         text,
         dueDate: fields.dueDate || null,
+        quarter: Number(fields.quarter) || null,
         priority: fields.priority || null,
         listId: fields.listId || null,
         parentId: fields.parentId || null,
@@ -148,7 +151,7 @@ function TodoDetails({ todo, formRef }) {
             onChange={(e) => setField("text")(e.target.value)}
           />
         </label>
-        <label>
+        <label className="todo-dialog-wide">
           <Trans id="todo.dialog.status">Statut</Trans>
           <select
             value={fields.completed ? "done" : "todo"}
@@ -164,6 +167,13 @@ function TodoDetails({ todo, formRef }) {
             type="date"
             value={fields.dueDate}
             onChange={(e) => setField("dueDate")(e.target.value)}
+          />
+        </label>
+        <label>
+          <Trans id="todo.form.quarter">Moment</Trans>
+          <QuarterSelect
+            value={fields.quarter}
+            onChange={setField("quarter")}
           />
         </label>
         <label>

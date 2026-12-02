@@ -6,13 +6,14 @@
 // (ex. Supabase) pourra remplacer ce fichier sans toucher aux composants.
 //
 // Tâche : { id, text, completed, archived, dueDate, priority, listId, parentId,
-//           milestone, createdAt }
+//           milestone, quarter, createdAt }
 //   archived : true si la tâche est rangée dans les archives
 //   dueDate  : "AAAA-MM-JJ" ou null
 //   priority : "high" | "medium" | "low" | null
 //   listId   : id de la liste, ou null si la tâche n'est dans aucune liste
 //   parentId : id de la tâche mère, ou null si ce n'est pas une sous-tâche
 //   milestone : true pour une tâche phare (étoile)
+//   quarter  : moment de la journée, de 1 (0 h - 6 h) à 4 (18 h - 24 h), ou null
 // Liste : { id, name, parentId, createdAt } (parentId null = liste racine)
 
 import { getDescendantIds } from "../utils/lists";
@@ -61,6 +62,7 @@ export async function createTodo({
   listId = null,
   parentId = null,
   milestone = false,
+  quarter = null,
 }) {
   const todo = {
     id: crypto.randomUUID(),
@@ -72,6 +74,7 @@ export async function createTodo({
     listId,
     parentId,
     milestone,
+    quarter,
     createdAt: new Date().toISOString(),
   };
   writeAll(TODOS_KEY, [...readAll(TODOS_KEY), todo]);

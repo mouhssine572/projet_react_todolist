@@ -6,6 +6,7 @@ import {
   getWorkWeekKeys,
   getWeekendKeys,
   getPeriodKeys,
+  getMonthWeeks,
 } from "./date";
 
 describe("utilitaires de date", () => {
@@ -85,6 +86,13 @@ describe("périodes du planning", () => {
     expect(december[0]).toBe("2026-12-01");
     expect(december.at(-1)).toBe("2026-12-31");
     expect(getPeriodKeys("month", new Date(2028, 1, 10))).toHaveLength(29);
+  });
+
+  it("mois en quatre semaines : la dernière va jusqu'à la fin du mois", () => {
+    const weeks = getMonthWeeks(wednesday);
+    expect(weeks.map((days) => days.length)).toEqual([7, 7, 7, 10]);
+    expect(weeks[3][0]).toBe("2026-12-22");
+    expect(weeks.flat()).toEqual(getPeriodKeys("month", wednesday));
   });
 
   it("semestre : de janvier à juin, puis de juillet à décembre", () => {

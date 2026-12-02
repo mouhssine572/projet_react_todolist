@@ -13,16 +13,71 @@
   padding: 8px 14px;
 }
 
-.planning-day-title,
-.planning-overdue h2,
-.planning-period-day h2 {
-  font-size: 20px;
-  margin: 20px 0 8px;
-  text-transform: capitalize;
+.planning-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-bottom: 20px;
+  font-size: 15px;
 }
 
-.planning-overdue h2 {
+.planning-filters label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.planning-filters select {
+  max-width: 200px;
+  padding: 6px;
+  font-size: 15px;
+}
+
+.planning-filters button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 6px 12px;
+  font-size: 15px;
+}
+
+.planning-filters .planning-filters-reset {
+  background: none;
+  color: #211af4;
+  text-decoration: underline;
+}
+
+.planning-day-title {
+  margin: 0 0 12px;
+  font-size: 20px;
+  color: #000000;
+}
+
+.planning-day-title::first-letter {
+  text-transform: uppercase;
+}
+
+/* Bandeaux au-dessus des quarts de journée : en retard, sans moment précis */
+.planning-tray {
+  margin-bottom: 16px;
+}
+
+.planning-tray h2 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  text-align: left;
+}
+
+.planning-tray-overdue h2 {
   color: #c00000;
+}
+
+.planning-tray .planning-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  align-items: start;
 }
 
 /* Colonnes : 5 pour la semaine, 2 pour le week-end */
@@ -50,6 +105,14 @@
   text-transform: capitalize;
 }
 
+.planning-column-range {
+  font-size: 13px;
+  font-weight: 400;
+  text-transform: none;
+  white-space: nowrap;
+  color: #555555;
+}
+
 /* Annule le style global des <ul> (affichés en ligne) */
 .planning-cards {
   display: flex;
@@ -69,6 +132,19 @@
   background: #f2f2f2;
   border-radius: 6px;
   font-size: 15px;
+  transition: transform 0.15s ease;
+}
+
+/* Au survol, la case s'agrandit légèrement (sauf celle qu'on déplace) */
+.planning-card:hover:not(.planning-card-overlay) {
+  z-index: 2;
+  transform: scale(1.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .planning-card {
+    transition: none;
+  }
 }
 
 /* Cartes sans glisser-déposer */
@@ -180,13 +256,17 @@
   border-style: dashed;
 }
 
-/* Semestre : six colonnes, une par mois (moins sur les petits écrans) */
-.planning-months {
+/* Quarts de journée et semaines du mois : 4 colonnes ; mois : 6 par rangée */
+.planning-columns-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.planning-columns-6 {
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 8px;
 }
 
-.planning-months .planning-column {
+.planning-columns-6 .planning-column {
   padding: 8px;
 }
 
@@ -200,13 +280,24 @@
 }
 
 @media (max-width: 900px) {
-  .planning-months {
+  .planning-columns-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .planning-columns-6 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 550px) {
-  .planning-months {
+  .planning-columns-4,
+  .planning-columns-6 {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* L'étoile reste sur la première ligne du nom */
+.planning-card .milestone-star {
+  align-self: flex-start;
+  margin-top: 4px;
 }

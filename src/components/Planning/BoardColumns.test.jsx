@@ -11,7 +11,12 @@ import { act, fireEvent, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { activate } from "../../i18n";
 import { renderApp, storedTodos } from "../../test/renderApp";
-import { getWorkWeekKeys } from "../../utils/date";
+import {
+  addDays,
+  getWorkWeekKeys,
+  toDateKey,
+  todayKey,
+} from "../../utils/date";
 
 const [monday, tuesday, , , friday] = getWorkWeekKeys(new Date());
 
@@ -20,7 +25,7 @@ const [monday, tuesday, , , friday] = getWorkWeekKeys(new Date());
 function mockColumnLayout() {
   vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(
     function () {
-      const column = this.closest?.("[data-date-key]");
+      const column = this.closest?.("[data-column]");
       const index = column
         ? [...column.parentElement.children].indexOf(column)
         : 0;
@@ -41,10 +46,10 @@ function mockColumnLayout() {
 }
 
 const column = (dateKey) =>
-  document.querySelector(`[data-date-key="${dateKey}"]`);
+  document.querySelector(`[data-column="${dateKey}"]`);
 const dueDateOf = (id) => storedTodos().find((t) => t.id === id).dueDate;
 
-describe("Planning : glisser-déposer entre les jours", () => {
+describe("Planning : glisser-déposer entre les colonnes", () => {
   beforeAll(() => activate("fr"));
   beforeEach(mockColumnLayout);
   afterEach(() => vi.restoreAllMocks());
@@ -82,7 +87,7 @@ describe("Planning : glisser-déposer entre les jours", () => {
     renderApp("/planning?view=week", { todos });
 
     const handle = await screen.findByRole("button", {
-      name: "Déplacer « Réunion » vers un autre jour",
+      name: "Déplacer « Réunion » vers une autre colonne",
     });
     handle.focus();
     await user.keyboard("[Space]");
@@ -98,7 +103,7 @@ describe("Planning : glisser-déposer entre les jours", () => {
     renderApp("/planning?view=week", { todos });
 
     const handle = await screen.findByRole("button", {
-      name: "Déplacer « Réunion » vers un autre jour",
+      name: "Déplacer « Réunion » vers une autre colonne",
     });
     handle.focus();
     await user.keyboard("[Space]");
@@ -118,5 +123,38 @@ describe("Planning : glisser-déposer entre les jours", () => {
       completed: true,
       dueDate: monday,
     });
+  });
+
+  it("Aujourd'hui : déposer une tâche dans un quart de la journée", async () => {
+    const yesterday = toDateKey(addDays(new Date(), -1));
+    renderApp("/planning", {
+      todos: [
+        { id: "1", text: "Sans moment", dueDate: todayKey(), completed: false },
+        { id: "2", text: "Oubliée", dueDate: yesterday, completed: false },
+      ],
+    });
+
+    // Une tâche en retard déposée dans un quart passe aussi à aujourd'hui
+    for (const text of ["Sans moment", "Oubliée"]) {
+      const card = (await screen.findByText(text)).closest("li");
+      await act(async () => {
+        fireEvent.mouseDown(card, { button: 0, clientX: 20, clientY: 60 });
+      });
+      await act(async () => {
+        fireEvent.mouseMove(document, { clientX: 40, clientY: 60 });
+      });
+      await act(async () => {
+        fireEvent.mouseMove(document, { clientX: 450, clientY: 60 });
+      });
+      await act(async () => {
+        fireEvent.mouseUp(document, { clientX: 450, clientY: 60 });
+      });
+      expect(within(column("q3")).getByText(text)).toBeInTheDocument();
+    }
+
+    for (const todo of storedTodos()) {
+      expect(todo).toMatchObject({ dueDate: todayKey(), quarter: 3 });
+    }
+    expect(screen.queryByRole("region", { name: "En retard" })).toBeNull();
   });
 });

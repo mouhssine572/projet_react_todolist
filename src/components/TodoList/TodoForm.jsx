@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Trans, useLingui } from "@lingui/react";
 import { useTodoContext } from "../../contexts/TodoContext";
-import { ListSelect, PrioritySelect } from "./TodoFields";
+import { ListSelect, PrioritySelect, QuarterSelect } from "./TodoFields";
 
 const FILTERS = [
   { value: "all", label: <Trans id="todo.form.filter.all">Tous</Trans> },
@@ -22,6 +22,7 @@ export default function TodoForm({ currentListId = null }) {
   const [taskText, setTaskText] = useState("");
   const [dueDate, setDueDate] = useState(""); // "" = pas d'échéance
   const [priority, setPriority] = useState(""); // "" = pas de priorité
+  const [quarter, setQuarter] = useState(""); // "" = pas de moment précis
   const [milestone, setMilestone] = useState(false);
   const [listId, setListId] = useState(currentListId ?? "");
 
@@ -35,11 +36,13 @@ export default function TodoForm({ currentListId = null }) {
       priority: priority || null,
       listId: listId || null,
       milestone,
+      quarter: Number(quarter) || null,
     });
     setTaskText("");
     setDueDate("");
     setPriority("");
     setMilestone(false);
+    setQuarter("");
   };
 
   return (
@@ -64,6 +67,10 @@ export default function TodoForm({ currentListId = null }) {
             value={dueDate}
             onChange={(event) => setDueDate(event.target.value)}
           />
+        </label>
+        <label>
+          <Trans id="todo.form.quarter">Moment</Trans>
+          <QuarterSelect value={quarter} onChange={setQuarter} />
         </label>
         <label>
           <Trans id="todo.form.priority">Priorité</Trans>

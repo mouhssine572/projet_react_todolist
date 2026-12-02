@@ -14,24 +14,17 @@ import {
 } from "@dnd-kit/core";
 import { Trans, useLingui } from "@lingui/react";
 import { GripVertical } from "lucide-react";
-import { useTodoContext } from "../../contexts/TodoContext";
-import { fromDateKey, todayKey } from "../../utils/date";
 import { priorityClass } from "../../utils/priority";
 import CardContent from "./CardContent";
+import ColumnTitle from "./ColumnTitle";
 
-// Glisser-déposer entre les colonnes (semaine, week-end) : déposer une tâche
-// sur un autre jour change sa date d'échéance.
+// Colonnes avec glisser-déposer (jours de la semaine, moments de la journée) :
+// déposer une tâche dans une autre colonne change son jour ou son moment.
 // - souris : on attrape la carte (5 px de mouvement avant de démarrer, pour
 //   que le simple clic sur la case à cocher fonctionne toujours)
 // - tactile : appui long (250 ms) pour ne pas gêner le défilement
-// - clavier : poignée ⋮⋮, Espace pour attraper, ← / → pour changer de jour,
+// - clavier : poignée ⋮⋮, Espace pour attraper, ← / → pour changer de colonne,
 //   Espace pour déposer, Échap pour annuler
-
-const dayName = (dateKey, locale) =>
-  fromDateKey(dateKey).toLocaleDateString(locale, {
-    weekday: "long",
-    day: "numeric",
-  });
 
 // Souris : d'abord la colonne sous le pointeur ; clavier : chevauchement des rectangles
 function collisionDetection(args) {
@@ -54,23 +47,30 @@ function columnCoordinates(event, { context, currentCoordinates }) {
       rect: droppableRects.get(container.id),
     }))
     .filter((column) => column.rect)
-    .sort((a, b) => a.rect.left - b.rect.left);
-  const currentId = over?.id ?? active.data.current?.todo.dueDate;
+    .sort((a, b) => a.rect.top - b.rect.top || a.rect.left - b.rect.left);
+  const currentId = over?.id ?? active.data.current?.columnId;
   const next = columns[columns.findIndex((c) => c.id === currentId) + step];
   if (!next) return currentCoordinates;
 
   return {
     x: next.rect.left + (next.rect.width - collisionRect.width) / 2,
-    y: currentCoordinates.y,
+    // Reste dans la colonne visée, même sur une autre rangée
+    y: Math.max(
+      next.rect.top,
+      Math.min(
+        currentCoordinates.y,
+        next.rect.top + next.rect.height - collisionRect.height,
+      ),
+    ),
   };
 }
 
-function PlanningCard({ todo }) {
+function PlanningCard({ todo, columnId = null, dateFormat }) {
   const { i18n } = useLingui();
   const { attributes, listeners, setNodeRef, setActivatorNodeRef, isDragging } =
     useDraggable({
       id: todo.id,
-      data: { todo },
+      data: { todo, columnId },
       attributes: { roleDescription: i18n._("planning.dnd.roleDescription") },
     });
   // Souris et tactile sur toute la carte ; clavier uniquement sur la poignée,
@@ -87,6 +87,7 @@ function PlanningCard({ todo }) {
     >
       <CardContent
         todo={todo}
+        dateFormat={dateFormat}
         handle={
           <button
             type="button"
@@ -105,31 +106,53 @@ function PlanningCard({ todo }) {
   );
 }
 
-function DayColumn({ dateKey, children }) {
-  const { i18n } = useLingui();
-  const { setNodeRef, isOver } = useDroppable({ id: dateKey });
-  const isToday = dateKey === todayKey();
+function Cards({ todos, columnId, dateFormat }) {
+  return (
+    <ul className="planning-cards">
+      {todos.map((todo) => (
+        <PlanningCard
+          key={todo.id}
+          todo={todo}
+          columnId={columnId}
+          dateFormat={dateFormat}
+        />
+      ))}
+    </ul>
+  );
+}
+
+function Column({ column }) {
+  const { id, title, range, todos, isCurrent } = column;
+  const { setNodeRef, isOver } = useDroppable({ id });
 
   return (
     <section
       ref={setNodeRef}
-      data-date-key={dateKey}
-      className={`planning-column ${isToday ? "is-today" : ""} ${
+      data-column={id}
+      className={`planning-column ${isCurrent ? "is-today" : ""} ${
         isOver ? "is-over" : ""
       }`}
-      aria-labelledby={`planning-day-${dateKey}`}
-      aria-current={isToday ? "date" : undefined}
+      aria-labelledby={`planning-column-${id}`}
+      aria-current={isCurrent ? "date" : undefined}
     >
-      <h2 id={`planning-day-${dateKey}`}>{dayName(dateKey, i18n.locale)}</h2>
-      {children}
+      <ColumnTitle id={id} title={title} range={range} />
+      {todos.length > 0 ? (
+        <Cards todos={todos} columnId={id} />
+      ) : (
+        <p className="planning-empty">
+          <Trans id="planning.nothing">Rien de prévu</Trans>
+        </p>
+      )}
     </section>
   );
 }
 
-// Une colonne par jour (semaine de travail ou week-end)
-export default function DayColumns({ dateKeys }) {
+// columns : [{ id, title, range, todos, isCurrent }]
+// trays : bandeaux au-dessus des colonnes, d'où l'on peut prendre des tâches
+//         [{ id, title, todos, dateFormat }] ; un bandeau vide n'est pas affiché
+// onDrop(todo, columnId) : la tâche a changé de colonne
+export default function BoardColumns({ columns, trays = [], onDrop }) {
   const { i18n } = useLingui();
-  const { actions, selectors } = useTodoContext();
   const [activeTodo, setActiveTodo] = useState(null);
 
   const sensors = useSensors(
@@ -141,14 +164,12 @@ export default function DayColumns({ dateKeys }) {
   );
 
   const textOf = (active) => active.data.current?.todo.text ?? "";
-  const day = (over) => dayName(over.id, i18n.locale);
+  const titleOf = (over) => columns.find((c) => c.id === over.id)?.title ?? "";
 
   const handleDragEnd = ({ active, over }) => {
     setActiveTodo(null);
-    const todo = active.data.current?.todo;
-    if (todo && over && over.id !== todo.dueDate) {
-      actions.updateTodo(todo.id, { dueDate: over.id });
-    }
+    const { todo, columnId } = active.data.current ?? {};
+    if (todo && over && over.id !== columnId) onDrop(todo, over.id);
   };
 
   // Messages lus par les lecteurs d'écran pendant le déplacement
@@ -163,14 +184,14 @@ export default function DayColumns({ dateKeys }) {
         over
           ? i18n._("planning.dnd.over", {
               text: textOf(active),
-              day: day(over),
+              column: titleOf(over),
             })
           : i18n._("planning.dnd.outside", { text: textOf(active) }),
       onDragEnd: ({ active, over }) =>
         over
           ? i18n._("planning.dnd.drop", {
               text: textOf(active),
-              day: day(over),
+              column: titleOf(over),
             })
           : i18n._("planning.dnd.cancel", { text: textOf(active) }),
       onDragCancel: ({ active }) =>
@@ -187,25 +208,23 @@ export default function DayColumns({ dateKeys }) {
       onDragEnd={handleDragEnd}
       onDragCancel={() => setActiveTodo(null)}
     >
-      <div className="planning-columns">
-        {dateKeys.map((dateKey) => {
-          const todos = selectors.getTodosDueOn(dateKey);
-          return (
-            <DayColumn key={dateKey} dateKey={dateKey}>
-              {todos.length > 0 ? (
-                <ul className="planning-cards">
-                  {todos.map((todo) => (
-                    <PlanningCard key={todo.id} todo={todo} />
-                  ))}
-                </ul>
-              ) : (
-                <p className="planning-empty">
-                  <Trans id="planning.nothing">Rien de prévu</Trans>
-                </p>
-              )}
-            </DayColumn>
-          );
-        })}
+      {trays
+        .filter((tray) => tray.todos.length > 0)
+        .map((tray) => (
+          <section
+            key={tray.id}
+            className={`planning-tray planning-tray-${tray.id}`}
+            aria-labelledby={`planning-column-${tray.id}`}
+          >
+            <ColumnTitle id={tray.id} title={tray.title} />
+            <Cards todos={tray.todos} dateFormat={tray.dateFormat} />
+          </section>
+        ))}
+
+      <div className={`planning-columns planning-columns-${columns.length}`}>
+        {columns.map((column) => (
+          <Column key={column.id} column={column} />
+        ))}
       </div>
 
       {/* Copie de la carte qui suit le pointeur pendant le déplacement */}

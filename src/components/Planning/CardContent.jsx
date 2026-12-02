@@ -1,5 +1,6 @@
 import { useLingui } from "@lingui/react";
 import { useTodoContext } from "../../contexts/TodoContext";
+import { fromDateKey } from "../../utils/date";
 import { priorityLabel } from "../../utils/priority";
 import { MilestoneStar, TodoOpenButton } from "../TodoList/TodoFields";
 
@@ -9,33 +10,49 @@ import { MilestoneStar, TodoOpenButton } from "../TodoList/TodoFields";
 // en cliquant sur la carte.
 // La priorité est donnée par la couleur de la carte (classe priority-…), et en
 // texte caché pour les lecteurs d'écran.
-export default function CardContent({ todo, handle = null }) {
+// dateFormat : options d'affichage de l'échéance (non affichée sans elles)
+export default function CardContent({
+  todo,
+  handle = null,
+  dateFormat = null,
+}) {
   const { i18n } = useLingui();
   const { actions, selectors } = useTodoContext();
   const { completed, total } = selectors.getSubtaskStats(todo.id);
   const progress = i18n._("todo.subtask.progress", { completed, total });
 
   return (
-    <div className="planning-card-row">
-      <input
-        type="checkbox"
-        checked={Boolean(todo.completed)}
-        onChange={() => actions.toggleTodo(todo.id)}
-        aria-label={todo.text}
-      />
-      <MilestoneStar todo={todo} />
-      <TodoOpenButton todo={todo} className="planning-card-text" />
-      {todo.priority && (
-        <span className="visually-hidden">
-          {i18n._("todo.form.priority")} : {priorityLabel(i18n, todo.priority)}
-        </span>
+    <>
+      {dateFormat && (
+        <time className="planning-card-date" dateTime={todo.dueDate}>
+          {fromDateKey(todo.dueDate).toLocaleDateString(
+            i18n.locale,
+            dateFormat,
+          )}
+        </time>
       )}
-      {total > 0 && (
-        <span className="planning-card-progress" title={progress}>
-          {completed}/{total}
-        </span>
-      )}
-      {handle}
-    </div>
+      <div className="planning-card-row">
+        <input
+          type="checkbox"
+          checked={Boolean(todo.completed)}
+          onChange={() => actions.toggleTodo(todo.id)}
+          aria-label={todo.text}
+        />
+        <MilestoneStar todo={todo} />
+        <TodoOpenButton todo={todo} className="planning-card-text" />
+        {todo.priority && (
+          <span className="visually-hidden">
+            {i18n._("todo.form.priority")} :{" "}
+            {priorityLabel(i18n, todo.priority)}
+          </span>
+        )}
+        {total > 0 && (
+          <span className="planning-card-progress" title={progress}>
+            {completed}/{total}
+          </span>
+        )}
+        {handle}
+      </div>
+    </>
   );
 }

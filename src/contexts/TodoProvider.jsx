@@ -88,7 +88,7 @@ export function TodoProvider({ children }) {
   };
 
   const actions = {
-    // fields : { text, dueDate, priority, listId, parentId, milestone }
+    // fields : { text, dueDate, priority, listId, parentId, milestone, quarter }
     addTodo: (fields) =>
       runOptimistic(null, async () => {
         // L'id est généré par le stockage : on attend sa réponse avant d'afficher.
