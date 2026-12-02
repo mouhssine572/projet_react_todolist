@@ -16,8 +16,7 @@ import { Trans, useLingui } from "@lingui/react";
 import { GripVertical } from "lucide-react";
 import { useTodoContext } from "../../contexts/TodoContext";
 import { fromDateKey, todayKey } from "../../utils/date";
-import { getListPath } from "../../utils/lists";
-import { PriorityBadge } from "../TodoList/TodoFields";
+import CardContent from "./CardContent";
 
 // Glisser-déposer entre les colonnes (semaine, week-end) : déposer une tâche
 // sur un autre jour change sa date d'échéance.
@@ -63,35 +62,6 @@ function columnCoordinates(event, { context, currentCoordinates }) {
     x: next.rect.left + (next.rect.width - collisionRect.width) / 2,
     y: currentCoordinates.y,
   };
-}
-
-function CardContent({ todo, handle = null }) {
-  const { state, actions } = useTodoContext();
-  const listName = getListPath(state.lists, todo.listId)
-    .map((list) => list.name)
-    .join(" › ");
-
-  return (
-    <>
-      <div className="planning-card-row">
-        <label className="planning-card-main">
-          <input
-            type="checkbox"
-            checked={todo.completed}
-            onChange={() => actions.toggleTodo(todo.id)}
-          />
-          <span className="planning-card-text">{todo.text}</span>
-        </label>
-        {handle}
-      </div>
-      {(todo.priority || listName) && (
-        <div className="planning-card-meta">
-          <PriorityBadge priority={todo.priority} />
-          {listName && <span className="planning-card-list">{listName}</span>}
-        </div>
-      )}
-    </>
-  );
 }
 
 function PlanningCard({ todo }) {

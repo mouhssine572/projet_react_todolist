@@ -127,34 +127,64 @@ describe("Page Planning", () => {
     expect(within(panel()).getAllByRole("region")).toHaveLength(2);
   });
 
-  it.each([
-    ["semester", "Ce semestre"],
-    ["year", "Cette année"],
-  ])("%s : les tâches de la période, jour par jour", async (view, tab) => {
+  it("Ce semestre : six colonnes, une par mois", async () => {
     const user = userEvent.setup();
-    const days = getPeriodKeys(view, now);
-    const { start, end } = getPeriodBounds(view, now);
+    const days = getPeriodKeys("semester", now);
+    const { start, end } = getPeriodBounds("semester", now);
     renderApp("/planning", {
       todos: [
-        todo("1", "Premier jour", days[0]),
-        todo("2", "Dernier jour", days.at(-1)),
-        todo("3", "Avant la période", toDateKey(addDays(start, -1))),
-        todo("4", "Après la période", toDateKey(end)),
+        todo("1", "Deuxième jour", days[1], { priority: "high" }),
+        todo("2", "Premier jour", days[0]),
+        todo("3", "Dernier jour", days.at(-1)),
+        todo("4", "Avant le semestre", toDateKey(addDays(start, -1))),
+        todo("5", "Après le semestre", toDateKey(end)),
       ],
     });
 
-    await user.click(await screen.findByRole("tab", { name: tab }));
+    await user.click(await screen.findByRole("tab", { name: "Ce semestre" }));
+    const columns = within(panel()).getAllByRole("region");
+    expect(columns).toHaveLength(6);
+    expect(columns[0]).toHaveAccessibleName(
+      start.getMonth() === 0 ? "janvier" : "juillet",
+    );
+    expect(columns[now.getMonth() % 6]).toHaveAttribute("aria-current", "date");
+
+    // Dans un mois, les tâches suivent l'ordre des jours
+    const names = within(columns[0])
+      .getAllByRole("checkbox")
+      .map((checkbox) => checkbox.closest("label").textContent);
+    expect(names).toEqual(["Premier jour", "Deuxième jour"]);
+    expect(within(columns[5]).getByText("Dernier jour")).toBeInTheDocument();
+    expect(within(columns[1]).getByText("Rien de prévu")).toBeInTheDocument();
+    expect(screen.queryByText("Avant le semestre")).not.toBeInTheDocument();
+    expect(screen.queryByText("Après le semestre")).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("checkbox", { name: "Dernier jour" }));
+    expect(storedTodos().find((t) => t.id === "3").completed).toBe(true);
+  });
+
+  it("Cette année : les tâches de l'année regroupées par jour", async () => {
+    const days = getPeriodKeys("year", now);
+    const { start, end } = getPeriodBounds("year", now);
+    renderApp("/planning?view=year", {
+      todos: [
+        todo("1", "Premier jour", days[0]),
+        todo("2", "Dernier jour", days.at(-1)),
+        todo("3", "L'an dernier", toDateKey(addDays(start, -1))),
+        todo("4", "L'an prochain", toDateKey(end)),
+      ],
+    });
+
+    expect(await screen.findByText("Premier jour")).toBeInTheDocument();
     const regions = within(panel()).getAllByRole("region");
     expect(regions).toHaveLength(2);
-    expect(within(regions[0]).getByText("Premier jour")).toBeInTheDocument();
     expect(within(regions[1]).getByText("Dernier jour")).toBeInTheDocument();
   });
 
-  it.each([
-    ["semester", "Aucune tâche prévue ce semestre."],
-    ["year", "Aucune tâche prévue cette année."],
-  ])("%s : message quand rien n'est prévu", async (view, message) => {
-    renderApp(`/planning?view=${view}`, { todos: [] });
-    expect(await screen.findByText(message)).toBeInTheDocument();
+  it("Cette année : message quand rien n'est prévu", async () => {
+    renderApp("/planning?view=year", { todos: [] });
+    expect(
+      await screen.findByText("Aucune tâche prévue cette année."),
+    ).toBeInTheDocument();
   });
 });

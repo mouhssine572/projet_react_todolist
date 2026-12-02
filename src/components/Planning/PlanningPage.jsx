@@ -12,11 +12,18 @@ import {
 } from "../../utils/date";
 import { NoTasks, TodoItems } from "../TodoList/TodoItems";
 import DayColumns from "./DayColumns";
+import MonthColumns from "./MonthColumns";
 import "./Planning.css";
 
-// Périodes longues, affichées jour par jour
-const LONG_PERIODS = ["month", "semester", "year"];
-const VIEWS = ["today", "tomorrow", "weekend", "week", ...LONG_PERIODS];
+const VIEWS = [
+  "today",
+  "tomorrow",
+  "weekend",
+  "week",
+  "month",
+  "semester",
+  "year",
+];
 
 // Appels explicites à i18n._ pour que `yarn extract` trouve les textes
 function viewLabel(i18n, view) {
@@ -35,17 +42,6 @@ function viewLabel(i18n, view) {
       return i18n._("planning.semester");
     default:
       return i18n._("planning.year");
-  }
-}
-
-function emptyLabel(i18n, period) {
-  switch (period) {
-    case "month":
-      return i18n._("planning.monthEmpty");
-    case "semester":
-      return i18n._("planning.semesterEmpty");
-    default:
-      return i18n._("planning.yearEmpty");
   }
 }
 
@@ -77,7 +73,7 @@ function DayView({ dateKey, showOverdue = false }) {
   );
 }
 
-// Mois, semestre ou année : les jours qui ont des tâches, dans l'ordre
+// Mois ou année : les jours qui ont des tâches, dans l'ordre
 function PeriodView({ period }) {
   const { i18n } = useLingui();
   const { selectors } = useTodoContext();
@@ -86,7 +82,13 @@ function PeriodView({ period }) {
     .filter((day) => day.todos.length > 0);
 
   if (days.length === 0) {
-    return <p className="no-tasks">{emptyLabel(i18n, period)}</p>;
+    return (
+      <p className="no-tasks">
+        {period === "month"
+          ? i18n._("planning.monthEmpty")
+          : i18n._("planning.yearEmpty")}
+      </p>
+    );
   }
 
   return days.map(({ dateKey, todos }) => (
@@ -165,7 +167,11 @@ export default function PlanningPage() {
         )}
         {view === "weekend" && <DayColumns dateKeys={getWeekendKeys(now)} />}
         {view === "week" && <DayColumns dateKeys={getWorkWeekKeys(now)} />}
-        {LONG_PERIODS.includes(view) && <PeriodView period={view} />}
+        {view === "month" && <PeriodView period="month" />}
+        {view === "semester" && (
+          <MonthColumns dateKeys={getPeriodKeys("semester", now)} />
+        )}
+        {view === "year" && <PeriodView period="year" />}
       </div>
     </main>
   );

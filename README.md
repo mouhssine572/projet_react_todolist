@@ -14,7 +14,7 @@ L'application est organisée en cinq pages :
 
 - **Accueil** : le temps restant dans la journée, la semaine, le mois et l'année (en % et en heures ou en jours), le résumé des tâches du jour (total, réalisées, restantes) et un calendrier qui marque les jours chargés
 - **Tâches** : créer une tâche avec une échéance, une priorité (haute, moyenne, basse) et une liste ; toutes les tâches, regroupées par liste ; filtres (toutes, actives, terminées) et tri (date d'ajout, priorité, échéance)
-- **Planning** : les tâches à faire aujourd'hui (avec celles en retard), demain, ce week-end (une colonne par jour), cette semaine (cinq colonnes, du lundi au vendredi), ou encore ce mois-ci, ce semestre (janvier à juin ou juillet à décembre) et cette année (jour par jour) ; dans les colonnes, on glisse une tâche d'un jour à l'autre pour changer son échéance, à la souris, au doigt ou au clavier
+- **Planning** : les tâches à faire aujourd'hui (avec celles en retard), demain, ce week-end (une colonne par jour), cette semaine (cinq colonnes, du lundi au vendredi), ce semestre (six colonnes, une par mois, de janvier à juin ou de juillet à décembre), ou encore ce mois-ci et cette année (jour par jour) ; dans les colonnes de jours, on glisse une tâche d'un jour à l'autre pour changer son échéance, à la souris, au doigt ou au clavier
 - **Listes** : organiser ses listes en arbre, avec des sous-listes sur plusieurs niveaux (créer, renommer, supprimer) ; chaque liste a sa page avec ses sous-listes et ses tâches
 - **Archives** : les tâches archivées (une par une, ou toutes les tâches terminées d'un coup) sortent des listes et des statistiques ; on peut les restaurer ou les supprimer définitivement
 

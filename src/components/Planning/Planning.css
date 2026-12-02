@@ -145,3 +145,39 @@
   background: #eeeeff;
   border-style: dashed;
 }
+
+/* Semestre : six colonnes, une par mois (moins sur les petits écrans) */
+.planning-months {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.planning-months .planning-column {
+  padding: 8px;
+}
+
+/* Pas de glisser-déposer ici */
+.planning-months .planning-card {
+  cursor: default;
+  overflow-wrap: anywhere;
+}
+
+.planning-card-date {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #555555;
+}
+
+@media (max-width: 900px) {
+  .planning-months {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 550px) {
+  .planning-months {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
