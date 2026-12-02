@@ -5,6 +5,7 @@ import { useTodoContext } from "../../contexts/TodoContext";
 import { getChildLists, getListPath } from "../../utils/lists";
 import { PATHS, listHref, newTodoInListHref } from "../../paths";
 import { NoTasks, StatsLine, TodoItems } from "../TodoList/TodoItems";
+import Loading from "../Layout/Loading";
 import { NewListForm } from "./ListTree";
 import "./Lists.css";
 
@@ -16,7 +17,13 @@ export default function ListDetail() {
 
   // Liste inconnue (supprimée, lien périmé) : retour à la page des listes
   if (!list) {
-    return state.isLoading ? null : <Navigate to={PATHS.LISTS.href} replace />;
+    return state.isLoading ? (
+      <main>
+        <Loading />
+      </main>
+    ) : (
+      <Navigate to={PATHS.LISTS.href} replace />
+    );
   }
 
   const parents = getListPath(state.lists, list.id).slice(0, -1);

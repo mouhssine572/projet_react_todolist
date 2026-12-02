@@ -26,7 +26,7 @@ msgstr ""
 ": \n"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:26
+#: src/App.jsx:27
 msgid "app.title"
 msgstr "My Todo List"
 
@@ -71,7 +71,7 @@ msgid "quarter.4"
 msgstr "6 pm – 12 am"
 
 #. js-lingui-explicit-id
-#: src/components/Planning/PlanningPage.jsx:82
+#: src/components/Planning/PlanningPage.jsx:83
 #: src/utils/quarter.js:21
 msgid "quarter.none"
 msgstr "No set time"
@@ -132,7 +132,7 @@ msgid "repeat.last.late"
 msgstr "Last time ({date}): not done yet"
 
 #. js-lingui-explicit-id
-#: src/components/Planning/PlanningPage.jsx:242
+#: src/components/Planning/PlanningPage.jsx:243
 #: src/components/TodoList/NewTodoDialog.jsx:53
 msgid "todo.new.title"
 msgstr "New task"
@@ -292,7 +292,7 @@ msgid "todo.item.save"
 msgstr "Save"
 
 #. js-lingui-explicit-id
-#: src/components/Archives/ArchivePage.jsx:47
+#: src/components/Archives/ArchivePage.jsx:48
 #: src/components/TodoList/TodoDialog.jsx:241
 msgid "archives.restore"
 msgstr "Restore"
@@ -314,7 +314,7 @@ msgstr "Delete"
 #. js-lingui-explicit-id
 #: src/components/Planning/PlanningFilters.jsx:39
 #: src/components/TodoList/TodoFields.jsx:68
-#: src/components/TodoList/TodoList.jsx:40
+#: src/components/TodoList/TodoList.jsx:41
 msgid "lists.none"
 msgstr "No list"
 
@@ -398,16 +398,6 @@ msgid "todo.form.placeholder"
 msgstr "Enter your next task..."
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoForm.jsx:84
-msgid "todo.form.loading"
-msgstr "Loading ..."
-
-#. js-lingui-explicit-id
-#: src/components/TodoList/TodoForm.jsx:89
-msgid "todo.form.error"
-msgstr "Error: {error}"
-
-#. js-lingui-explicit-id
 #: src/components/TodoList/TodoItems.jsx:21
 msgid "todo.list.noTasks"
 msgstr "No tasks to show"
@@ -423,12 +413,12 @@ msgid "todo.list.stats.remaining"
 msgstr "remaining"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoList.jsx:72
+#: src/components/TodoList/TodoList.jsx:73
 msgid "todos.title"
 msgstr "Tasks"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoList.jsx:92
+#: src/components/TodoList/TodoList.jsx:93
 msgid "todos.archiveCompleted"
 msgstr "Archive completed tasks"
 
@@ -526,83 +516,83 @@ msgid "planning.filters.reset"
 msgstr "Clear filters"
 
 #. js-lingui-explicit-id
-#: src/components/Planning/PlanningPage.jsx:42
+#: src/components/Planning/PlanningPage.jsx:43
 msgid "planning.today"
 msgstr "Today"
 
 #. js-lingui-explicit-id
-#: src/components/Planning/PlanningPage.jsx:44
+#: src/components/Planning/PlanningPage.jsx:45
 msgid "planning.tomorrow"
 msgstr "Tomorrow"
 
 #. js-lingui-explicit-id
-#: src/components/Planning/PlanningPage.jsx:46
+#: src/components/Planning/PlanningPage.jsx:47
 msgid "planning.weekend"
 msgstr "Weekend"
 
 #. js-lingui-explicit-id
-#: src/components/Planning/PlanningPage.jsx:48
+#: src/components/Planning/PlanningPage.jsx:49
 msgid "planning.week"
 msgstr "This week"
 
 #. js-lingui-explicit-id
-#: src/components/Planning/PlanningPage.jsx:50
+#: src/components/Planning/PlanningPage.jsx:51
 msgid "planning.month"
 msgstr "This month"
 
 #. js-lingui-explicit-id
-#: src/components/Planning/PlanningPage.jsx:52
+#: src/components/Planning/PlanningPage.jsx:53
 msgid "planning.semester"
 msgstr "This semester"
 
 #. js-lingui-explicit-id
-#: src/components/Planning/PlanningPage.jsx:54
+#: src/components/Planning/PlanningPage.jsx:55
 msgid "planning.year"
 msgstr "This year"
 
 #. js-lingui-explicit-id
-#: src/components/Planning/PlanningPage.jsx:76
+#: src/components/Planning/PlanningPage.jsx:77
 msgid "planning.overdue"
 msgstr "Overdue"
 
 #. js-lingui-explicit-id
-#: src/components/Planning/PlanningPage.jsx:139
+#: src/components/Planning/PlanningPage.jsx:140
 msgid "planning.weekNumber"
 msgstr "Week {number}"
 
 #. js-lingui-explicit-id
-#: src/components/Planning/PlanningPage.jsx:234
+#: src/components/Planning/PlanningPage.jsx:235
 msgid "planning.title"
 msgstr "Planning"
 
 #. js-lingui-explicit-id
-#: src/components/Planning/PlanningPage.jsx:249
+#: src/components/Planning/PlanningPage.jsx:250
 msgid "planning.periods"
 msgstr "Time period"
 
 #. js-lingui-explicit-id
-#: src/components/Lists/ListDetail.jsx:30
-#: src/components/Lists/ListsPage.jsx:13
+#: src/components/Lists/ListDetail.jsx:37
+#: src/components/Lists/ListsPage.jsx:14
 msgid "lists.title"
 msgstr "My lists"
 
 #. js-lingui-explicit-id
-#: src/components/Lists/ListDetail.jsx:45
+#: src/components/Lists/ListDetail.jsx:52
 msgid "lists.sublists"
 msgstr "Sub-lists"
 
 #. js-lingui-explicit-id
-#: src/components/Lists/ListDetail.jsx:71
+#: src/components/Lists/ListDetail.jsx:78
 msgid "lists.tasks"
 msgstr "Tasks in this list"
 
 #. js-lingui-explicit-id
-#: src/components/Lists/ListDetail.jsx:75
+#: src/components/Lists/ListDetail.jsx:82
 msgid "lists.addTask"
 msgstr "Add a task"
 
 #. js-lingui-explicit-id
-#: src/components/Lists/ListsPage.jsx:19
+#: src/components/Lists/ListsPage.jsx:20
 msgid "lists.empty"
 msgstr "No lists yet. Create one below."
 
@@ -651,9 +641,35 @@ msgid "lists.delete"
 msgstr "Delete list {name}"
 
 #. js-lingui-explicit-id
+#: src/components/Layout/ErrorMessage.jsx:12
+msgid "todo.form.error"
+msgstr "Error: {error}"
+
+#. js-lingui-explicit-id
+#: src/components/Layout/ErrorMessage.jsx:17
+#: src/components/Layout/ErrorMessage.jsx:18
+msgid "message.dismiss"
+msgstr "Dismiss message"
+
+#. js-lingui-explicit-id
 #: src/components/Layout/Footer.jsx:7
 msgid "app.footer.copyright"
 msgstr "© 2026 Mouhssine Bairoune"
+
+#. js-lingui-explicit-id
+#: src/components/Layout/Loading.jsx:8
+msgid "todo.form.loading"
+msgstr "Loading ..."
+
+#. js-lingui-explicit-id
+#: src/components/Layout/Messages.jsx:33
+msgid "message.deleted"
+msgstr "“{text}” deleted"
+
+#. js-lingui-explicit-id
+#: src/components/Layout/Messages.jsx:35
+msgid "message.undo"
+msgstr "Undo"
 
 #. js-lingui-explicit-id
 #: src/components/Layout/Navbar.jsx:107
@@ -737,12 +753,12 @@ msgid "demo.load"
 msgstr "Load examples"
 
 #. js-lingui-explicit-id
-#: src/components/Home/Home.jsx:21
+#: src/components/Home/Home.jsx:22
 msgid "home.title"
 msgstr "Welcome"
 
 #. js-lingui-explicit-id
-#: src/components/Home/Home.jsx:34
+#: src/components/Home/Home.jsx:39
 msgid "home.seeTodos"
 msgstr "See all my tasks"
 
@@ -802,42 +818,42 @@ msgid "error.404.description"
 msgstr "The page you are looking for does not exist."
 
 #. js-lingui-explicit-id
-#: src/components/Archives/ArchivePage.jsx:32
+#: src/components/Archives/ArchivePage.jsx:33
 msgid "archives.done"
 msgstr "Done"
 
 #. js-lingui-explicit-id
-#: src/components/Archives/ArchivePage.jsx:34
+#: src/components/Archives/ArchivePage.jsx:35
 msgid "archives.notDone"
 msgstr "Not done"
 
 #. js-lingui-explicit-id
-#: src/components/Archives/ArchivePage.jsx:53
 #: src/components/Archives/ArchivePage.jsx:54
+#: src/components/Archives/ArchivePage.jsx:55
 msgid "archives.delete"
 msgstr "Permanently delete {text}"
 
 #. js-lingui-explicit-id
-#: src/components/Archives/ArchivePage.jsx:70
+#: src/components/Archives/ArchivePage.jsx:71
 msgid "archives.emptyConfirm"
 msgstr "Permanently delete all archived tasks?"
 
 #. js-lingui-explicit-id
-#: src/components/Archives/ArchivePage.jsx:78
+#: src/components/Archives/ArchivePage.jsx:79
 msgid "archives.title"
 msgstr "Archives"
 
 #. js-lingui-explicit-id
-#: src/components/Archives/ArchivePage.jsx:81
+#: src/components/Archives/ArchivePage.jsx:82
 msgid "archives.intro"
 msgstr "Archived tasks no longer appear in your lists or statistics. You can restore them at any time."
 
 #. js-lingui-explicit-id
-#: src/components/Archives/ArchivePage.jsx:89
+#: src/components/Archives/ArchivePage.jsx:91
 msgid "archives.empty"
 msgstr "No archived tasks."
 
 #. js-lingui-explicit-id
-#: src/components/Archives/ArchivePage.jsx:100
+#: src/components/Archives/ArchivePage.jsx:103
 msgid "archives.emptyAll"
 msgstr "Empty the archive"

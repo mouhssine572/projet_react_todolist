@@ -10,6 +10,7 @@ import {
   TodoRelations,
 } from "../TodoList/TodoFields";
 import { useDeleteTodo } from "../TodoList/useDeleteTodo";
+import Loading from "../Layout/Loading";
 import "./Archives.css";
 
 function ArchivedItem({ todo }) {
@@ -63,7 +64,7 @@ function ArchivedItem({ todo }) {
 // Page "Archives" : tâches mises de côté, à restaurer ou supprimer définitivement
 export default function ArchivePage() {
   const { i18n } = useLingui();
-  const { actions, selectors } = useTodoContext();
+  const { state, actions, selectors } = useTodoContext();
   const todos = selectors.getArchivedTodos();
 
   const handleEmpty = () => {
@@ -84,11 +85,13 @@ export default function ArchivePage() {
         </Trans>
       </p>
 
-      {todos.length === 0 ? (
+      {state.isLoading && <Loading />}
+      {!state.isLoading && todos.length === 0 && (
         <p className="no-tasks">
           <Trans id="archives.empty">Aucune tâche archivée.</Trans>
         </p>
-      ) : (
+      )}
+      {todos.length > 0 && (
         <>
           <ul className="archived-list">
             {todos.map((todo) => (

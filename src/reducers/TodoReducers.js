@@ -6,6 +6,7 @@ export const TODO_ACTIONS = {
   ADD: "ADD", // Ajoute une tâche
   APPLY_CHANGES: "APPLY_CHANGES", // Crée, modifie et supprime plusieurs tâches d'un coup
   DELETE: "DELETE", // Supprime une tâche et ses sous-tâches
+  FORGET_DELETED: "FORGET_DELETED", // La dernière suppression n'est plus annulable
   ADD_LIST: "ADD_LIST", // Ajoute une liste
   UPDATE_LIST: "UPDATE_LIST", // Met à jour une liste (ex. renommage)
   DELETE_LISTS: "DELETE_LISTS", // Supprime des listes et leurs tâches
@@ -26,12 +27,22 @@ export const initialState = {
   newTodo: null, // valeurs de départ de la tâche en cours de création
   isLoading: true, // true tant que le chargement initial n'est pas terminé
   error: null,
+  lastDeleted: null, // tâches de la dernière suppression (la tâche, puis ses sous-tâches)
 };
 
 const updateById = (items, id, fields) =>
   items.map((item) => (item.id === id ? { ...item, ...fields } : item));
 
-export const todoReducer = (state, action) => {
+// La fenêtre d'une tâche se ferme si la tâche n'existe plus
+const closeIfGone = (state) =>
+  !state.openTodoId || state.todos.some((todo) => todo.id === state.openTodoId)
+    ? state
+    : { ...state, openTodoId: null };
+
+export const todoReducer = (state, action) =>
+  closeIfGone(reduce(state, action));
+
+const reduce = (state, action) => {
   switch (action.type) {
     case TODO_ACTIONS.SET_DATA:
       return {
@@ -54,8 +65,12 @@ export const todoReducer = (state, action) => {
       return {
         ...state,
         todos: state.todos.filter((todo) => !ids.includes(todo.id)),
+        lastDeleted: ids.map((id) => state.todos.find((t) => t.id === id)),
       };
     }
+
+    case TODO_ACTIONS.FORGET_DELETED:
+      return { ...state, lastDeleted: null };
 
     case TODO_ACTIONS.ADD_LIST:
       return { ...state, lists: [...state.lists, action.payload] };
@@ -76,6 +91,8 @@ export const todoReducer = (state, action) => {
         ...state,
         lists: state.lists.filter((list) => !ids.includes(list.id)),
         todos: state.todos.filter((todo) => !ids.includes(todo.listId)),
+        // La liste de la tâche supprimée n'existe peut-être plus
+        lastDeleted: null,
       };
     }
 
@@ -86,16 +103,22 @@ export const todoReducer = (state, action) => {
       return { ...state, sort: action.payload };
 
     case TODO_ACTIONS.OPEN_TODO:
-      return { ...state, openTodoId: action.payload };
+      // Une erreur plus ancienne ne concerne pas la fenêtre qu'on ouvre
+      return { ...state, openTodoId: action.payload, error: null };
 
     case TODO_ACTIONS.OPEN_NEW_TODO:
-      return { ...state, newTodo: action.payload };
+      return { ...state, newTodo: action.payload, error: null };
 
     case TODO_ACTIONS.SET_LOADING:
       return { ...state, isLoading: action.payload };
 
     case TODO_ACTIONS.SET_ERROR:
-      return { ...state, error: action.payload };
+      // Après un échec, les données sont rechargées : rien à annuler
+      return {
+        ...state,
+        error: action.payload,
+        lastDeleted: action.payload ? null : state.lastDeleted,
+      };
 
     default:
       return state;

@@ -1,5 +1,6 @@
 import { Trans } from "@lingui/react";
 import { useTodoContext } from "../../contexts/TodoContext";
+import Loading from "../Layout/Loading";
 import { ListTree, NewListForm } from "./ListTree";
 import "./Lists.css";
 
@@ -21,6 +22,7 @@ export default function ListsPage() {
             </Trans>
           </p>
         )}
+        {state.isLoading && <Loading />}
         <ListTree parentId={null} />
         <NewListForm />
       </div>

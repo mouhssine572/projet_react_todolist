@@ -20,6 +20,7 @@ import {
   readFilters,
 } from "../../utils/planningFilters";
 import { QUARTERS, quarterHours, quarterOf } from "../../utils/quarter";
+import Loading from "../Layout/Loading";
 import BoardColumns from "./BoardColumns";
 import PlanningFilters from "./PlanningFilters";
 import StaticColumns from "./StaticColumns";
@@ -279,40 +280,48 @@ export default function PlanningPage() {
         role="tabpanel"
         aria-labelledby={`planning-tab-${view}`}
       >
-        {view === "today" && (
-          <QuarterColumns
-            dateKey={todayKey()}
-            todosOn={todosOn}
-            onAdd={addTodo}
-            overdue={selectors
-              .getOverdueTodos(todayKey())
-              .filter(matchesFilters)}
-          />
-        )}
-        {view === "tomorrow" && (
-          <QuarterColumns
-            dateKey={toDateKey(addDays(now, 1))}
-            todosOn={todosOn}
-            onAdd={addTodo}
-          />
-        )}
-        {view === "weekend" && (
-          <DayColumns
-            dateKeys={getWeekendKeys(now)}
-            todosOn={todosOn}
-            onAdd={addTodo}
-          />
-        )}
-        {view === "week" && (
-          <DayColumns
-            dateKeys={getWorkWeekKeys(now)}
-            todosOn={todosOn}
-            onAdd={addTodo}
-          />
-        )}
-        {view === "month" && <WeekColumns todosOn={todosOn} onAdd={addTodo} />}
-        {(view === "semester" || view === "year") && (
-          <MonthColumns period={view} todosOn={todosOn} onAdd={addTodo} />
+        {state.isLoading ? (
+          <Loading />
+        ) : (
+          <>
+            {view === "today" && (
+              <QuarterColumns
+                dateKey={todayKey()}
+                todosOn={todosOn}
+                onAdd={addTodo}
+                overdue={selectors
+                  .getOverdueTodos(todayKey())
+                  .filter(matchesFilters)}
+              />
+            )}
+            {view === "tomorrow" && (
+              <QuarterColumns
+                dateKey={toDateKey(addDays(now, 1))}
+                todosOn={todosOn}
+                onAdd={addTodo}
+              />
+            )}
+            {view === "weekend" && (
+              <DayColumns
+                dateKeys={getWeekendKeys(now)}
+                todosOn={todosOn}
+                onAdd={addTodo}
+              />
+            )}
+            {view === "week" && (
+              <DayColumns
+                dateKeys={getWorkWeekKeys(now)}
+                todosOn={todosOn}
+                onAdd={addTodo}
+              />
+            )}
+            {view === "month" && (
+              <WeekColumns todosOn={todosOn} onAdd={addTodo} />
+            )}
+            {(view === "semester" || view === "year") && (
+              <MonthColumns period={view} todosOn={todosOn} onAdd={addTodo} />
+            )}
+          </>
         )}
       </div>
     </main>

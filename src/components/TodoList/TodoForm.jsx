@@ -6,7 +6,7 @@ import { ListSelect, PrioritySelect, QuarterSelect } from "./TodoFields";
 // currentListId : liste affichée, proposée par défaut pour la nouvelle tâche
 export default function TodoForm({ currentListId = null }) {
   const { i18n } = useLingui();
-  const { state, actions } = useTodoContext();
+  const { actions } = useTodoContext();
   const [taskText, setTaskText] = useState("");
   const [dueDate, setDueDate] = useState(""); // "" = pas d'échéance
   const [priority, setPriority] = useState(""); // "" = pas de priorité
@@ -76,19 +76,6 @@ export default function TodoForm({ currentListId = null }) {
           />
           <Trans id="todo.milestone">Tâche phare</Trans>
         </label>
-      </div>
-
-      <div className="form-status" role="status">
-        {state.isLoading && (
-          <p>
-            <Trans id="todo.form.loading">Chargement...</Trans>
-          </p>
-        )}
-        {state.error && (
-          <p className="error">
-            {i18n._("todo.form.error", { error: state.error })}
-          </p>
-        )}
       </div>
     </form>
   );

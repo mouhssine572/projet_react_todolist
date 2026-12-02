@@ -26,7 +26,8 @@ Et aussi :
 - **Tâches phares et retards** : une étoile distingue les tâches les plus importantes, un ⚠️ celles dont l'échéance est passée
 - **Mode sombre** : suit le réglage de l'appareil, ou le choix fait avec le bouton en haut de page
 - **Données d'exemple** : un bouton sur l'accueil remplit l'application avec des listes et des tâches réalistes, datées par rapport au jour courant, pour en faire le tour ; un second bouton les retire sans toucher aux vraies tâches
-- **Sauvegarde automatique** dans le navigateur : tâches et listes sont conservées après un rechargement
+- **Sauvegarde automatique** dans le navigateur : tâches et listes sont conservées après un rechargement ; si un enregistrement échoue, un message l'indique sur toutes les pages
+- **Annuler une suppression** : un message le propose pendant quelques secondes
 - **Interface bilingue** français / anglais : la langue choisie est mémorisée, sinon celle du navigateur est utilisée
 - **Accessibilité** : barre de navigation pilotable aux flèches du clavier (modèle ARIA _menubar_), libellés ARIA, états `aria-pressed`
 - **Navigation** entre pages avec React Router, et page d'erreur 404

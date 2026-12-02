@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef } from "react";
+import ErrorMessage from "../Layout/ErrorMessage";
 import "./TodoDialog.css";
 
 // Cadre commun des fenêtres. <dialog> natif : le navigateur garde le focus dans
@@ -31,6 +32,7 @@ export default function DialogFrame({ titleId, onClose, children }) {
       onCancel={onClose} // touche Échap
       onClick={handleBackdropClick}
     >
+      <ErrorMessage />
       {children}
     </dialog>
   );

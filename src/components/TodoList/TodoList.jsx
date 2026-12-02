@@ -6,6 +6,7 @@ import { useTodoContext } from "../../contexts/TodoContext";
 import { flattenListTree, getListPath } from "../../utils/lists";
 import { createSearch } from "../../utils/search";
 import { listHref } from "../../paths";
+import Loading from "../Layout/Loading";
 import TodoFilters from "./TodoFilters";
 import TodoForm from "./TodoForm";
 import { NoTasks, StatsLine, TodoItems } from "./TodoItems";
@@ -96,7 +97,11 @@ export default function TodoList() {
         </div>
       )}
 
-      <GroupedTodos search={search} undatedOnly={undatedOnly} />
+      {state.isLoading ? (
+        <Loading />
+      ) : (
+        <GroupedTodos search={search} undatedOnly={undatedOnly} />
+      )}
     </main>
   );
 }

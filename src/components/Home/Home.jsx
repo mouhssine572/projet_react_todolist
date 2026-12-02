@@ -4,6 +4,7 @@ import { Trans } from "@lingui/react";
 import { useTodoContext } from "../../contexts/TodoContext";
 import { todayKey } from "../../utils/date";
 import { PATHS } from "../../paths";
+import Loading from "../Layout/Loading";
 import DayStats from "./DayStats";
 import TimeProgress from "./TimeProgress";
 import DemoDataControls from "./DemoDataControls";
@@ -11,7 +12,7 @@ import MyCalendar from "./Calendar";
 import "./Home.css";
 
 export default function Home() {
-  const { selectors } = useTodoContext();
+  const { state, selectors } = useTodoContext();
   // Jour affiché dans le cadre : aujourd'hui par défaut, ou le jour cliqué dans le calendrier
   const [selectedDate, setSelectedDate] = useState(todayKey);
 
@@ -26,10 +27,14 @@ export default function Home() {
       <div className="home-content">
         <div className="home-summary">
           <TimeProgress />
-          <DayStats
-            dateKey={selectedDate}
-            stats={selectors.getStatsForDate(selectedDate)}
-          />
+          {state.isLoading ? (
+            <Loading />
+          ) : (
+            <DayStats
+              dateKey={selectedDate}
+              stats={selectors.getStatsForDate(selectedDate)}
+            />
+          )}
           <Link className="home-link" to={PATHS.TODOS.href}>
             <Trans id="home.seeTodos">Voir toutes mes tâches</Trans>
           </Link>

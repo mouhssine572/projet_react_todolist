@@ -302,15 +302,6 @@ input[type="checkbox"]:checked::after {
   color: var(--muted);
 }
 
-/* Vide, la zone de message ne prend pas de place (mais reste annoncée) */
-.form-status:empty {
-  position: absolute;
-}
-
-.form-status .error {
-  color: var(--danger);
-}
-
 /* Recherche, filtres et tri */
 .todo-filters {
   display: flex;
@@ -484,6 +475,95 @@ input[type="checkbox"]:checked::after {
   white-space: nowrap;
 }
 
+/* --- Chargement et messages --- */
+
+.loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 0;
+  color: var(--muted);
+  animation: fade-in 200ms ease-out 250ms backwards;
+}
+
+.loading-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--line-strong);
+  border-top-color: var(--link);
+  border-radius: 50%;
+  animation: spin 800ms linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-spinner {
+    animation: none;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.messages {
+  position: fixed;
+  right: 16px;
+  bottom: 20px;
+  left: 16px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.message {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-sizing: border-box;
+  max-width: 480px;
+  padding: 8px 8px 8px 16px;
+  border-radius: var(--radius);
+  background: var(--message-bg);
+  color: #ffffff;
+  font-size: 15px;
+  box-shadow: var(--shadow-raised);
+  animation: fade-in var(--speed) ease-out;
+  pointer-events: auto;
+}
+
+.message p {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.message button {
+  flex: none;
+  background: transparent;
+  color: var(--message-link);
+}
+
+.message button:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.message-error,
+.message-error button {
+  background: var(--high-bg);
+  color: var(--high-text);
+}
+
+.todo-dialog .message-error {
+  max-width: none;
+  margin: 16px 16px 0;
+  box-shadow: none;
+}
+
 /* --- Téléphone --- */
 
 @media (max-width: 700px) {
@@ -505,6 +585,11 @@ input[type="checkbox"]:checked::after {
   #root {
     box-sizing: border-box;
     padding-bottom: 64px;
+  }
+
+  /* Au-dessus de la barre de navigation */
+  .messages {
+    bottom: calc(76px + env(safe-area-inset-bottom));
   }
 
   /* Le texte sur sa ligne ; priorité, date et boutons en dessous */

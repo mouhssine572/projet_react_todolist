@@ -13,6 +13,7 @@ import PlanningPage from "./components/Planning/PlanningPage";
 import Footer from "./components/Layout/Footer";
 import LangSelector from "./components/Layout/LangSelector";
 import ThemeToggle from "./components/Layout/ThemeToggle";
+import Messages from "./components/Layout/Messages";
 import Navbar from "./components/Layout/Navbar";
 import PageNotFound from "./components/ErrorPages/PageNotFound";
 import { PATHS } from "./paths";
@@ -48,6 +49,7 @@ function App() {
         <Route path="*" element={<PageNotFound />} />
       </Routes>
       <Footer />
+      <Messages />
       <TodoDialog />
       <NewTodoDialog />
     </TodoProvider>

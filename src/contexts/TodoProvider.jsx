@@ -170,11 +170,23 @@ export function TodoProvider({ children }) {
       return actions.updateTodo(id, { completed: !todo.completed });
     },
 
-    // Supprime la tâche et toutes ses sous-tâches
+    // Supprime la tâche et toutes ses sous-tâches ; annulable juste après
     deleteTodo: (id) =>
       runOptimistic({ type: TODO_ACTIONS.DELETE, payload: id }, () =>
         todoStorage.deleteTodo(id),
       ),
+
+    undoDelete: () => {
+      const create = state.lastDeleted;
+      if (!create) return;
+      dispatch({ type: TODO_ACTIONS.FORGET_DELETED });
+      return applyChanges({ create });
+    },
+
+    forgetDeleted: () => dispatch({ type: TODO_ACTIONS.FORGET_DELETED }),
+
+    dismissError: () =>
+      dispatch({ type: TODO_ACTIONS.SET_ERROR, payload: null }),
 
     // Renvoie la liste créée (ou null en cas d'erreur)
     addList: (name, parentId = null) =>
@@ -268,11 +280,11 @@ export function TodoProvider({ children }) {
 
     // Supprime définitivement toutes les tâches archivées
     emptyArchive: () =>
-      Promise.all(
-        state.todos
+      applyChanges({
+        remove: state.todos
           .filter((todo) => todo.archived)
-          .map((todo) => actions.deleteTodo(todo.id)),
-      ),
+          .map((todo) => todo.id),
+      }),
   };
 
   // Tâches d'une liste et de toutes ses sous-listes (toutes si listId est null)
