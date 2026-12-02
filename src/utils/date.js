@@ -12,6 +12,11 @@ export function todayKey() {
   return toDateKey(new Date());
 }
 
+// Tâche non terminée dont l'échéance est passée
+export function isOverdue({ completed, archived, dueDate }) {
+  return Boolean(!completed && !archived && dueDate && dueDate < todayKey());
+}
+
 // "2026-12-01" -> Date locale du 1er décembre 2026 à minuit
 export function fromDateKey(key) {
   const [year, month, day] = key.split("-").map(Number);

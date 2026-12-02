@@ -1,9 +1,10 @@
 import { Trans, useLingui } from "@lingui/react";
 import { Archive } from "lucide-react";
 import { useTodoContext } from "../../contexts/TodoContext";
-import { formatDateKey, todayKey } from "../../utils/date";
+import { formatDateKey, isOverdue } from "../../utils/date";
 import {
   MilestoneStar,
+  OverdueMark,
   PriorityBadge,
   TodoOpenButton,
   TodoRelations,
@@ -17,9 +18,6 @@ export default function TodoItem({ todo, depth = 0 }) {
   const { i18n } = useLingui();
   const { actions } = useTodoContext();
   const deleteTodo = useDeleteTodo();
-
-  const isOverdue =
-    !todo.completed && todo.dueDate && todo.dueDate < todayKey();
 
   return (
     <div
@@ -37,6 +35,7 @@ export default function TodoItem({ todo, depth = 0 }) {
         />
       </div>
 
+      <OverdueMark todo={todo} />
       <MilestoneStar todo={todo} />
 
       <div className="todo-main">
@@ -47,10 +46,7 @@ export default function TodoItem({ todo, depth = 0 }) {
       <PriorityBadge priority={todo.priority} />
 
       {todo.dueDate && (
-        <span
-          className={`todo-due-date ${isOverdue ? "overdue" : ""}`}
-          title={isOverdue ? i18n._("todo.item.overdue") : undefined}
-        >
+        <span className={`todo-due-date ${isOverdue(todo) ? "overdue" : ""}`}>
           {formatDateKey(todo.dueDate, i18n.locale)}
         </span>
       )}

@@ -7,6 +7,7 @@ import SubtaskForm from "./SubtaskForm";
 import {
   ListSelect,
   MilestoneStar,
+  OverdueMark,
   ParentSelect,
   PrioritySelect,
   QuarterSelect,
@@ -51,6 +52,7 @@ function Subtasks({ todo, onOpen }) {
                 onChange={() => actions.toggleTodo(subtask.id)}
                 aria-label={subtask.text}
               />
+              <OverdueMark todo={subtask} />
               <MilestoneStar todo={subtask} />
               <button
                 type="button"
@@ -122,6 +124,7 @@ function TodoDetails({ todo, formRef }) {
     <div className="todo-dialog-content">
       <header>
         <h2 id="todo-dialog-title" ref={titleRef} tabIndex={-1}>
+          <OverdueMark todo={{ ...fields, archived: todo.archived }} />{" "}
           <MilestoneStar todo={fields} /> {todo.text}
         </h2>
         <button

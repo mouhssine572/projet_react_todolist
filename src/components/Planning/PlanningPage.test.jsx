@@ -252,4 +252,17 @@ describe("Page Planning", () => {
     await user.click(screen.getByRole("tab", { name: "Demain" }));
     expect(shown()).toEqual(["Réunion"]);
   });
+
+  it("⚠️ sur les tâches en retard, jusqu'à ce qu'on les coche", async () => {
+    const user = userEvent.setup();
+    renderApp("/planning", {
+      todos: [todo("1", "Oubliée", yesterday), todo("2", "Du jour", today)],
+    });
+    const card = (await screen.findByText("Oubliée")).closest("li");
+    expect(within(card).getByRole("img", { name: "En retard" })).toBeVisible();
+    expect(screen.getAllByRole("img", { name: "En retard" })).toHaveLength(1);
+
+    await user.click(screen.getByRole("checkbox", { name: "Oubliée" }));
+    expect(screen.queryByRole("img", { name: "En retard" })).toBeNull();
+  });
 });

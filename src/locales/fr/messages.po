@@ -26,7 +26,7 @@ msgstr ""
 ": \n"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:24
+#: src/App.jsx:25
 msgid "app.title"
 msgstr "Ma Todo List"
 
@@ -89,16 +89,16 @@ msgstr "Nouvelle sous-tâche"
 
 #. js-lingui-explicit-id
 #: src/components/TodoList/SubtaskForm.jsx:51
-#: src/components/TodoList/TodoDialog.jsx:165
+#: src/components/TodoList/TodoDialog.jsx:168
 #: src/components/TodoList/TodoForm.jsx:64
 msgid "todo.form.dueDate"
 msgstr "Échéance"
 
 #. js-lingui-explicit-id
-#: src/components/Planning/CardContent.jsx:45
+#: src/components/Planning/CardContent.jsx:50
 #: src/components/Planning/PlanningFilters.jsx:43
 #: src/components/TodoList/SubtaskForm.jsx:56
-#: src/components/TodoList/TodoDialog.jsx:180
+#: src/components/TodoList/TodoDialog.jsx:183
 #: src/components/TodoList/TodoForm.jsx:76
 msgid "todo.form.priority"
 msgstr "Priorité"
@@ -110,120 +110,125 @@ msgid "todo.form.add"
 msgstr "Ajouter"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoDialog.jsx:38
+#: src/components/TodoList/TodoDialog.jsx:39
 msgid "todo.dialog.subtasks"
 msgstr "Sous-tâches"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoDialog.jsx:131
-#: src/components/TodoList/TodoDialog.jsx:132
+#: src/components/TodoList/TodoDialog.jsx:134
+#: src/components/TodoList/TodoDialog.jsx:135
 msgid "todo.dialog.close"
 msgstr "Fermer"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoDialog.jsx:146
+#: src/components/TodoList/TodoDialog.jsx:149
 msgid "todo.dialog.text"
 msgstr "Tâche"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoDialog.jsx:155
+#: src/components/TodoList/TodoDialog.jsx:158
 msgid "todo.dialog.status"
 msgstr "Statut"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoDialog.jsx:160
+#: src/components/TodoList/TodoDialog.jsx:163
 msgid "todo.dialog.status.todo"
 msgstr "À faire"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoDialog.jsx:161
+#: src/components/TodoList/TodoDialog.jsx:164
 msgid "todo.dialog.status.done"
 msgstr "Terminée"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoDialog.jsx:173
+#: src/components/TodoList/TodoDialog.jsx:176
 #: src/components/TodoList/TodoForm.jsx:72
 msgid "todo.form.quarter"
 msgstr "Moment"
 
 #. js-lingui-explicit-id
 #: src/components/Planning/PlanningFilters.jsx:28
-#: src/components/TodoList/TodoDialog.jsx:187
+#: src/components/TodoList/TodoDialog.jsx:190
 #: src/components/TodoList/TodoForm.jsx:80
 msgid "todo.form.list"
 msgstr "Liste"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoDialog.jsx:191
+#: src/components/TodoList/TodoDialog.jsx:194
 msgid "todo.subtask.parent"
 msgstr "Tâche mère"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoDialog.jsx:204
+#: src/components/TodoList/TodoDialog.jsx:207
 msgid "todo.dialog.openParent"
 msgstr "Voir « {text} »"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoDialog.jsx:213
-#: src/components/TodoList/TodoFields.jsx:104
+#: src/components/TodoList/TodoDialog.jsx:216
+#: src/components/TodoList/TodoFields.jsx:105
 #: src/components/TodoList/TodoForm.jsx:89
 msgid "todo.milestone"
 msgstr "Tâche phare"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoDialog.jsx:217
+#: src/components/TodoList/TodoDialog.jsx:220
 msgid "todo.dialog.createdAt"
 msgstr "Créée le {date}"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoDialog.jsx:226
+#: src/components/TodoList/TodoDialog.jsx:229
 msgid "todo.item.save"
 msgstr "Enregistrer"
 
 #. js-lingui-explicit-id
 #: src/components/Archives/ArchivePage.jsx:47
-#: src/components/TodoList/TodoDialog.jsx:242
+#: src/components/TodoList/TodoDialog.jsx:245
 msgid "archives.restore"
 msgstr "Restaurer"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoDialog.jsx:253
-#: src/components/TodoList/TodoItem.jsx:63
-#: src/components/TodoList/TodoItem.jsx:64
+#: src/components/TodoList/TodoDialog.jsx:256
+#: src/components/TodoList/TodoItem.jsx:59
+#: src/components/TodoList/TodoItem.jsx:60
 msgid "todo.item.archive"
 msgstr "Archiver"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoDialog.jsx:258
-#: src/components/TodoList/TodoItem.jsx:69
+#: src/components/TodoList/TodoDialog.jsx:261
+#: src/components/TodoList/TodoItem.jsx:65
 msgid "todo.item.delete"
 msgstr "Supprimer"
 
 #. js-lingui-explicit-id
 #: src/components/Planning/PlanningFilters.jsx:39
-#: src/components/TodoList/TodoFields.jsx:46
+#: src/components/TodoList/TodoFields.jsx:47
 #: src/components/TodoList/TodoList.jsx:28
 msgid "lists.none"
 msgstr "Sans liste"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoFields.jsx:63
+#: src/components/TodoList/TodoFields.jsx:64
 msgid "todo.subtask.noParent"
 msgstr "Aucune tâche mère"
 
 #. js-lingui-explicit-id
-#: src/components/Planning/CardContent.jsx:22
-#: src/components/TodoList/TodoFields.jsx:85
+#: src/components/Planning/CardContent.jsx:26
+#: src/components/TodoList/TodoFields.jsx:86
 msgid "todo.subtask.progress"
 msgstr "{completed}/{total} {total, plural, one {sous-tâche} other {sous-tâches}}"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoFields.jsx:91
+#: src/components/TodoList/TodoFields.jsx:92
 msgid "todo.subtask.of"
 msgstr "Sous-tâche de « {text} »"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoFields.jsx:125
+#: src/components/TodoList/TodoFields.jsx:122
+msgid "todo.item.overdue"
+msgstr "En retard"
+
+#. js-lingui-explicit-id
+#: src/components/TodoList/TodoFields.jsx:138
 msgid "todo.dialog.open"
 msgstr "Voir et modifier la tâche"
 
@@ -277,11 +282,6 @@ msgstr "Chargement..."
 #: src/components/TodoList/TodoForm.jsx:133
 msgid "todo.form.error"
 msgstr "Erreur : {error}"
-
-#. js-lingui-explicit-id
-#: src/components/TodoList/TodoItem.jsx:52
-msgid "todo.item.overdue"
-msgstr "En retard"
 
 #. js-lingui-explicit-id
 #: src/components/TodoList/TodoItems.jsx:21
@@ -550,6 +550,12 @@ msgstr "Listes"
 #: src/components/Layout/Navbar.jsx:127
 msgid "Navbar.archives"
 msgstr "Archives"
+
+#. js-lingui-explicit-id
+#: src/components/Layout/ThemeToggle.jsx:23
+#: src/components/Layout/ThemeToggle.jsx:24
+msgid "app.darkMode"
+msgstr "Mode sombre"
 
 #. js-lingui-explicit-id
 #: src/components/Home/DayStats.jsx:13

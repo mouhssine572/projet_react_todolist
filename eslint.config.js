@@ -73,6 +73,9 @@ export default defineConfig([
     language: "css/css",
     extends: ["css/recommended"],
     rules: {
+      // Les couleurs sont des variables définies dans src/index.css, que la
+      // règle ne voit pas depuis les autres fichiers
+      "css/no-invalid-properties": ["error", { allowUnknownVariables: true }],
       ...prettier.rules,
       "prettier/prettier": "error",
     },

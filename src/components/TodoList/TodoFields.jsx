@@ -1,6 +1,7 @@
 import { useLingui } from "@lingui/react";
 import { Star } from "lucide-react";
 import { useTodoContext } from "../../contexts/TodoContext";
+import { isOverdue } from "../../utils/date";
 import { PRIORITIES, priorityClass, priorityLabel } from "../../utils/priority";
 import { flattenListTree } from "../../utils/lists";
 import { QUARTERS, quarterHours } from "../../utils/quarter";
@@ -110,6 +111,18 @@ export function MilestoneStar({ todo }) {
       title={label}
     >
       <Star size={16} fill="currentColor" aria-hidden="true" />
+    </span>
+  );
+}
+
+// ⚠️ des tâches en retard
+export function OverdueMark({ todo }) {
+  const { i18n } = useLingui();
+  if (!isOverdue(todo)) return null;
+  const label = i18n._("todo.item.overdue");
+  return (
+    <span className="overdue-mark" role="img" aria-label={label} title={label}>
+      ⚠️
     </span>
   );
 }

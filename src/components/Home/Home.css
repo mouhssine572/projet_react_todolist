@@ -17,7 +17,7 @@
 }
 
 .day-stats {
-  border: 1px solid #000000;
+  border: 1px solid var(--line);
   padding: 25px;
 }
 
@@ -36,21 +36,21 @@
 .day-stats-grid div {
   flex: 1;
   text-align: center;
-  background: #f2f2f2;
+  background: var(--panel);
   border-radius: 8px;
   padding: 12px 8px;
 }
 
 .day-stats-grid dt {
   font-size: 14px;
-  color: #555555;
+  color: var(--muted);
 }
 
 .day-stats-grid dd {
   margin: 4px 0 0;
   font-size: 32px;
   font-weight: 700;
-  color: #000000;
+  color: var(--ink);
 }
 
 .day-stats-empty {
@@ -58,7 +58,7 @@
 }
 
 .home-link {
-  color: #000000;
+  color: var(--ink);
   font-weight: 600;
 }
 
@@ -66,7 +66,7 @@
   max-width: 760px;
   margin-bottom: 30px;
   padding: 20px 25px;
-  border: 1px solid #000000;
+  border: 1px solid var(--line);
 }
 
 .time-progress h2 {
@@ -85,12 +85,12 @@
 
 .time-progress-name {
   font-weight: 600;
-  color: #000000;
+  color: var(--ink);
 }
 
 .time-progress-bar {
   height: 14px;
-  background: #e5e5e5;
+  background: var(--track);
   border-radius: 7px;
   overflow: hidden;
 }
@@ -98,14 +98,14 @@
 /* Même bleu pour toutes les barres : les teintes claires seraient trop peu contrastées */
 .time-progress-fill {
   height: 100%;
-  background: #211af4;
+  background: var(--primary);
   border-radius: 7px;
   transition: width 0.5s ease;
 }
 
 .time-progress-value {
   font-size: 15px;
-  color: #333333;
+  color: var(--muted);
   white-space: nowrap;
 }
 
@@ -128,15 +128,15 @@
   gap: 12px 20px;
   margin-bottom: 25px;
   padding: 16px 20px;
-  border: 1px dashed #000000;
+  border: 1px dashed var(--line);
   border-radius: 8px;
-  background: #f7f7ff;
+  background: var(--highlight);
 }
 
 .demo-data p {
   margin: 0;
   flex: 1 1 300px;
-  color: #000000;
+  color: var(--ink);
 }
 
 .demo-data button {
@@ -147,5 +147,6 @@
 }
 
 .demo-data:not(.demo-data-loaded) button {
-  background-color: #211af4;
+  background-color: var(--primary);
+  color: #ffffff;
 }

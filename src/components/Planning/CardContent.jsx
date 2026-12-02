@@ -2,10 +2,14 @@ import { useLingui } from "@lingui/react";
 import { useTodoContext } from "../../contexts/TodoContext";
 import { fromDateKey } from "../../utils/date";
 import { priorityLabel } from "../../utils/priority";
-import { MilestoneStar, TodoOpenButton } from "../TodoList/TodoFields";
+import {
+  MilestoneStar,
+  OverdueMark,
+  TodoOpenButton,
+} from "../TodoList/TodoFields";
 
-// Contenu d'une carte du planning, volontairement léger : case à cocher, étoile
-// des tâches phares, texte et, pour une tâche mère, l'avancement de ses
+// Contenu d'une carte du planning, volontairement léger : case à cocher, ⚠️
+// des tâches en retard, étoile des tâches phares, texte et, pour une tâche mère, l'avancement de ses
 // sous-tâches (ex. 2/3). Le reste est dans la fenêtre de la tâche, qui s'ouvre
 // en cliquant sur la carte.
 // La priorité est donnée par la couleur de la carte (classe priority-…), et en
@@ -38,6 +42,7 @@ export default function CardContent({
           onChange={() => actions.toggleTodo(todo.id)}
           aria-label={todo.text}
         />
+        <OverdueMark todo={todo} />
         <MilestoneStar todo={todo} />
         <TodoOpenButton todo={todo} className="planning-card-text" />
         {todo.priority && (

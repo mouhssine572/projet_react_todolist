@@ -22,7 +22,8 @@ Et aussi :
 
 - **Sous-tâches** sur plusieurs niveaux : découper une grande tâche en étapes, chacune avec sa date et sa priorité ; le nom de la tâche mère s'affiche en gris sous chaque sous-tâche (hors planning), et l'avancement (« 1/4 sous-tâches ») sous la tâche mère ; supprimer ou archiver une tâche emporte ses sous-tâches
 - **Fenêtre d'une tâche** : un clic sur une tâche, sur n'importe quelle page, ouvre toutes ses informations (statut, échéance, moment de la journée, priorité, liste, tâche mère, sous-tâches, date de création) ; c'est là qu'on les modifie
-- **Tâches phares** : une étoile distingue les tâches les plus importantes
+- **Tâches phares et retards** : une étoile distingue les tâches les plus importantes, un ⚠️ celles dont l'échéance est passée
+- **Mode sombre** : suit le réglage de l'appareil, ou le choix fait avec le bouton en haut de page
 - **Données d'exemple** : un bouton sur l'accueil remplit l'application avec des listes et des tâches réalistes, datées par rapport au jour courant, pour en faire le tour ; un second bouton les retire sans toucher aux vraies tâches
 - **Sauvegarde automatique** dans le navigateur : tâches et listes sont conservées après un rechargement
 - **Interface bilingue** français / anglais : la langue choisie est mémorisée, sinon celle du navigateur est utilisée
@@ -56,6 +57,7 @@ src/
 ├── services/          # todoStorage : accès aux données (tâches et listes)
 ├── utils/             # Dates, arbres des listes et des sous-tâches, priorités, filtres
 ├── locales/           # Traductions fr / en (.po)
+├── theme.js           # Thème clair ou sombre
 ├── i18n.js            # Chargement et choix de la langue
 └── paths.js           # Routes de l'application
 ```

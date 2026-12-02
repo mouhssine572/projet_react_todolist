@@ -4,6 +4,20 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Avant le premier affichage, pour éviter un flash blanc en mode sombre :
+      // le dernier choix de l'utilisateur, sinon le réglage de son appareil
+      (function () {
+        var saved = localStorage.getItem("todolist.theme");
+        var dark = matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme =
+          saved === "dark" || saved === "light"
+            ? saved
+            : dark
+              ? "dark"
+              : "light";
+      })();
+    </script>
     <title>My Todo List</title>
   </head>
   <body>

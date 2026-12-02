@@ -11,6 +11,7 @@ import ArchivePage from "./components/Archives/ArchivePage";
 import PlanningPage from "./components/Planning/PlanningPage";
 import Footer from "./components/Layout/Footer";
 import LangSelector from "./components/Layout/LangSelector";
+import ThemeToggle from "./components/Layout/ThemeToggle";
 import Navbar from "./components/Layout/Navbar";
 import PageNotFound from "./components/ErrorPages/PageNotFound";
 import { PATHS } from "./paths";
@@ -27,7 +28,10 @@ function App() {
   return (
     <TodoProvider>
       <Navbar />
-      <LangSelector />
+      <div className="page-options">
+        <LangSelector />
+        <ThemeToggle />
+      </div>
       <Routes>
         <Route path={PATHS.HOME.href} element={<Home />} />
         <Route path={PATHS.TODOS.href} element={<TodoList />} />

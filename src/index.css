@@ -4,12 +4,43 @@
   --bg: #fff;
   --border: #e5e4e7;
   --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+
+  /* Fonds */
+  --surface: #ffffff;
+  --raised: #ffffff; /* fenêtre */
+  --panel: #f2f2f2; /* encadrés, cartes sans priorité */
+  --track: #e5e5e5;
+  --highlight: #f1f1ff;
+  /* Textes et traits */
+  --ink: #000000;
+  --muted: #555555;
+  --line: #000000;
+  --line-soft: #e2e4e8;
+  /* Boutons ; strong : survol et élément actif */
+  --button: #999a9b;
+  --strong-bg: #000000;
+  --strong-text: #ffffff;
+  --primary: #211af4;
+  --link: #211af4;
+  --danger: #c00000;
+  --star: #c2410c;
+  --footer: #999a9b;
+  --footer-text: #000000;
+  --nav-active: #3182ce;
+  --nav-active-bg: #ebf8ff;
+  --calendar: #000000;
+  --calendar-weekend: #ea0808;
+
+  /* Priorités : badge (fond, texte) et carte du planning */
+  --high-bg: #fde2e2;
+  --high-text: #a10000;
+  --high-card: #fbcaca;
+  --medium-bg: #fff0d1;
+  --medium-text: #8a5300;
+  --medium-card: #ffe3a8;
+  --low-bg: #e3effd;
+  --low-text: #1d4f91;
+  --low-card: #cfe3fb;
 
   --sans: system-ui, "Segoe UI", Roboto, sans-serif;
   --heading: system-ui, "Segoe UI", Roboto, sans-serif;
@@ -17,7 +48,7 @@
 
   font: 18px/145% var(--sans);
   letter-spacing: 0.18px;
-  color-scheme: light dark;
+  color-scheme: light;
   color: var(--text);
   background: var(--bg);
   font-synthesis: none;
@@ -30,24 +61,49 @@
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+/* Mode sombre : data-theme est posé sur <html> par index.html, puis par le bouton
+   de thème (src/theme.js) */
+:root[data-theme="dark"] {
+  --text: #b3b8c4;
+  --text-h: #f3f4f6;
+  --bg: #16171d;
+  --border: #2e303a;
+  --code-bg: #1f2028;
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+  --surface: #16171d;
+  --raised: #1f2129;
+  --panel: #262932;
+  --track: #3a3e4a;
+  --highlight: #23264a;
+  --ink: #f3f4f6;
+  --muted: #b3b8c4;
+  --line: #565b69;
+  --line-soft: #343843;
+  --button: #4b505d;
+  --strong-bg: #f3f4f6;
+  --strong-text: #16171d;
+  --primary: #4f46e5;
+  --link: #9aa5ff;
+  --danger: #ff8f8f;
+  --star: #fbbf24;
+  --footer: #262932;
+  --footer-text: #d5d8df;
+  --nav-active: #8ccbff;
+  --nav-active-bg: #1b3550;
+  --calendar: #262932;
+  --calendar-weekend: #ff8f8f;
+
+  --high-bg: #5c1f24;
+  --high-text: #ffc2c2;
+  --high-card: #6b252b;
+  --medium-bg: #54400f;
+  --medium-text: #ffdb94;
+  --medium-card: #5f4812;
+  --low-bg: #1c3a5e;
+  --low-text: #b7d7ff;
+  --low-card: #1f4570;
+
+  color-scheme: dark;
 }
 
 body {

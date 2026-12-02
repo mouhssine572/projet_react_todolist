@@ -1,12 +1,12 @@
 body {
-  background-color: #ffffff;
+  background-color: var(--surface);
   margin-bottom: 60px;
 }
 
 .todo-form {
   border: solid;
   border-width: 1px;
-  border-color: #000000;
+  border-color: var(--line);
   padding: 25px;
   margin: 25px;
 }
@@ -35,18 +35,18 @@ nav a {
   display: block;
   padding: 1rem 1rem;
   text-decoration: none;
-  color: #000000;
+  color: var(--ink);
   font-size: 23px;
 }
 
 nav a:hover {
-  background-color: #000000;
-  color: white;
+  background-color: var(--strong-bg);
+  color: var(--strong-text);
 }
 
 button {
   font-size: 16px;
-  background-color: #999a9b;
+  background-color: var(--button);
   color: white;
   margin: 2px;
   border-radius: 5px;
@@ -54,8 +54,8 @@ button {
 }
 
 button:hover {
-  background-color: #000000;
-  color: white;
+  background-color: var(--strong-bg);
+  color: var(--strong-text);
 }
 
 .filter-buttons {
@@ -64,8 +64,8 @@ button:hover {
 }
 
 .filter-btn-active {
-  background-color: #000000;
-  color: white;
+  background-color: var(--strong-bg);
+  color: var(--strong-text);
 }
 
 footer {
@@ -74,10 +74,10 @@ footer {
   left: 0;
   right: 0;
   width: 100%;
-  background-color: #999a9b;
+  background-color: var(--footer);
   text-align: center;
   font-size: 14px;
-  color: #000000;
+  color: var(--footer-text);
 }
 
 .todo-container {
@@ -101,7 +101,7 @@ footer {
   font-size: 13px;
   line-height: 1.4;
   text-align: left;
-  color: #6b6b6b;
+  color: var(--muted);
   overflow-wrap: anywhere;
 }
 
@@ -111,7 +111,7 @@ footer {
   margin: 0;
   padding: 0;
   background: none;
-  color: #000000;
+  color: var(--ink);
   font: inherit;
   text-align: left;
   overflow-wrap: anywhere;
@@ -129,7 +129,7 @@ footer {
   flex: none;
   display: inline-flex;
   align-self: center;
-  color: #c2410c;
+  color: var(--star);
 }
 
 .todo-container > .milestone-star {
@@ -147,7 +147,7 @@ footer {
     --focus: 2px rgba(39, 94, 254, 0.3);
     --border: #bbc1e1;
     --border-hover: #275efe;
-    --background: #fff;
+    --background: var(--surface);
     --disabled: #f6f8ff;
     --disabled-inner: #e1e6f9;
     -webkit-appearance: none;
@@ -295,12 +295,12 @@ footer {
 .todo-due-date {
   margin-left: 12px;
   font-size: 15px;
-  color: #555555;
+  color: var(--muted);
   white-space: nowrap;
 }
 
 .todo-due-date.overdue {
-  color: #c00000;
+  color: var(--danger);
   font-weight: 600;
 }
 
@@ -314,18 +314,18 @@ footer {
 }
 
 .priority-high {
-  background: #fde2e2;
-  color: #a10000;
+  background: var(--high-bg);
+  color: var(--high-text);
 }
 
 .priority-medium {
-  background: #fff0d1;
-  color: #8a5300;
+  background: var(--medium-bg);
+  color: var(--medium-text);
 }
 
 .priority-low {
-  background: #e3effd;
-  color: #1d4f91;
+  background: var(--low-bg);
+  color: var(--low-text);
 }
 
 .todo-actions {
@@ -368,4 +368,28 @@ footer {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* ⚠️ devant les tâches en retard */
+.overdue-mark {
+  flex: none;
+  font-size: 0.9em;
+}
+
+.todo-container > .overdue-mark {
+  margin-left: 6px;
+}
+
+/* Langue et thème */
+.page-options {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 6px;
 }

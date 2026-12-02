@@ -6,8 +6,8 @@
   overflow-y: auto;
   border: none;
   border-radius: 12px;
-  background: #ffffff;
-  color: #000000;
+  background: var(--raised);
+  color: var(--ink);
   font-size: 16px;
   text-align: left;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
@@ -52,7 +52,7 @@
   flex-direction: column;
   gap: 4px;
   font-size: 14px;
-  color: #555555;
+  color: var(--muted);
 }
 
 .todo-dialog-wide {
@@ -74,12 +74,12 @@
   align-items: center;
   gap: 8px;
   font-size: 16px;
-  color: #000000;
+  color: var(--ink);
 }
 
 .todo-dialog-date {
   font-size: 14px;
-  color: #555555;
+  color: var(--muted);
   white-space: nowrap;
 }
 
@@ -88,7 +88,7 @@
   margin: -6px 0 0;
   padding: 0;
   background: none;
-  color: #211af4;
+  color: var(--link);
   font-size: 14px;
   text-align: left;
   text-decoration: underline;
@@ -97,13 +97,13 @@
 
 .todo-dialog-save {
   padding: 8px;
-  background: #211af4;
+  background: var(--primary);
 }
 
 .todo-dialog-subtasks {
   margin-top: 20px;
   padding-top: 16px;
-  border-top: 1px solid #e5e5e5;
+  border-top: 1px solid var(--line-soft);
 }
 
 /* Annule le style global des <ul> (affichés en ligne) */
