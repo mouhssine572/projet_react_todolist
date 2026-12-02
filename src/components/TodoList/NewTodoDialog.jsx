@@ -14,6 +14,7 @@ function NewTodoForm({ defaults }) {
     quarter: String(defaults.quarter ?? ""),
     freq: "",
     until: "",
+    keep: false,
     priority: defaults.priority ?? "",
     listId: defaults.listId ?? "",
     milestone: Boolean(defaults.milestone),
@@ -34,7 +35,11 @@ function NewTodoForm({ defaults }) {
       listId: fields.listId || null,
       milestone: fields.milestone,
       repeat: fields.freq
-        ? { freq: fields.freq, until: fields.until || null }
+        ? {
+            freq: fields.freq,
+            until: fields.until || null,
+            keep: fields.keep,
+          }
         : null,
     });
     // En cas d'échec, la fenêtre reste ouverte avec la saisie

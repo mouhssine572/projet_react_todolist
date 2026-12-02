@@ -48,6 +48,24 @@ export default function PropertyFields({ fields, setField, canRepeat = true }) {
           />
         </label>
       )}
+      {canRepeat && fields.freq && (
+        <label className="todo-dialog-check todo-dialog-wide">
+          <input
+            type="checkbox"
+            checked={fields.keep}
+            onChange={(e) => setField("keep")(e.target.checked)}
+          />
+          <span>
+            <Trans id="repeat.keep">Garder jusqu'à ce que ce soit fait</Trans>
+            <small>
+              <Trans id="repeat.keepHint">
+                Sinon, une fois non cochée est notée manquée quand la suivante
+                arrive.
+              </Trans>
+            </small>
+          </span>
+        </label>
+      )}
       <label>
         <Trans id="todo.form.priority">Priorité</Trans>
         <PrioritySelect

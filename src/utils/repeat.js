@@ -2,8 +2,9 @@
 //
 // Une seule tâche représente toute la série ; elle porte la prochaine date à
 // faire et l'historique des précédentes :
-//   repeat  : { freq, until, anchor, occurrence }, ou null
+//   repeat  : { freq, until, keep, anchor, occurrence }, ou null
 //     until      : dernier jour possible ("AAAA-MM-JJ"), ou null
+//     keep       : true pour garder une date passée jusqu'à ce qu'elle soit faite
 //     anchor     : date qui donne le rythme (jour de la semaine, du mois, de l'année)
 //     occurrence : date prévue par le rythme ; dueDate peut en différer si la
 //                  tâche a été glissée à un autre jour, pour cette fois seulement
@@ -12,7 +13,8 @@
 // Cocher la tâche laisse à sa date une copie terminée (repeatOf : id de la
 // série) et avance la série à la date suivante. Si la date suivante arrive sans
 // que la tâche ait été cochée, la précédente est notée manquée : il n'y a donc
-// jamais plus d'une fois en retard.
+// jamais plus d'une fois en retard. Avec keep (ex. un loyer), rien n'est sauté :
+// la tâche reste à sa date, et la cocher passe à la suivante, même déjà passée.
 //
 // Les fonctions ne modifient rien : elles renvoient les changements à appliquer,
 // { create, update: [{ id, fields }], remove } (voir applyTodoChanges).
@@ -82,19 +84,19 @@ export function nextOccurrence({ repeat, dueDate }) {
   return repeat.until && next > repeat.until ? null : next;
 }
 
-// Complète la répétition choisie dans un formulaire ({ freq, until }).
+// Complète la répétition choisie dans un formulaire ({ freq, until, keep }).
 // Changer le rythme ou la date vaut pour toutes les fois suivantes.
 export function withRepeatRule(fields, todo = {}) {
   if (!("repeat" in fields)) return fields;
   const dueDate = "dueDate" in fields ? fields.dueDate : todo.dueDate;
   if (!fields.repeat || !dueDate) return { ...fields, repeat: null };
 
-  const { freq, until = null } = fields.repeat;
+  const { freq, until = null, keep = false } = fields.repeat;
   const isSameRule = todo.repeat?.freq === freq && todo.dueDate === dueDate;
   const { anchor, occurrence } = isSameRule
     ? todo.repeat
     : { anchor: dueDate, occurrence: dueDate };
-  return { ...fields, repeat: { freq, until, anchor, occurrence } };
+  return { ...fields, repeat: { freq, until, keep, anchor, occurrence } };
 }
 
 // Sous-tâches qui recommencent avec la série. Celles qui se répètent elles-mêmes
@@ -114,6 +116,7 @@ const atDate = (todo, date, entry) => ({
 
 // Avance tant qu'une date plus récente est arrivée
 function rollForward(todo, today, { recordMissed = true } = {}) {
+  if (todo.repeat.keep) return todo;
   let current = todo;
   while (current.dueDate < today) {
     const next = nextOccurrence(current);
@@ -256,7 +259,8 @@ export function reopenTodo(todo, todos, today) {
     isLast &&
     series.repeat &&
     !series.completed &&
-    nextDate(series.repeat, latest(todo.occurrence, todo.dueDate)) > today;
+    (series.repeat.keep ||
+      nextDate(series.repeat, latest(todo.occurrence, todo.dueDate)) > today);
 
   if (!canGoBack) {
     // D'autres dates sont passées depuis : celle-ci devient manquée

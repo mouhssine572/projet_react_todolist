@@ -24,6 +24,7 @@ const toFields = (todo, parent) => ({
   quarter: String(todo.quarter ?? ""),
   freq: todo.repeat?.freq ?? "",
   until: todo.repeat?.until ?? "",
+  keep: Boolean(todo.repeat?.keep),
   priority: todo.priority ?? "",
   listId: todo.listId ?? "",
   parentId: parent?.id ?? "",
@@ -100,7 +101,7 @@ function TodoDetails({ todo }) {
     const text = fields.text.trim();
     if (!text) return false;
     if (isDirty) {
-      const { freq, until, ...others } = fields;
+      const { freq, until, keep, ...others } = fields;
       const values = {
         ...others,
         text,
@@ -114,8 +115,12 @@ function TodoDetails({ todo }) {
       const changed = Object.fromEntries(
         Object.entries(values).filter(([k]) => fields[k] !== initial[k]),
       );
-      if (["freq", "until", "dueDate"].some((k) => fields[k] !== initial[k])) {
-        changed.repeat = freq ? { freq, until: until || null } : null;
+      if (
+        ["freq", "until", "keep", "dueDate"].some(
+          (k) => fields[k] !== initial[k],
+        )
+      ) {
+        changed.repeat = freq ? { freq, until: until || null, keep } : null;
       }
       actions.updateTodo(todo.id, changed);
     }

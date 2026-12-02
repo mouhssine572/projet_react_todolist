@@ -225,6 +225,39 @@ describe("dates manquées", () => {
   });
 });
 
+describe("garder jusqu'à ce que ce soit fait", () => {
+  const rent = {
+    ...series("monthly", "2026-10-05"),
+    ...withRepeatRule({
+      dueDate: "2026-10-05",
+      repeat: { freq: "monthly", keep: true },
+    }),
+  };
+
+  it("ne saute aucune date : on les coche une par une", () => {
+    expect(catchUp(rent, [rent], "2026-12-02")).toEqual([]);
+    const once = complete([rent], "2026-12-02");
+    expect(find(once, "salsa")).toMatchObject({
+      dueDate: "2026-11-05",
+      history: [{ date: "2026-10-05", done: true }],
+    });
+    // Décocher revient en arrière, même si la date suivante est passée
+    expect(reopen(once, "2026-12-02")).toEqual([rent]);
+
+    const twice = complete(once, "2026-12-02");
+    expect(find(twice, "salsa").dueDate).toBe("2026-12-05");
+  });
+
+  it("peut quand même être notée manquée à la demande", () => {
+    const [skipped] = applyTodoChanges(
+      [rent],
+      skipOccurrence(rent, [rent], "2026-12-02"),
+    );
+    expect(skipped.dueDate).toBe("2026-11-05");
+    expect(skipped.history).toEqual([{ date: "2026-10-05", done: false }]);
+  });
+});
+
 describe("modifier la date", () => {
   it("glissée à un autre jour : le rythme ne change pas", () => {
     const friday = { ...series("weekly", "2026-12-02"), dueDate: "2026-12-04" };

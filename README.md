@@ -21,7 +21,7 @@ L'application est organisée en cinq pages :
 Et aussi :
 
 - **Sous-tâches** sur plusieurs niveaux : découper une grande tâche en étapes, chacune avec sa date et sa priorité ; le nom de la tâche mère s'affiche en gris sous chaque sous-tâche (hors planning), et l'avancement (« 1/4 sous-tâches ») sous la tâche mère ; supprimer ou archiver une tâche emporte ses sous-tâches
-- **Tâches répétitives** (chaque jour, du lundi au vendredi, chaque semaine, mois ou année, avec une fin facultative) : une seule tâche à la fois, la suivante arrive quand on coche ; le suivi compte les fois faites et manquées, et dit si la dernière a été ratée
+- **Tâches répétitives** (chaque jour, du lundi au vendredi, chaque semaine, mois ou année, avec une fin facultative) : une seule tâche à la fois, la suivante arrive quand on coche ; le suivi compte les fois faites et manquées, et dit si la dernière a été ratée ; une option garde la tâche (un loyer, par exemple) jusqu'à ce qu'elle soit faite
 - **Fenêtre d'une tâche** : un clic sur une tâche, sur n'importe quelle page, ouvre toutes ses informations (statut, échéance, moment de la journée, répétition, priorité, liste, tâche mère, sous-tâches, date de création) ; c'est là qu'on les modifie
 - **Tâches phares et retards** : une étoile distingue les tâches les plus importantes, un ⚠️ celles dont l'échéance est passée
 - **Mode sombre** : suit le réglage de l'appareil, ou le choix fait avec le bouton en haut de page

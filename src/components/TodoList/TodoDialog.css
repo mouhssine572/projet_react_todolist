@@ -90,6 +90,12 @@
   color: var(--ink);
 }
 
+.todo-dialog-check small {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+}
+
 .todo-dialog-date {
   font-size: 14px;
   color: var(--muted);

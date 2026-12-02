@@ -178,6 +178,8 @@ const TODOS = [
     when: 12,
     list: "home",
     priority: "high",
+    repeat: "monthly",
+    keep: true, // reste à payer tant qu'il n'est pas coché
     fr: "Payer le loyer",
     en: "Pay the rent",
   },
@@ -344,10 +346,11 @@ export function buildDemoData(locale = "fr", now = new Date()) {
         repeat: {
           freq: todo.repeat,
           until: null,
+          keep: todo.keep ?? false,
           anchor: dueDate,
           occurrence: dueDate,
         },
-        history: todo.past.map((done, index) => ({
+        history: (todo.past ?? []).map((done, index) => ({
           date: toDateKey(
             addDays(fromDateKey(dueDate), -7 * (todo.past.length - index)),
           ),

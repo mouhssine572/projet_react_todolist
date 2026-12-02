@@ -133,39 +133,39 @@ msgstr "Dernière fois ({date}) : pas encore faite"
 
 #. js-lingui-explicit-id
 #: src/components/Planning/PlanningPage.jsx:242
-#: src/components/TodoList/NewTodoDialog.jsx:48
+#: src/components/TodoList/NewTodoDialog.jsx:53
 msgid "todo.new.title"
 msgstr "Nouvelle tâche"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/NewTodoDialog.jsx:54
-#: src/components/TodoList/NewTodoDialog.jsx:55
-#: src/components/TodoList/TodoDialog.jsx:146
-#: src/components/TodoList/TodoDialog.jsx:147
+#: src/components/TodoList/NewTodoDialog.jsx:59
+#: src/components/TodoList/NewTodoDialog.jsx:60
+#: src/components/TodoList/TodoDialog.jsx:151
+#: src/components/TodoList/TodoDialog.jsx:152
 msgid "todo.dialog.close"
 msgstr "Fermer"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/NewTodoDialog.jsx:73
+#: src/components/TodoList/NewTodoDialog.jsx:78
 msgid "todo.new.placeholder"
 msgstr "Que faut-il faire ?"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/NewTodoDialog.jsx:74
-#: src/components/TodoList/TodoDialog.jsx:160
+#: src/components/TodoList/NewTodoDialog.jsx:79
+#: src/components/TodoList/TodoDialog.jsx:165
 msgid "todo.dialog.text"
 msgstr "Tâche"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/NewTodoDialog.jsx:83
-#: src/components/TodoList/TodoDialog.jsx:206
+#: src/components/TodoList/NewTodoDialog.jsx:88
+#: src/components/TodoList/TodoDialog.jsx:211
 #: src/components/TodoList/TodoFields.jsx:133
 #: src/components/TodoList/TodoForm.jsx:77
 msgid "todo.milestone"
 msgstr "Tâche phare"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/NewTodoDialog.jsx:86
+#: src/components/TodoList/NewTodoDialog.jsx:91
 #: src/components/TodoList/SubtaskForm.jsx:59
 #: src/components/TodoList/TodoForm.jsx:47
 msgid "todo.form.add"
@@ -195,9 +195,19 @@ msgid "repeat.until"
 msgstr "Jusqu'au (facultatif)"
 
 #. js-lingui-explicit-id
+#: src/components/TodoList/PropertyFields.jsx:59
+msgid "repeat.keep"
+msgstr "Garder jusqu'à ce que ce soit fait"
+
+#. js-lingui-explicit-id
+#: src/components/TodoList/PropertyFields.jsx:61
+msgid "repeat.keepHint"
+msgstr "Sinon, une fois non cochée est notée manquée quand la suivante arrive."
+
+#. js-lingui-explicit-id
 #: src/components/Planning/CardContent.jsx:52
 #: src/components/Planning/PlanningFilters.jsx:43
-#: src/components/TodoList/PropertyFields.jsx:52
+#: src/components/TodoList/PropertyFields.jsx:70
 #: src/components/TodoList/SubtaskForm.jsx:56
 #: src/components/TodoList/TodoForm.jsx:64
 msgid "todo.form.priority"
@@ -205,7 +215,7 @@ msgstr "Priorité"
 
 #. js-lingui-explicit-id
 #: src/components/Planning/PlanningFilters.jsx:28
-#: src/components/TodoList/PropertyFields.jsx:59
+#: src/components/TodoList/PropertyFields.jsx:77
 #: src/components/TodoList/TodoForm.jsx:68
 msgid "todo.form.list"
 msgstr "Liste"
@@ -242,60 +252,60 @@ msgid "todo.subtask.placeholder"
 msgstr "Nouvelle sous-tâche"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoDialog.jsx:41
+#: src/components/TodoList/TodoDialog.jsx:42
 msgid "todo.dialog.subtasks"
 msgstr "Sous-tâches"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoDialog.jsx:169
+#: src/components/TodoList/TodoDialog.jsx:174
 msgid "todo.dialog.status"
 msgstr "Statut"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoDialog.jsx:174
+#: src/components/TodoList/TodoDialog.jsx:179
 msgid "todo.dialog.status.todo"
 msgstr "À faire"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoDialog.jsx:175
+#: src/components/TodoList/TodoDialog.jsx:180
 msgid "todo.dialog.status.done"
 msgstr "Terminée"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoDialog.jsx:184
+#: src/components/TodoList/TodoDialog.jsx:189
 msgid "todo.subtask.parent"
 msgstr "Tâche mère"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoDialog.jsx:197
+#: src/components/TodoList/TodoDialog.jsx:202
 msgid "todo.dialog.openParent"
 msgstr "Voir « {text} »"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoDialog.jsx:210
+#: src/components/TodoList/TodoDialog.jsx:215
 msgid "todo.dialog.createdAt"
 msgstr "Créée le {date}"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoDialog.jsx:219
+#: src/components/TodoList/TodoDialog.jsx:224
 msgid "todo.item.save"
 msgstr "Enregistrer"
 
 #. js-lingui-explicit-id
 #: src/components/Archives/ArchivePage.jsx:47
-#: src/components/TodoList/TodoDialog.jsx:236
+#: src/components/TodoList/TodoDialog.jsx:241
 msgid "archives.restore"
 msgstr "Restaurer"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoDialog.jsx:247
+#: src/components/TodoList/TodoDialog.jsx:252
 #: src/components/TodoList/TodoItem.jsx:58
 #: src/components/TodoList/TodoItem.jsx:59
 msgid "todo.item.archive"
 msgstr "Archiver"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoDialog.jsx:252
+#: src/components/TodoList/TodoDialog.jsx:257
 #: src/components/TodoList/TodoItem.jsx:67
 #: src/components/TodoList/TodoItem.jsx:68
 msgid "todo.item.delete"

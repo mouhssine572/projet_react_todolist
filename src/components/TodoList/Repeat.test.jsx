@@ -151,4 +151,24 @@ describe("Tâches répétitives", () => {
       history: [],
     });
   });
+
+  it("gardée jusqu'à ce que ce soit fait : rien n'est noté manqué", async () => {
+    const user = userEvent.setup();
+    const todo = salsa(day(-15));
+    const { unmount } = renderApp("/todos", {
+      todos: [{ ...todo, dueDate: day(1), text: "Cours de salsa" }],
+    });
+    let dialog = await openSalsa(user);
+    await user.click(dialog.getByRole("checkbox", { name: /^Garder jusqu'à/ }));
+    await user.click(dialog.getByRole("button", { name: "Enregistrer" }));
+    expect(stored("salsa").repeat.keep).toBe(true);
+    unmount();
+
+    // Deux semaines plus tard, la tâche est toujours à sa date
+    const repeat = { ...todo.repeat, keep: true };
+    renderApp("/todos", { todos: [{ ...todo, repeat }] });
+    dialog = await openSalsa(user);
+    expect(stored("salsa")).toMatchObject({ dueDate: day(-15), history: [] });
+    expect(dialog.getByText(/pas encore faite$/)).toBeInTheDocument();
+  });
 });
