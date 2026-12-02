@@ -4,6 +4,7 @@ import {
   createTodo,
   updateTodo,
   deleteTodo,
+  saveTodoChanges,
   fetchLists,
   createList,
   deleteList,
@@ -33,6 +34,25 @@ describe("todoStorage — tâches", () => {
 
     await deleteTodo(projet.id);
     expect(await fetchTodos()).toEqual([autre]);
+  });
+
+  it("enregistre plusieurs changements, tous ou aucun", async () => {
+    const a = await createTodo({ text: "A" });
+    const b = await createTodo({ text: "B" });
+    await saveTodoChanges({
+      create: [{ id: "c", text: "C" }],
+      update: [{ id: a.id, fields: { text: "A2" } }],
+      remove: [b.id],
+    });
+    expect((await fetchTodos()).map((todo) => todo.text)).toEqual(["A2", "C"]);
+
+    await expect(
+      saveTodoChanges({
+        remove: ["c"],
+        update: [{ id: "inconnue", fields: {} }],
+      }),
+    ).rejects.toThrow();
+    expect(await fetchTodos()).toHaveLength(2);
   });
 
   it("lève une erreur pour une tâche inexistante", async () => {

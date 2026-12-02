@@ -424,6 +424,7 @@ input[type="checkbox"]:checked::after {
   color: var(--star);
 }
 
+.repeat-mark,
 .overdue-mark {
   flex: none;
   font-size: 0.9em;

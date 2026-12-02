@@ -5,11 +5,12 @@ import { priorityLabel } from "../../utils/priority";
 import {
   MilestoneStar,
   OverdueMark,
+  RepeatMark,
   TodoOpenButton,
 } from "../TodoList/TodoFields";
 
 // Contenu d'une carte du planning, volontairement léger : case à cocher, ⚠️
-// des tâches en retard, étoile des tâches phares, texte et, pour une tâche mère, l'avancement de ses
+// des tâches en retard, étoile des tâches phares, 🔁 des répétitives, texte et, pour une tâche mère, l'avancement de ses
 // sous-tâches (ex. 2/3). Le reste est dans la fenêtre de la tâche, qui s'ouvre
 // en cliquant sur la carte.
 // La priorité est donnée par la couleur de la carte (classe priority-…), et en
@@ -45,6 +46,7 @@ export default function CardContent({
         <OverdueMark todo={todo} />
         <MilestoneStar todo={todo} />
         <TodoOpenButton todo={todo} className="planning-card-text" />
+        <RepeatMark todo={todo} />
         {todo.priority && (
           <span className="visually-hidden">
             {i18n._("todo.form.priority")} :{" "}

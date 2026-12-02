@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useReducer } from "react";
+import { useCallback, useEffect, useReducer, useRef } from "react";
 import { TodoContext } from "./TodoContext";
 import {
   todoReducer,
@@ -7,6 +7,17 @@ import {
 } from "../reducers/TodoReducers.js";
 import * as todoStorage from "../services/todoStorage";
 import { getDescendantIds, getListPath } from "../utils/lists";
+import { todayKey } from "../utils/date";
+import {
+  catchUp,
+  catchUpAll,
+  completeTodo,
+  getRepeatStats,
+  reopenTodo,
+  skipOccurrence,
+  withRepeatRule,
+} from "../utils/repeat";
+import { applyTodoChanges } from "../utils/todoChanges";
 import { priorityRank } from "../utils/priority";
 import { buildDemoData } from "../data/demoData";
 
@@ -54,13 +65,20 @@ export function TodoProvider({ children }) {
   );
 
   // Recharge tâches et listes depuis le stockage. Sert au chargement initial
-  // et à revenir à un état cohérent après une erreur.
+  // et à revenir à un état cohérent après une erreur. Les tâches répétitives
+  // dont la date suivante est arrivée avancent à ce moment-là.
+  const loadedDay = useRef(null);
   const reload = useCallback(async () => {
+    const today = todayKey();
+    loadedDay.current = today;
     try {
-      const [todos, lists] = await Promise.all([
+      const [savedTodos, lists] = await Promise.all([
         todoStorage.fetchTodos(),
         todoStorage.fetchLists(),
       ]);
+      const update = catchUpAll(savedTodos, today);
+      if (update.length > 0) await todoStorage.saveTodoChanges({ update });
+      const todos = applyTodoChanges(savedTodos, { update });
       dispatch({ type: TODO_ACTIONS.SET_DATA, payload: { todos, lists } });
     } catch (err) {
       dispatch({ type: TODO_ACTIONS.SET_ERROR, payload: err.message });
@@ -71,6 +89,16 @@ export function TodoProvider({ children }) {
     reload().finally(() =>
       dispatch({ type: TODO_ACTIONS.SET_LOADING, payload: false }),
     );
+  }, [reload]);
+
+  // Page restée ouverte jusqu'au lendemain : on recharge en y revenant
+  useEffect(() => {
+    const handleVisibility = () => {
+      if (!document.hidden && loadedDay.current !== todayKey()) reload();
+    };
+    document.addEventListener("visibilitychange", handleVisibility);
+    return () =>
+      document.removeEventListener("visibilitychange", handleVisibility);
   }, [reload]);
 
   // Mise à jour optimiste : l'interface change tout de suite, puis on enregistre.
@@ -87,21 +115,54 @@ export function TodoProvider({ children }) {
     }
   };
 
+  // Plusieurs changements enregistrés ensemble (voir utils/todoChanges.js)
+  const applyChanges = (changes) =>
+    runOptimistic({ type: TODO_ACTIONS.APPLY_CHANGES, payload: changes }, () =>
+      todoStorage.saveTodoChanges(changes),
+    );
+
+  const setArchived = (ids, archived) =>
+    ids.map((id) => ({ id, fields: { archived } }));
+
   const actions = {
-    // fields : { text, dueDate, priority, listId, parentId, milestone, quarter }
+    // fields : { text, dueDate, priority, listId, parentId, milestone, quarter,
+    // repeat: { freq, until } }
     addTodo: (fields) =>
       runOptimistic(null, async () => {
         // L'id est généré par le stockage : on attend sa réponse avant d'afficher.
-        const todo = await todoStorage.createTodo(fields);
+        const todo = await todoStorage.createTodo(withRepeatRule(fields));
         dispatch({ type: TODO_ACTIONS.ADD, payload: todo });
         return todo;
       }),
 
-    updateTodo: (id, fields) =>
-      runOptimistic(
-        { type: TODO_ACTIONS.UPDATE, payload: { id, fields } },
-        () => todoStorage.updateTodo(id, fields),
-      ),
+    // Cocher ou décocher une tâche répétitive touche aussi sa série
+    updateTodo: (id, fields) => {
+      const todo = state.todos.find((t) => t.id === id);
+      if (!todo) return;
+      const { completed, ...others } = withRepeatRule(fields, todo);
+      const update = [{ id, fields: others }];
+      if (completed === undefined || completed === Boolean(todo.completed)) {
+        return applyChanges({ update });
+      }
+
+      const todos = applyTodoChanges(state.todos, { update });
+      const updated = todos.find((t) => t.id === id);
+      const changes = (completed ? completeTodo : reopenTodo)(
+        updated,
+        todos,
+        todayKey(),
+      );
+      return applyChanges({
+        ...changes,
+        update: [...update, ...changes.update],
+      });
+    },
+
+    // Tâche répétitive : note la fois en cours comme manquée et passe à la suivante
+    skipOccurrence: (id) => {
+      const todo = state.todos.find((t) => t.id === id);
+      return applyChanges(skipOccurrence(todo, state.todos, todayKey()));
+    },
 
     toggleTodo: (id) => {
       const todo = state.todos.find((t) => t.id === id);
@@ -162,30 +223,34 @@ export function TodoProvider({ children }) {
     // supprimée. Ses sous-tâches la suivent : une tâche archivée n'a donc
     // jamais de sous-tâche encore visible.
     archiveTodo: (id) =>
-      Promise.all(
-        getDescendantIds(state.todos, id).map((todoId) =>
-          actions.updateTodo(todoId, { archived: true }),
-        ),
-      ),
+      applyChanges({
+        update: setArchived(getDescendantIds(state.todos, id), true),
+      }),
 
-    // Restaure la tâche, ses sous-tâches et ses tâches mères archivées
+    // Restaure la tâche, ses sous-tâches et ses tâches mères archivées. Une tâche
+    // répétitive reprend à la date du moment, sans compter la pause comme manquée.
     restoreTodo: (id) => {
       const parentIds = getListPath(state.todos, id)
         .filter((todo) => todo.archived && todo.id !== id)
         .map((todo) => todo.id);
-      return Promise.all(
-        [...parentIds, ...getDescendantIds(state.todos, id)].map((todoId) =>
-          actions.updateTodo(todoId, { archived: false }),
-        ),
-      );
+      const ids = [...parentIds, ...getDescendantIds(state.todos, id)];
+      const update = setArchived(ids, false);
+      const todos = applyTodoChanges(state.todos, { update });
+      const resumed = todos
+        .filter((todo) => ids.includes(todo.id))
+        .flatMap((todo) =>
+          catchUp(todo, todos, todayKey(), { recordMissed: false }),
+        );
+      return applyChanges({ update: [...update, ...resumed] });
     },
 
     archiveCompleted: () =>
-      Promise.all(
-        archivableTodos.map((todo) =>
-          actions.updateTodo(todo.id, { archived: true }),
+      applyChanges({
+        update: setArchived(
+          archivableTodos.map((todo) => todo.id),
+          true,
         ),
-      ),
+      }),
 
     // Charge les listes et tâches d'exemple, dans la langue donnée
     loadDemoData: (locale) =>
@@ -240,11 +305,13 @@ export function TodoProvider({ children }) {
       (todo.parentId && state.todos.find((t) => t.id === todo.parentId)) ||
       null,
 
-    // Sous-tâches directes, sauf celles archivées sans être faites
+    // Sous-tâches directes, sauf celles archivées sans être faites et les copies
+    // des fois passées d'une sous-tâche répétitive
     getChildTodos: (todo) =>
       state.todos.filter(
         (child) =>
           child.parentId === todo.id &&
+          !child.repeatOf &&
           (child.completed || !child.archived || todo.archived),
       ),
 
@@ -252,11 +319,31 @@ export function TodoProvider({ children }) {
     countSubtasks: (id) => getSubtasks(id).length,
 
     // Avancement des sous-tâches ; celles archivées sans être faites (abandonnées)
-    // ne comptent pas
-    getSubtaskStats: (id) =>
-      countStats(
-        getSubtasks(id).filter((todo) => todo.completed || !todo.archived),
-      ),
+    // ne comptent pas, et une sous-tâche répétitive compte pour une seule
+    getSubtaskStats: (id) => {
+      const todos = state.todos.filter(
+        (todo) => todo.id === id || !todo.repeatOf,
+      );
+      const ids = getDescendantIds(todos, id);
+      return countStats(
+        todos.filter(
+          (todo) =>
+            todo.id !== id &&
+            ids.includes(todo.id) &&
+            (todo.completed || !todo.archived),
+        ),
+      );
+    },
+
+    // Bilan de la série d'une tâche répétitive ou d'une de ses fois passées
+    // ({ series, done, missed, last, history }), null pour une tâche ordinaire
+    getRepeatInfo: (todo) => {
+      const series = todo.repeatOf
+        ? state.todos.find((t) => t.id === todo.repeatOf)
+        : todo;
+      if (!series || (!series.repeat && !series.history?.length)) return null;
+      return { series, ...getRepeatStats(series, todayKey()) };
+    },
 
     // Tâches mères possibles : toutes, sauf la tâche et ses propres sous-tâches.
     // La mère actuelle reste proposée même si elle est archivée.
@@ -264,7 +351,8 @@ export function TodoProvider({ children }) {
       const excluded = getDescendantIds(state.todos, todo.id);
       return state.todos.filter(
         (t) =>
-          !excluded.includes(t.id) && (!t.archived || t.id === todo.parentId),
+          !excluded.includes(t.id) &&
+          ((!t.archived && !t.repeatOf) || t.id === todo.parentId),
       );
     },
 

@@ -8,6 +8,7 @@
 
 import {
   addDays,
+  fromDateKey,
   getWeekendKeys,
   getWorkWeekKeys,
   toDateKey,
@@ -188,6 +189,18 @@ const TODOS = [
     en: "Annual review",
   },
 
+  // Répétitive, avec ses dernières fois : faite (true) ou manquée (false)
+  {
+    when: "nextWednesday",
+    repeat: "weekly",
+    past: [true, true, false, true, true, false],
+    quarter: 4,
+    list: "sport",
+    priority: "medium",
+    fr: "Cours de salsa",
+    en: "Salsa class",
+  },
+
   // Une grande tâche et ses sous-tâches, sur deux niveaux
   {
     key: "birthday",
@@ -288,6 +301,9 @@ const WEEK_DAYS = ["monday", "tuesday", "wednesday", "thursday", "friday"];
 function resolveDate(when, now) {
   if (when === null) return null;
   if (typeof when === "number") return toDateKey(addDays(now, when));
+  if (when === "nextWednesday") {
+    return toDateKey(addDays(now, (3 - now.getDay() + 7) % 7)); // ou aujourd'hui
+  }
   if (when === "saturday") return getWeekendKeys(now)[0];
   if (when === "sunday") return getWeekendKeys(now)[1];
   return getWorkWeekKeys(now)[WEEK_DAYS.indexOf(when)];
@@ -324,6 +340,20 @@ export function buildDemoData(locale = "fr", now = new Date()) {
       parentId: todo.parent ? `demo-todo-${todo.parent}` : null,
       milestone: todo.milestone ?? false,
       quarter: todo.quarter ?? null,
+      ...(todo.repeat && {
+        repeat: {
+          freq: todo.repeat,
+          until: null,
+          anchor: dueDate,
+          occurrence: dueDate,
+        },
+        history: todo.past.map((done, index) => ({
+          date: toDateKey(
+            addDays(fromDateKey(dueDate), -7 * (todo.past.length - index)),
+          ),
+          done,
+        })),
+      }),
       createdAt: createdAt(LISTS.length + i),
       demo: true,
     };

@@ -6,6 +6,7 @@ import {
   MilestoneStar,
   OverdueMark,
   PriorityBadge,
+  RepeatMark,
   TodoOpenButton,
   TodoRelations,
 } from "./TodoFields";
@@ -37,6 +38,7 @@ export default function TodoItem({ todo, depth = 0 }) {
           <OverdueMark todo={todo} />
           <MilestoneStar todo={todo} />
           <TodoOpenButton todo={todo} />
+          <RepeatMark todo={todo} />
         </div>
         <TodoRelations todo={todo} />
       </div>

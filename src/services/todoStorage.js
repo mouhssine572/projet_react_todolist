@@ -6,7 +6,7 @@
 // (ex. Supabase) pourra remplacer ce fichier sans toucher aux composants.
 //
 // Tâche : { id, text, completed, archived, dueDate, priority, listId, parentId,
-//           milestone, quarter, createdAt }
+//           milestone, quarter, repeat, history, createdAt }
 //   archived : true si la tâche est rangée dans les archives
 //   dueDate  : "AAAA-MM-JJ" ou null
 //   priority : "high" | "medium" | "low" | null
@@ -14,9 +14,11 @@
 //   parentId : id de la tâche mère, ou null si ce n'est pas une sous-tâche
 //   milestone : true pour une tâche phare (étoile)
 //   quarter  : moment de la journée, de 1 (0 h - 6 h) à 4 (18 h - 24 h), ou null
+//   repeat, history : répétition et dates passées (voir utils/repeat.js)
 // Liste : { id, name, parentId, createdAt } (parentId null = liste racine)
 
 import { getDescendantIds } from "../utils/lists";
+import { applyTodoChanges } from "../utils/todoChanges";
 
 const TODOS_KEY = "todolist.todos";
 const LISTS_KEY = "todolist.lists";
@@ -63,6 +65,8 @@ export async function createTodo({
   parentId = null,
   milestone = false,
   quarter = null,
+  repeat = null,
+  history = [],
 }) {
   const todo = {
     id: crypto.randomUUID(),
@@ -75,6 +79,8 @@ export async function createTodo({
     parentId,
     milestone,
     quarter,
+    repeat,
+    history,
     createdAt: new Date().toISOString(),
   };
   writeAll(TODOS_KEY, [...readAll(TODOS_KEY), todo]);
@@ -83,6 +89,12 @@ export async function createTodo({
 
 export async function updateTodo(id, fields) {
   return updateItem(TODOS_KEY, id, fields);
+}
+
+// Enregistre plusieurs changements d'un coup, tous ou aucun
+// (format : voir utils/todoChanges.js)
+export async function saveTodoChanges(changes) {
+  writeAll(TODOS_KEY, applyTodoChanges(readAll(TODOS_KEY), changes));
 }
 
 // Supprime la tâche et toutes ses sous-tâches

@@ -1,9 +1,21 @@
 import { Trans } from "@lingui/react";
-import { ListSelect, PrioritySelect, QuarterSelect } from "./TodoFields";
+import { todayKey } from "../../utils/date";
+import {
+  ListSelect,
+  PrioritySelect,
+  QuarterSelect,
+  RepeatSelect,
+} from "./TodoFields";
 
-// Échéance, moment, priorité et liste : communs aux fenêtres de création et de
-// modification. fields : valeurs ("" = aucun) ; setField(nom)(valeur)
-export default function PropertyFields({ fields, setField }) {
+// Échéance, moment, priorité, liste et répétition : communs aux fenêtres de
+// création et de modification. fields : valeurs ("" = aucun) ; setField(nom)(valeur)
+export default function PropertyFields({ fields, setField, canRepeat = true }) {
+  // Une répétition part d'une date : aujourd'hui si aucune n'est choisie
+  const handleFreqChange = (freq) => {
+    setField("freq")(freq);
+    if (freq && !fields.dueDate) setField("dueDate")(todayKey());
+  };
+
   return (
     <>
       <label>
@@ -11,6 +23,7 @@ export default function PropertyFields({ fields, setField }) {
         <input
           type="date"
           value={fields.dueDate}
+          required={Boolean(fields.freq)}
           onChange={(e) => setField("dueDate")(e.target.value)}
         />
       </label>
@@ -18,6 +31,23 @@ export default function PropertyFields({ fields, setField }) {
         <Trans id="todo.form.quarter">Moment</Trans>
         <QuarterSelect value={fields.quarter} onChange={setField("quarter")} />
       </label>
+      {canRepeat && (
+        <label className={fields.freq ? "" : "todo-dialog-wide"}>
+          <Trans id="repeat.field">Répéter</Trans>
+          <RepeatSelect value={fields.freq} onChange={handleFreqChange} />
+        </label>
+      )}
+      {canRepeat && fields.freq && (
+        <label>
+          <Trans id="repeat.until">Jusqu'au (facultatif)</Trans>
+          <input
+            type="date"
+            value={fields.until}
+            min={fields.dueDate}
+            onChange={(e) => setField("until")(e.target.value)}
+          />
+        </label>
+      )}
       <label>
         <Trans id="todo.form.priority">Priorité</Trans>
         <PrioritySelect

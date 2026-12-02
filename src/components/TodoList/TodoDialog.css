@@ -112,7 +112,8 @@
   height: 42px;
 }
 
-.todo-dialog-subtasks {
+.todo-dialog-subtasks,
+.repeat-tracking {
   margin-top: 22px;
   padding-top: 18px;
   border-top: 1px solid var(--line);
@@ -147,6 +148,46 @@
 .todo-dialog .subtask-form select {
   flex: 1 1 120px;
   width: auto;
+}
+
+/* Suivi d'une tâche répétitive */
+.repeat-tracking p {
+  font-size: 15px;
+}
+
+.repeat-not-done {
+  color: var(--danger);
+}
+
+.repeat-history {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.repeat-history li {
+  position: relative;
+  display: grid;
+  place-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: var(--high-bg);
+  color: var(--high-text);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.repeat-history li.is-done {
+  background: var(--done-bg);
+  color: var(--done-text);
+}
+
+.repeat-tracking button {
+  margin-top: 12px;
 }
 
 /* Action secondaire : le bouton principal de la fenêtre est « Enregistrer » */

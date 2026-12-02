@@ -1,9 +1,10 @@
 import { getDescendantIds } from "../utils/lists";
+import { applyTodoChanges } from "../utils/todoChanges";
 
 export const TODO_ACTIONS = {
   SET_DATA: "SET_DATA", // Remplace tâches et listes (chargement, resynchronisation)
   ADD: "ADD", // Ajoute une tâche
-  UPDATE: "UPDATE", // Met à jour les champs d'une tâche existante
+  APPLY_CHANGES: "APPLY_CHANGES", // Crée, modifie et supprime plusieurs tâches d'un coup
   DELETE: "DELETE", // Supprime une tâche et ses sous-tâches
   ADD_LIST: "ADD_LIST", // Ajoute une liste
   UPDATE_LIST: "UPDATE_LIST", // Met à jour une liste (ex. renommage)
@@ -42,14 +43,10 @@ export const todoReducer = (state, action) => {
     case TODO_ACTIONS.ADD:
       return { ...state, todos: [...state.todos, action.payload] };
 
-    case TODO_ACTIONS.UPDATE:
+    case TODO_ACTIONS.APPLY_CHANGES:
       return {
         ...state,
-        todos: updateById(
-          state.todos,
-          action.payload.id,
-          action.payload.fields,
-        ),
+        todos: applyTodoChanges(state.todos, action.payload),
       };
 
     case TODO_ACTIONS.DELETE: {

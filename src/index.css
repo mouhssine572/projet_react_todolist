@@ -33,6 +33,10 @@
   --low-text: #1f4f8f;
   --low-card: #dbe8fb;
 
+  /* Fois faite, dans le suivi d'une tâche répétitive */
+  --done-bg: #dcf3e3;
+  --done-text: #17643a;
+
   --radius: 12px;
   --radius-small: 8px;
   --speed: 160ms;
@@ -80,6 +84,9 @@
   --low-bg: #1f3653;
   --low-text: #bcd8ff;
   --low-card: #1f3653;
+
+  --done-bg: #1d4030;
+  --done-text: #a8e6c1;
 
   color-scheme: dark;
 }

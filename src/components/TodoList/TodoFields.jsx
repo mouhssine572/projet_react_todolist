@@ -4,6 +4,12 @@ import { useTodoContext } from "../../contexts/TodoContext";
 import { isOverdue } from "../../utils/date";
 import { PRIORITIES, priorityClass, priorityLabel } from "../../utils/priority";
 import { flattenListTree } from "../../utils/lists";
+import { REPEAT_FREQS } from "../../utils/repeat";
+import {
+  repeatCountText,
+  repeatLabel,
+  repeatLastText,
+} from "../../utils/repeatText";
 import { QUARTERS, quarterHours } from "../../utils/quarter";
 import { nestTodos } from "../../utils/subtasks";
 
@@ -33,6 +39,21 @@ export function QuarterSelect({ value, onChange, ...props }) {
       {QUARTERS.map((quarter) => (
         <option key={quarter} value={quarter}>
           {`Q${quarter} · ${quarterHours(i18n, quarter)}`}
+        </option>
+      ))}
+    </select>
+  );
+}
+
+// Rythme d'une tâche répétitive ("" = jamais)
+export function RepeatSelect({ value, onChange, ...props }) {
+  const { i18n } = useLingui();
+  return (
+    <select value={value} onChange={(e) => onChange(e.target.value)} {...props}>
+      <option value="">{repeatLabel(i18n, null)}</option>
+      {REPEAT_FREQS.map((freq) => (
+        <option key={freq} value={freq}>
+          {repeatLabel(i18n, freq)}
         </option>
       ))}
     </select>
@@ -71,16 +92,23 @@ export function ParentSelect({ todo: child, value, onChange, ...props }) {
   );
 }
 
-// Sous une tâche, en petit gris : l'avancement de ses sous-tâches, puis le nom
-// de sa tâche mère
+// Sous une tâche, en petit gris : le bilan d'une tâche répétitive, l'avancement
+// de ses sous-tâches, puis le nom de sa tâche mère
 export function TodoRelations({ todo }) {
   const { i18n } = useLingui();
   const { selectors } = useTodoContext();
   const parent = selectors.getParentTodo(todo);
   const { completed, total } = selectors.getSubtaskStats(todo.id);
+  // Les fois passées n'ont pas de bilan : il est sur la tâche en cours
+  const repeat = todo.repeatOf ? null : selectors.getRepeatInfo(todo);
 
   return (
     <>
+      {repeat?.last && (
+        <span className="todo-relation">
+          {repeatCountText(i18n, repeat)} · {repeatLastText(i18n, repeat.last)}
+        </span>
+      )}
       {total > 0 && (
         <span className="todo-relation">
           {i18n._("todo.subtask.progress", { completed, total })}
@@ -123,6 +151,24 @@ export function OverdueMark({ todo }) {
   return (
     <span className="overdue-mark" role="img" aria-label={label} title={label}>
       ⚠️
+    </span>
+  );
+}
+
+// 🔁 des tâches répétitives, avec leur bilan au survol
+export function RepeatMark({ todo }) {
+  const { i18n } = useLingui();
+  const { selectors } = useTodoContext();
+  const info = selectors.getRepeatInfo(todo);
+  if (!info?.series.repeat) return null;
+  const label = [
+    repeatLabel(i18n, info.series.repeat.freq),
+    repeatCountText(i18n, info),
+    repeatLastText(i18n, info.last),
+  ].join(" · ");
+  return (
+    <span className="repeat-mark" role="img" aria-label={label} title={label}>
+      🔁
     </span>
   );
 }

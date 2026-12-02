@@ -12,6 +12,8 @@ function NewTodoForm({ defaults }) {
     text: "",
     dueDate: defaults.dueDate ?? "",
     quarter: String(defaults.quarter ?? ""),
+    freq: "",
+    until: "",
     priority: defaults.priority ?? "",
     listId: defaults.listId ?? "",
     milestone: Boolean(defaults.milestone),
@@ -31,6 +33,9 @@ function NewTodoForm({ defaults }) {
       priority: fields.priority || null,
       listId: fields.listId || null,
       milestone: fields.milestone,
+      repeat: fields.freq
+        ? { freq: fields.freq, until: fields.until || null }
+        : null,
     });
     // En cas d'échec, la fenêtre reste ouverte avec la saisie
     if (todo) actions.closeNewTodo();

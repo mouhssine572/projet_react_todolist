@@ -15,8 +15,8 @@ describe("todoReducer", () => {
   it("met à jour uniquement la tâche visée", () => {
     const state = { ...initialState, todos: [todo("1"), todo("2")] };
     const next = todoReducer(state, {
-      type: TODO_ACTIONS.UPDATE,
-      payload: { id: "2", fields: { completed: true } },
+      type: TODO_ACTIONS.APPLY_CHANGES,
+      payload: { update: [{ id: "2", fields: { completed: true } }] },
     });
     expect(next.todos).toEqual([todo("1"), todo("2", true)]);
   });

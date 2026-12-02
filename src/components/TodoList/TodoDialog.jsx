@@ -5,8 +5,14 @@ import { useTodoContext } from "../../contexts/TodoContext";
 import { formatDateKey, toDateKey } from "../../utils/date";
 import DialogFrame from "./DialogFrame";
 import PropertyFields from "./PropertyFields";
+import RepeatTracking from "./RepeatTracking";
 import SubtaskForm from "./SubtaskForm";
-import { MilestoneStar, OverdueMark, ParentSelect } from "./TodoFields";
+import {
+  MilestoneStar,
+  OverdueMark,
+  ParentSelect,
+  RepeatMark,
+} from "./TodoFields";
 import { useDeleteTodo } from "./useDeleteTodo";
 
 // Valeurs des champs du formulaire ("" = aucun)
@@ -16,6 +22,8 @@ const toFields = (todo, parent) => ({
   milestone: Boolean(todo.milestone),
   dueDate: todo.dueDate ?? "",
   quarter: String(todo.quarter ?? ""),
+  freq: todo.repeat?.freq ?? "",
+  until: todo.repeat?.until ?? "",
   priority: todo.priority ?? "",
   listId: todo.listId ?? "",
   parentId: parent?.id ?? "",
@@ -48,6 +56,7 @@ function Subtasks({ todo, onOpen }) {
               />
               <OverdueMark todo={subtask} />
               <MilestoneStar todo={subtask} />
+              <RepeatMark todo={subtask} />
               <button
                 type="button"
                 className="todo-open"
@@ -91,15 +100,24 @@ function TodoDetails({ todo }) {
     const text = fields.text.trim();
     if (!text) return false;
     if (isDirty) {
-      actions.updateTodo(todo.id, {
-        ...fields,
+      const { freq, until, ...others } = fields;
+      const values = {
+        ...others,
         text,
         dueDate: fields.dueDate || null,
         quarter: Number(fields.quarter) || null,
         priority: fields.priority || null,
         listId: fields.listId || null,
         parentId: fields.parentId || null,
-      });
+      };
+      // Seulement ce qui a changé ; le rythme dépend aussi de la date
+      const changed = Object.fromEntries(
+        Object.entries(values).filter(([k]) => fields[k] !== initial[k]),
+      );
+      if (["freq", "until", "dueDate"].some((k) => fields[k] !== initial[k])) {
+        changed.repeat = freq ? { freq, until: until || null } : null;
+      }
+      actions.updateTodo(todo.id, changed);
     }
     return true;
   };
@@ -119,7 +137,7 @@ function TodoDetails({ todo }) {
       <header>
         <h2 id="todo-dialog-title" ref={titleRef} tabIndex={-1} data-autofocus>
           <OverdueMark todo={{ ...fields, archived: todo.archived }} />{" "}
-          <MilestoneStar todo={fields} /> {todo.text}
+          <MilestoneStar todo={fields} /> {todo.text} <RepeatMark todo={todo} />
         </h2>
         <button
           type="button"
@@ -157,7 +175,11 @@ function TodoDetails({ todo }) {
             <option value="done">{i18n._("todo.dialog.status.done")}</option>
           </select>
         </label>
-        <PropertyFields fields={fields} setField={setField} />
+        <PropertyFields
+          fields={fields}
+          setField={setField}
+          canRepeat={!todo.repeatOf} // une fois passée ne se répète pas
+        />
         <label className="todo-dialog-wide">
           <Trans id="todo.subtask.parent">Tâche mère</Trans>
           <ParentSelect
@@ -198,6 +220,7 @@ function TodoDetails({ todo }) {
         </button>
       </form>
 
+      <RepeatTracking todo={todo} />
       <Subtasks todo={todo} onOpen={openOther} />
 
       <footer className="todo-dialog-footer">
