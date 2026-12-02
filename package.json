@@ -1,8 +1,9 @@
 {
-  "name": "fisa_s6_todo_list",
+  "name": "ma-todo-list",
+  "description": "Application de gestion de tâches autour d'un planning, en React",
   "author": "Mouhssine Bairoune",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -23,7 +24,6 @@
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
-    "@lingui/cli": "^6.1.0",
     "@lingui/core": "^6.1.0",
     "@lingui/react": "^6.1.0",
     "lucide-react": "^1.17.0",
@@ -36,6 +36,7 @@
     "@eslint/css": "^2.0.1",
     "@eslint/js": "^10.0.1",
     "@eslint/json": "^2.1.1",
+    "@lingui/cli": "^6.1.0",
     "@lingui/vite-plugin": "^6.1.0",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^8.0.0",
