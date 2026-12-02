@@ -580,27 +580,27 @@ msgid "app.darkMode"
 msgstr "Dark mode"
 
 #. js-lingui-explicit-id
-#: src/components/Home/DayStats.jsx:13
+#: src/components/Home/DayStats.jsx:20
 msgid "home.stats.today"
 msgstr "Today"
 
 #. js-lingui-explicit-id
-#: src/components/Home/DayStats.jsx:21
+#: src/components/Home/DayStats.jsx:33
 msgid "home.stats.empty"
 msgstr "No tasks due on this day."
 
 #. js-lingui-explicit-id
-#: src/components/Home/DayStats.jsx:27
+#: src/components/Home/DayStats.jsx:39
 msgid "home.stats.total"
 msgstr "Tasks"
 
 #. js-lingui-explicit-id
-#: src/components/Home/DayStats.jsx:33
+#: src/components/Home/DayStats.jsx:45
 msgid "home.stats.completed"
 msgstr "Done"
 
 #. js-lingui-explicit-id
-#: src/components/Home/DayStats.jsx:39
+#: src/components/Home/DayStats.jsx:51
 msgid "home.stats.remaining"
 msgstr "Remaining"
 

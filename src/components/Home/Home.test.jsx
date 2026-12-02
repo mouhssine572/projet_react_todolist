@@ -1,9 +1,11 @@
 import { describe, it, expect, beforeAll } from "vitest";
 import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { i18n, I18nProvider, activate } from "../../i18n";
 import { TodoProvider } from "../../contexts/TodoProvider";
 import { toDateKey } from "../../utils/date";
+import { renderApp } from "../../test/renderApp";
 import Home from "./Home";
 
 const today = toDateKey(new Date());
@@ -88,5 +90,14 @@ describe("Home", () => {
     expect(week).toMatch(/^\d+ % · \d+ j \d+ h$/);
     expect(month).toMatch(/^\d+ % · \d+ j \d+ h$/);
     expect(year).toMatch(/^\d+ % · \d+ jours?$/);
+  });
+
+  it("un clic sur le cadre du jour ouvre le planning d'aujourd'hui", async () => {
+    const user = userEvent.setup();
+    renderApp("/home");
+    await user.click(await screen.findByRole("link", { name: "Aujourd'hui" }));
+    expect(
+      await screen.findByRole("tab", { name: "Aujourd'hui", selected: true }),
+    ).toBeInTheDocument();
   });
 });

@@ -21,6 +21,9 @@ export const PATHS = {
   },
 };
 
+// Page Planning ouverte sur un onglet, ex. "today"
+export const planningHref = (view) => `${PATHS.PLANNING.href}?view=${view}`;
+
 // Page d'une liste, ex. /lists/<id>
 export const listHref = (listId) => `${PATHS.LISTS.href}/${listId}`;
 

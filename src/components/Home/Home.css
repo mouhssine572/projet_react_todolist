@@ -24,6 +24,40 @@
   margin-bottom: 14px;
 }
 
+/* Aujourd'hui et demain : tout le cadre est cliquable et s'agrandit au survol */
+.day-stats:has(a) {
+  position: relative;
+  transition:
+    transform var(--speed) ease,
+    box-shadow var(--speed) ease;
+}
+
+.day-stats:has(a):hover {
+  transform: scale(1.02);
+  box-shadow: var(--shadow-raised);
+}
+
+.day-stats h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.day-stats h2 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+
+.day-stats h2 a:focus-visible {
+  outline: none;
+}
+
+.day-stats h2 a:focus-visible::after {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
 .day-stats-grid {
   display: flex;
   margin: 0;

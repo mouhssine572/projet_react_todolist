@@ -12,7 +12,7 @@ Ce projet a commencé comme un projet de cours (FISA, semestre 6). Je le fais é
 
 L'application est organisée en cinq pages :
 
-- **Accueil** : le temps restant dans la journée, la semaine, le mois et l'année (en % et en heures ou en jours), le résumé des tâches du jour (total, réalisées, restantes) et un calendrier qui marque les jours chargés
+- **Accueil** : le temps restant dans la journée, la semaine, le mois et l'année (en % et en heures ou en jours), le résumé des tâches du jour (total, réalisées, restantes ; un clic ouvre le planning du jour) et un calendrier qui marque les jours chargés
 - **Tâches** : créer une tâche avec une échéance, une priorité (haute, moyenne, basse) et une liste ; toutes les tâches, regroupées par liste ; filtres (toutes, actives, terminées) et tri (date d'ajout, priorité, échéance)
 - **Planning** : toutes les périodes en colonnes. Aujourd'hui et demain en quatre quarts de six heures (Q1 à Q4), le week-end et la semaine par jour, le mois en quatre semaines, le semestre et l'année par mois ; la couleur d'une carte indique sa priorité et une tâche mère affiche l'avancement de ses sous-tâches (2/3) ; un bouton + général et un par colonne créent une tâche avec la date déjà remplie ; on glisse une tâche d'un jour ou d'un quart à l'autre, à la souris, au doigt ou au clavier ; filtres par liste, par priorité, sur les tâches phares et sur leurs sous-tâches
 - **Listes** : organiser ses listes en arbre, avec des sous-listes sur plusieurs niveaux (créer, renommer, supprimer) ; chaque liste a sa page avec ses sous-listes et ses tâches
