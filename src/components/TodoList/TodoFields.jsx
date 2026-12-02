@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react";
+import { Star } from "lucide-react";
 import { useTodoContext } from "../../contexts/TodoContext";
 import { PRIORITIES, priorityClass, priorityLabel } from "../../utils/priority";
 import { flattenListTree } from "../../utils/lists";
@@ -38,13 +39,13 @@ export function ListSelect({ value, onChange, ...props }) {
 }
 
 // Choix de la tâche mère d'une tâche existante ("" = aucune)
-export function ParentSelect({ todoId, value, onChange, ...props }) {
+export function ParentSelect({ todo: child, value, onChange, ...props }) {
   const { i18n } = useLingui();
   const { selectors } = useTodoContext();
   return (
     <select value={value} onChange={(e) => onChange(e.target.value)} {...props}>
       <option value="">{i18n._("todo.subtask.noParent")}</option>
-      {nestTodos(selectors.getParentChoices(todoId)).map(({ todo, depth }) => (
+      {nestTodos(selectors.getParentChoices(child)).map(({ todo, depth }) => (
         <option key={todo.id} value={todo.id}>
           {"\u00a0\u00a0".repeat(depth) + todo.text}
         </option>
@@ -77,6 +78,39 @@ export function TodoRelations({ todo }) {
         </span>
       )}
     </>
+  );
+}
+
+// Étoile des tâches phares
+export function MilestoneStar({ todo }) {
+  const { i18n } = useLingui();
+  if (!todo.milestone) return null;
+  const label = i18n._("todo.milestone");
+  return (
+    <span
+      className="milestone-star"
+      role="img"
+      aria-label={label}
+      title={label}
+    >
+      <Star size={16} fill="currentColor" aria-hidden="true" />
+    </span>
+  );
+}
+
+// Nom d'une tâche : un clic ouvre sa fenêtre de détail
+export function TodoOpenButton({ todo, className = "" }) {
+  const { i18n } = useLingui();
+  const { actions } = useTodoContext();
+  return (
+    <button
+      type="button"
+      className={`todo-open ${className}`}
+      title={i18n._("todo.dialog.open")}
+      onClick={() => actions.openTodo(todo.id)}
+    >
+      {todo.text}
+    </button>
   );
 }
 

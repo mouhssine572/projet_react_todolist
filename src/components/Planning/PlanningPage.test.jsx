@@ -152,7 +152,7 @@ describe("Page Planning", () => {
     // Dans un mois, les tâches suivent l'ordre des jours
     const names = within(columns[0])
       .getAllByRole("checkbox")
-      .map((checkbox) => checkbox.closest("label").textContent);
+      .map((checkbox) => checkbox.getAttribute("aria-label"));
     expect(names).toEqual(["Premier jour", "Deuxième jour"]);
     expect(within(columns[5]).getByText("Dernier jour")).toBeInTheDocument();
     expect(within(columns[1]).getByText("Rien de prévu")).toBeInTheDocument();

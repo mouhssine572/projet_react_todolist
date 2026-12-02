@@ -1,0 +1,156 @@
+.todo-dialog {
+  box-sizing: border-box;
+  width: min(560px, calc(100vw - 24px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  overflow-y: auto;
+  border: none;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #000000;
+  font-size: 16px;
+  text-align: left;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+}
+
+.todo-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.todo-dialog-content {
+  padding: 20px;
+}
+
+.todo-dialog header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.todo-dialog h2 {
+  margin: 0;
+  font-size: 22px;
+  overflow-wrap: anywhere;
+  outline: none;
+}
+
+.todo-dialog h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+
+.todo-dialog-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.todo-dialog-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  color: #555555;
+}
+
+.todo-dialog-wide {
+  grid-column: 1 / -1;
+}
+
+.todo-dialog input[type="text"],
+.todo-dialog input[type="date"],
+.todo-dialog select {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 8px;
+  font-size: 16px;
+}
+
+.todo-dialog-form .todo-dialog-check {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  color: #000000;
+}
+
+.todo-dialog-date {
+  font-size: 14px;
+  color: #555555;
+  white-space: nowrap;
+}
+
+.todo-dialog .todo-dialog-link {
+  justify-self: start;
+  margin: -6px 0 0;
+  padding: 0;
+  background: none;
+  color: #211af4;
+  font-size: 14px;
+  text-align: left;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.todo-dialog-save {
+  padding: 8px;
+  background: #211af4;
+}
+
+.todo-dialog-subtasks {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #e5e5e5;
+}
+
+/* Annule le style global des <ul> (affichés en ligne) */
+.todo-dialog-subtasks ul {
+  display: block;
+  margin-bottom: 12px;
+}
+
+.todo-dialog-subtasks li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+}
+
+.todo-dialog-subtasks .todo-open {
+  flex: 1;
+}
+
+.subtask-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.todo-dialog .subtask-form input[type="text"] {
+  flex: 1 1 100%;
+}
+
+.todo-dialog .subtask-form input[type="date"],
+.todo-dialog .subtask-form select {
+  flex: 1 1 120px;
+  width: auto;
+}
+
+.todo-dialog-footer {
+  position: static;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 20px;
+  background: none;
+}
+
+.todo-dialog-footer button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+}

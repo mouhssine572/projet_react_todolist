@@ -3,9 +3,9 @@ import { Trans, useLingui } from "@lingui/react";
 import { useTodoContext } from "../../contexts/TodoContext";
 import { PrioritySelect } from "./TodoFields";
 
-// Ajout de sous-tâches sous une tâche. Le formulaire reste ouvert après un
-// ajout, pour en saisir plusieurs à la suite. La liste est celle de la tâche mère.
-export default function SubtaskForm({ parent, onClose }) {
+// Ajout de sous-tâches, dans la fenêtre d'une tâche. La liste est celle de la
+// tâche mère.
+export default function SubtaskForm({ parent }) {
   const { i18n } = useLingui();
   const { actions } = useTodoContext();
   const textRef = useRef(null);
@@ -30,19 +30,11 @@ export default function SubtaskForm({ parent, onClose }) {
     textRef.current?.focus();
   };
 
-  const handleKeyDown = (e) => {
-    if (e.key === "Escape") {
-      e.preventDefault();
-      onClose();
-    }
-  };
-
   return (
     <form
-      className="todo-edit-form subtask-form"
-      aria-label={i18n._("todo.subtask.of", { text: parent.text })}
+      className="subtask-form"
+      aria-label={i18n._("todo.subtask.add")}
       onSubmit={handleSubmit}
-      onKeyDown={handleKeyDown}
     >
       <input
         ref={textRef}
@@ -51,7 +43,6 @@ export default function SubtaskForm({ parent, onClose }) {
         onChange={(e) => setText(e.target.value)}
         placeholder={i18n._("todo.subtask.placeholder")}
         aria-label={i18n._("todo.subtask.placeholder")}
-        autoFocus
       />
       <input
         type="date"
@@ -66,9 +57,6 @@ export default function SubtaskForm({ parent, onClose }) {
       />
       <button type="submit">
         <Trans id="todo.form.add">Ajouter</Trans>
-      </button>
-      <button type="button" onClick={onClose}>
-        <Trans id="todo.subtask.close">Fermer</Trans>
       </button>
     </form>
   );

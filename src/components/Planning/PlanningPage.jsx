@@ -10,7 +10,8 @@ import {
   toDateKey,
   todayKey,
 } from "../../utils/date";
-import { NoTasks, TodoItems } from "../TodoList/TodoItems";
+import { NoTasks } from "../TodoList/TodoItems";
+import CardList from "./CardList";
 import DayColumns from "./DayColumns";
 import MonthColumns from "./MonthColumns";
 import "./Planning.css";
@@ -59,7 +60,10 @@ function DayView({ dateKey, showOverdue = false }) {
           <h2 id="overdue-title">
             <Trans id="planning.overdue">En retard</Trans>
           </h2>
-          <TodoItems todos={overdue} />
+          <CardList
+            todos={overdue}
+            dateFormat={{ weekday: "long", day: "numeric", month: "long" }}
+          />
         </section>
       )}
 
@@ -67,7 +71,7 @@ function DayView({ dateKey, showOverdue = false }) {
         <h2 id="planning-day-title" className="planning-day-title">
           {formatDayHeading(dateKey, i18n.locale)}
         </h2>
-        {todos.length > 0 ? <TodoItems todos={todos} /> : <NoTasks />}
+        {todos.length > 0 ? <CardList todos={todos} /> : <NoTasks />}
       </section>
     </>
   );
@@ -100,7 +104,7 @@ function PeriodView({ period }) {
       <h2 id={`planning-period-${dateKey}`}>
         {formatDayHeading(dateKey, i18n.locale)}
       </h2>
-      <TodoItems todos={todos} />
+      <CardList todos={todos} />
     </section>
   ));
 }

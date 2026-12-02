@@ -50,21 +50,21 @@ describe("Page Tâches", () => {
     await user.click(
       screen.getByRole("checkbox", { name: "Faire les courses" }),
     );
-    expect(screen.getByRole("checkbox")).toBeChecked();
+    expect(
+      screen.getByRole("checkbox", { name: "Faire les courses" }),
+    ).toBeChecked();
 
-    await user.click(screen.getByRole("button", { name: "Modifier" }));
-    const text = screen.getByRole("textbox", { name: "Modifier la tâche" });
+    await user.click(screen.getByRole("button", { name: "Faire les courses" }));
+    const dialog = within(screen.getByRole("dialog"));
+    const text = dialog.getByLabelText("Tâche");
     await user.clear(text);
     await user.type(text, "Faire les courses bio");
-    const editForm = text.closest("form");
-    await user.type(within(editForm).getByLabelText("Échéance"), "2031-01-02");
-    await user.selectOptions(
-      within(editForm).getByLabelText("Priorité"),
-      "Basse",
-    );
-    await user.click(
-      within(editForm).getByRole("button", { name: "Enregistrer" }),
-    );
+    const [dueDate] = dialog.getAllByLabelText("Échéance");
+    await user.type(dueDate, "2031-01-02");
+    const [priority] = dialog.getAllByLabelText("Priorité");
+    await user.selectOptions(priority, "Basse");
+    await user.click(dialog.getByRole("button", { name: "Enregistrer" }));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
 
     expect(screen.getByText("Faire les courses bio")).toBeInTheDocument();
     expect(screen.getByText("2 janv. 2031")).toBeInTheDocument();
@@ -79,20 +79,6 @@ describe("Page Tâches", () => {
     expect(storedTodos()).toEqual([]);
   });
 
-  it("annule l'édition avec Échap", async () => {
-    const user = userEvent.setup();
-    renderApp("/todos");
-    const text = await addTodo(user, "Appeler le garage");
-
-    text.focus();
-    await user.keyboard("{Enter}");
-    await user.type(
-      screen.getByRole("textbox", { name: "Modifier la tâche" }),
-      " demain{Escape}",
-    );
-    expect(screen.getByText("Appeler le garage")).toBeInTheDocument();
-  });
-
   it("trie les tâches par priorité", async () => {
     const user = userEvent.setup();
     renderApp("/todos");
@@ -103,7 +89,7 @@ describe("Page Tâches", () => {
 
     await user.selectOptions(screen.getByLabelText("Trier par"), "priority");
     const names = screen
-      .getAllByRole("checkbox")
+      .getAllByRole("checkbox", { name: /^Tâche (haute|basse)$/ })
       .map((box) => box.getAttribute("aria-label"));
     expect(names).toEqual(["Tâche haute", "Tâche basse"]);
   });

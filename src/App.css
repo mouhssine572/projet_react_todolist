@@ -105,14 +105,43 @@ footer {
   overflow-wrap: anywhere;
 }
 
-/* Le formulaire de sous-tâche passe sous la ligne de la tâche */
-.todo-container:has(.subtask-form) {
-  flex-wrap: wrap;
+/* Nom d'une tâche, cliquable : annule le style global des boutons */
+.todo-open,
+.todo-open:hover {
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: #000000;
+  font: inherit;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
 }
 
-.subtask-form {
-  flex-basis: 100%;
-  margin: 8px 25px 12px 0;
+.todo-open:hover {
+  text-decoration: underline;
+}
+
+.completed > .todo-open,
+.completed > .todo-main > .todo-open {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+/* Étoile des tâches phares */
+.milestone-star {
+  flex: none;
+  display: inline-flex;
+  align-self: center;
+  color: #c2410c;
+}
+
+.todo-container > .milestone-star {
+  margin-left: 6px;
+}
+
+.todo-container > .todo-main {
+  margin-left: 6px;
 }
 
 @supports (-webkit-appearance: none) or (-moz-appearance: none) {
@@ -262,9 +291,7 @@ footer {
 }
 
 .todo-form input[type="date"],
-.todo-form select,
-.todo-edit-form input[type="date"],
-.todo-edit-form select {
+.todo-form select {
   padding: 6px;
   font-size: 16px;
 }
@@ -310,25 +337,6 @@ footer {
   align-items: center;
   margin-left: auto;
   margin-right: 15px;
-}
-
-.todo-edit-form {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  margin-right: 25px;
-}
-
-.todo-edit-form select {
-  max-width: 220px;
-}
-
-.todo-edit-form input[type="text"] {
-  flex: 1 1 250px;
-  width: auto;
-  margin: 0;
 }
 
 .todo-bulk-actions {

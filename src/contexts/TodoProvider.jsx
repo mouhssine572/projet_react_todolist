@@ -88,7 +88,7 @@ export function TodoProvider({ children }) {
   };
 
   const actions = {
-    // fields : { text, dueDate, priority, listId, parentId }
+    // fields : { text, dueDate, priority, listId, parentId, milestone }
     addTodo: (fields) =>
       runOptimistic(null, async () => {
         // L'id est généré par le stockage : on attend sa réponse avant d'afficher.
@@ -140,6 +140,11 @@ export function TodoProvider({ children }) {
         },
         () => todoStorage.deleteList(id),
       ),
+
+    // Fenêtre de détail d'une tâche
+    openTodo: (id) => dispatch({ type: TODO_ACTIONS.OPEN_TODO, payload: id }),
+
+    closeTodo: () => dispatch({ type: TODO_ACTIONS.OPEN_TODO, payload: null }),
 
     setFilter: (filter) =>
       dispatch({ type: TODO_ACTIONS.SET_FILTER, payload: filter }),
@@ -228,6 +233,14 @@ export function TodoProvider({ children }) {
       (todo.parentId && state.todos.find((t) => t.id === todo.parentId)) ||
       null,
 
+    // Sous-tâches directes, sauf celles archivées sans être faites
+    getChildTodos: (todo) =>
+      state.todos.filter(
+        (child) =>
+          child.parentId === todo.id &&
+          (child.completed || !child.archived || todo.archived),
+      ),
+
     // Nombre de sous-tâches, à tous les niveaux, archivées comprises
     countSubtasks: (id) => getSubtasks(id).length,
 
@@ -238,10 +251,14 @@ export function TodoProvider({ children }) {
         getSubtasks(id).filter((todo) => todo.completed || !todo.archived),
       ),
 
-    // Tâches mères possibles : toutes, sauf la tâche et ses propres sous-tâches
-    getParentChoices: (id) => {
-      const excluded = getDescendantIds(state.todos, id);
-      return activeTodos.filter((todo) => !excluded.includes(todo.id));
+    // Tâches mères possibles : toutes, sauf la tâche et ses propres sous-tâches.
+    // La mère actuelle reste proposée même si elle est archivée.
+    getParentChoices: (todo) => {
+      const excluded = getDescendantIds(state.todos, todo.id);
+      return state.todos.filter(
+        (t) =>
+          !excluded.includes(t.id) && (!t.archived || t.id === todo.parentId),
+      );
     },
 
     hasArchivableTodos: () => archivableTodos.length > 0,

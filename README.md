@@ -14,14 +14,15 @@ L'application est organisée en cinq pages :
 
 - **Accueil** : le temps restant dans la journée, la semaine, le mois et l'année (en % et en heures ou en jours), le résumé des tâches du jour (total, réalisées, restantes) et un calendrier qui marque les jours chargés
 - **Tâches** : créer une tâche avec une échéance, une priorité (haute, moyenne, basse) et une liste ; toutes les tâches, regroupées par liste ; filtres (toutes, actives, terminées) et tri (date d'ajout, priorité, échéance)
-- **Planning** : les tâches à faire aujourd'hui (avec celles en retard), demain, ce week-end (une colonne par jour), cette semaine (cinq colonnes, du lundi au vendredi), ce semestre (six colonnes, une par mois, de janvier à juin ou de juillet à décembre), ou encore ce mois-ci et cette année (jour par jour) ; dans les colonnes, la couleur d'une carte indique sa priorité et une tâche mère affiche l'avancement de ses sous-tâches (2/3) ; dans les colonnes de jours, on glisse une tâche d'un jour à l'autre pour changer son échéance, à la souris, au doigt ou au clavier
+- **Planning** : les tâches à faire aujourd'hui (avec celles en retard), demain, ce week-end (une colonne par jour), cette semaine (cinq colonnes, du lundi au vendredi), ce semestre (six colonnes, une par mois, de janvier à juin ou de juillet à décembre), ou encore ce mois-ci et cette année (jour par jour) ; la couleur d'une carte indique sa priorité et une tâche mère affiche l'avancement de ses sous-tâches (2/3) ; dans les colonnes de jours, on glisse une tâche d'un jour à l'autre pour changer son échéance, à la souris, au doigt ou au clavier
 - **Listes** : organiser ses listes en arbre, avec des sous-listes sur plusieurs niveaux (créer, renommer, supprimer) ; chaque liste a sa page avec ses sous-listes et ses tâches
 - **Archives** : les tâches archivées (une par une, ou toutes les tâches terminées d'un coup) sortent des listes et des statistiques ; on peut les restaurer ou les supprimer définitivement
 
 Et aussi :
 
-- **Sous-tâches** sur plusieurs niveaux : découper une grande tâche en étapes, chacune avec sa date et sa priorité ; le nom de la tâche mère s'affiche en gris sous chaque sous-tâche (hors colonnes du planning), et l'avancement (« 1/4 sous-tâches ») sous la tâche mère ; supprimer ou archiver une tâche emporte ses sous-tâches
-- **Édition complète** d'une tâche (texte, échéance, priorité, liste, tâche mère) : bouton, double-clic, ou Entrée / F2 au clavier ; une échéance dépassée s'affiche en rouge
+- **Sous-tâches** sur plusieurs niveaux : découper une grande tâche en étapes, chacune avec sa date et sa priorité ; le nom de la tâche mère s'affiche en gris sous chaque sous-tâche (hors planning), et l'avancement (« 1/4 sous-tâches ») sous la tâche mère ; supprimer ou archiver une tâche emporte ses sous-tâches
+- **Fenêtre d'une tâche** : un clic sur une tâche, sur n'importe quelle page, ouvre toutes ses informations (statut, échéance, priorité, liste, tâche mère, sous-tâches, date de création) ; c'est là qu'on les modifie
+- **Tâches phares** : une étoile distingue les tâches les plus importantes
 - **Données d'exemple** : un bouton sur l'accueil remplit l'application avec des listes et des tâches réalistes, datées par rapport au jour courant, pour en faire le tour ; un second bouton les retire sans toucher aux vraies tâches
 - **Sauvegarde automatique** dans le navigateur : tâches et listes sont conservées après un rechargement
 - **Interface bilingue** français / anglais : la langue choisie est mémorisée, sinon celle du navigateur est utilisée
@@ -44,7 +45,7 @@ Et aussi :
 src/
 ├── components/
 │   ├── Home/          # Accueil : temps restant, résumé du jour, calendrier
-│   ├── TodoList/      # Page Tâches, TodoItem, TodoForm, champs partagés
+│   ├── TodoList/      # Page Tâches, fenêtre d'une tâche, champs partagés
 │   ├── Planning/      # Page Planning (du jour à l'année)
 │   ├── Lists/         # Page Listes (arbre) et page d'une liste
 │   ├── Archives/      # Page Archives

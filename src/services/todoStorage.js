@@ -5,12 +5,14 @@
 // Aujourd'hui c'est le localStorage du navigateur ; demain un vrai backend
 // (ex. Supabase) pourra remplacer ce fichier sans toucher aux composants.
 //
-// Tâche : { id, text, completed, archived, dueDate, priority, listId, parentId, createdAt }
+// Tâche : { id, text, completed, archived, dueDate, priority, listId, parentId,
+//           milestone, createdAt }
 //   archived : true si la tâche est rangée dans les archives
 //   dueDate  : "AAAA-MM-JJ" ou null
 //   priority : "high" | "medium" | "low" | null
 //   listId   : id de la liste, ou null si la tâche n'est dans aucune liste
 //   parentId : id de la tâche mère, ou null si ce n'est pas une sous-tâche
+//   milestone : true pour une tâche phare (étoile)
 // Liste : { id, name, parentId, createdAt } (parentId null = liste racine)
 
 import { getDescendantIds } from "../utils/lists";
@@ -58,6 +60,7 @@ export async function createTodo({
   priority = null,
   listId = null,
   parentId = null,
+  milestone = false,
 }) {
   const todo = {
     id: crypto.randomUUID(),
@@ -68,6 +71,7 @@ export async function createTodo({
     priority,
     listId,
     parentId,
+    milestone,
     createdAt: new Date().toISOString(),
   };
   writeAll(TODOS_KEY, [...readAll(TODOS_KEY), todo]);

@@ -1,9 +1,12 @@
 import { useLingui } from "@lingui/react";
 import { useTodoContext } from "../../contexts/TodoContext";
 import { priorityLabel } from "../../utils/priority";
+import { MilestoneStar, TodoOpenButton } from "../TodoList/TodoFields";
 
-// Contenu d'une carte du planning, volontairement léger : case à cocher, texte
-// et, pour une tâche mère, l'avancement de ses sous-tâches (ex. 2/3).
+// Contenu d'une carte du planning, volontairement léger : case à cocher, étoile
+// des tâches phares, texte et, pour une tâche mère, l'avancement de ses
+// sous-tâches (ex. 2/3). Le reste est dans la fenêtre de la tâche, qui s'ouvre
+// en cliquant sur la carte.
 // La priorité est donnée par la couleur de la carte (classe priority-…), et en
 // texte caché pour les lecteurs d'écran.
 export default function CardContent({ todo, handle = null }) {
@@ -14,14 +17,14 @@ export default function CardContent({ todo, handle = null }) {
 
   return (
     <div className="planning-card-row">
-      <label className="planning-card-main">
-        <input
-          type="checkbox"
-          checked={todo.completed}
-          onChange={() => actions.toggleTodo(todo.id)}
-        />
-        <span className="planning-card-text">{todo.text}</span>
-      </label>
+      <input
+        type="checkbox"
+        checked={Boolean(todo.completed)}
+        onChange={() => actions.toggleTodo(todo.id)}
+        aria-label={todo.text}
+      />
+      <MilestoneStar todo={todo} />
+      <TodoOpenButton todo={todo} className="planning-card-text" />
       {todo.priority && (
         <span className="visually-hidden">
           {i18n._("todo.form.priority")} : {priorityLabel(i18n, todo.priority)}

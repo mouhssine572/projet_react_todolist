@@ -27,9 +27,10 @@
   min-width: 0;
 }
 
-.archived-text {
-  margin: 0;
-  color: #000000;
+.archived-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .archived-item.completed .archived-text {

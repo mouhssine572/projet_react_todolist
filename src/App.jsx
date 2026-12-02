@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Routes, Route, Navigate } from "react-router";
 import { useLingui } from "@lingui/react";
 import { TodoProvider } from "./contexts/TodoProvider";
+import TodoDialog from "./components/TodoList/TodoDialog";
 import TodoList from "./components/TodoList/TodoList";
 import Home from "./components/Home/Home";
 import ListsPage from "./components/Lists/ListsPage";
@@ -40,6 +41,7 @@ function App() {
         <Route path="*" element={<PageNotFound />} />
       </Routes>
       <Footer />
+      <TodoDialog />
     </TodoProvider>
   );
 }

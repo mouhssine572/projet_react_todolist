@@ -32,18 +32,18 @@ describe("Sous-tâches", () => {
     renderApp("/todos", { todos: family().slice(0, 1), lists });
 
     const addTo = async (parent, text) => {
-      await screen.findByRole("checkbox", { name: parent });
-      const item = within(itemOf(parent));
-      await user.click(
-        item.getByRole("button", { name: "Ajouter une sous-tâche" }),
+      await user.click(await screen.findByRole("button", { name: parent }));
+      const form = within(
+        screen.getByRole("form", { name: "Ajouter une sous-tâche" }),
       );
-      await user.type(item.getByLabelText("Échéance"), "2030-05-14");
+      await user.type(form.getByLabelText("Échéance"), "2030-05-14");
       await user.type(
-        item.getByLabelText("Nouvelle sous-tâche"),
+        form.getByLabelText("Nouvelle sous-tâche"),
         `${text}{Enter}`,
       );
-      await screen.findByRole("checkbox", { name: text });
-      await user.click(item.getByRole("button", { name: "Fermer" }));
+      const dialog = within(screen.getByRole("dialog"));
+      await dialog.findByRole("checkbox", { name: text });
+      await user.click(dialog.getByRole("button", { name: "Fermer" }));
     };
     await addTo(BIRTHDAY, "Organiser la fête");
     await addTo("Organiser la fête", "Commander le gâteau");
@@ -69,12 +69,11 @@ describe("Sous-tâches", () => {
     ).toBeInTheDocument();
   });
 
-  it.each(["week", "semester"])(
+  it.each(["today", "week", "month", "semester", "year"])(
     "cartes allégées du planning (%s) : couleur de priorité et avancement",
     async (view) => {
-      const day = getWorkWeekKeys()[0];
-      // Le lundi peut tomber dans le semestre précédent
-      const dueDate = view === "week" ? day : todayKey();
+      // La semaine s'arrête au vendredi : aujourd'hui peut ne pas y être
+      const dueDate = view === "week" ? getWorkWeekKeys()[0] : todayKey();
       const child = (id, completed) => ({
         id,
         text: `Étape ${id}`,
@@ -107,26 +106,12 @@ describe("Sous-tâches", () => {
     },
   );
 
-  it("affiche la tâche mère dans la vue du jour", async () => {
-    renderApp("/planning", {
-      todos: [
-        { id: "p", text: BIRTHDAY, dueDate: null },
-        { id: "s", text: "Acheter", parentId: "p", dueDate: todayKey() },
-      ],
-    });
-    await screen.findByRole("checkbox", { name: "Acheter" });
-    expect(within(itemOf("Acheter")).getByText(BIRTHDAY)).toBeInTheDocument();
-  });
-
   it("rattache une tâche existante, sans proposer ses propres sous-tâches", async () => {
     const user = userEvent.setup();
     renderApp("/todos", { todos: family(), lists });
 
-    await screen.findByRole("checkbox", { name: "Organiser la fête" });
     await user.click(
-      within(itemOf("Organiser la fête")).getByRole("button", {
-        name: "Modifier",
-      }),
+      await screen.findByRole("button", { name: "Organiser la fête" }),
     );
     const select = screen.getByLabelText("Tâche mère");
     expect(select).toHaveValue("projet");
@@ -174,7 +159,7 @@ describe("Sous-tâches", () => {
     // Restaurer la sous-tâche ramène aussi sa mère
     renderApp("/archives");
     const item = (
-      await screen.findByText("Commander le gâteau", { selector: "p" })
+      await screen.findByRole("button", { name: "Commander le gâteau" })
     ).closest("li");
     await user.click(within(item).getByRole("button", { name: "Restaurer" }));
     expect(archivedIds()).toEqual([]);

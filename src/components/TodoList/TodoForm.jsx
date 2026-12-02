@@ -22,6 +22,7 @@ export default function TodoForm({ currentListId = null }) {
   const [taskText, setTaskText] = useState("");
   const [dueDate, setDueDate] = useState(""); // "" = pas d'échéance
   const [priority, setPriority] = useState(""); // "" = pas de priorité
+  const [milestone, setMilestone] = useState(false);
   const [listId, setListId] = useState(currentListId ?? "");
 
   const handleSubmit = (event) => {
@@ -33,10 +34,12 @@ export default function TodoForm({ currentListId = null }) {
       dueDate: dueDate || null,
       priority: priority || null,
       listId: listId || null,
+      milestone,
     });
     setTaskText("");
     setDueDate("");
     setPriority("");
+    setMilestone(false);
   };
 
   return (
@@ -69,6 +72,14 @@ export default function TodoForm({ currentListId = null }) {
         <label>
           <Trans id="todo.form.list">Liste</Trans>
           <ListSelect value={listId} onChange={setListId} />
+        </label>
+        <label>
+          <input
+            type="checkbox"
+            checked={milestone}
+            onChange={(event) => setMilestone(event.target.checked)}
+          />
+          <Trans id="todo.milestone">Tâche phare</Trans>
         </label>
       </div>
 

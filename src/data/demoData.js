@@ -163,6 +163,7 @@ const TODOS = [
     when: 9,
     list: "studies",
     priority: "high",
+    milestone: true,
     fr: "Rendre le projet de fin de semestre",
     en: "Submit the end-of-term project",
   },
@@ -187,6 +188,7 @@ const TODOS = [
     when: 15,
     list: "home",
     priority: "high",
+    milestone: true,
     fr: "Préparer l'anniversaire de ma sœur",
     en: "Prepare my sister's birthday",
   },
@@ -314,6 +316,7 @@ export function buildDemoData(locale = "fr", now = new Date()) {
       priority: todo.priority,
       listId: todo.list ? `demo-${todo.list}` : null,
       parentId: todo.parent ? `demo-todo-${todo.parent}` : null,
+      milestone: todo.milestone ?? false,
       createdAt: createdAt(LISTS.length + i),
       demo: true,
     };

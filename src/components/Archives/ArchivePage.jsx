@@ -3,29 +3,30 @@ import { ArchiveRestore, Trash2 } from "lucide-react";
 import { useTodoContext } from "../../contexts/TodoContext";
 import { formatDateKey } from "../../utils/date";
 import { getListPath } from "../../utils/lists";
-import { PriorityBadge, TodoRelations } from "../TodoList/TodoFields";
+import {
+  MilestoneStar,
+  PriorityBadge,
+  TodoOpenButton,
+  TodoRelations,
+} from "../TodoList/TodoFields";
+import { useDeleteTodo } from "../TodoList/useDeleteTodo";
 import "./Archives.css";
 
 function ArchivedItem({ todo }) {
   const { i18n } = useLingui();
-  const { state, actions, selectors } = useTodoContext();
+  const { state, actions } = useTodoContext();
+  const deleteTodo = useDeleteTodo();
   const listPath = getListPath(state.lists, todo.listId)
     .map((list) => list.name)
     .join(" › ");
 
-  const handleDelete = () => {
-    const count = selectors.countSubtasks(todo.id);
-    const message =
-      count > 0
-        ? i18n._("todo.subtask.deleteConfirm", { text: todo.text, count })
-        : i18n._("archives.deleteConfirm", { text: todo.text });
-    if (window.confirm(message)) actions.deleteTodo(todo.id);
-  };
-
   return (
     <li className={`archived-item ${todo.completed ? "completed" : ""}`}>
       <div className="archived-main">
-        <p className="archived-text">{todo.text}</p>
+        <div className="archived-title">
+          <MilestoneStar todo={todo} />
+          <TodoOpenButton todo={todo} className="archived-text" />
+        </div>
         <p className="archived-meta">
           {todo.completed ? (
             <Trans id="archives.done">Terminée</Trans>
@@ -48,7 +49,7 @@ function ArchivedItem({ todo }) {
         <button
           type="button"
           className="icon-button"
-          onClick={handleDelete}
+          onClick={() => deleteTodo(todo)}
           aria-label={i18n._("archives.delete", { text: todo.text })}
           title={i18n._("archives.delete", { text: todo.text })}
         >

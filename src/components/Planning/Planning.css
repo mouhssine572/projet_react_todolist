@@ -71,12 +71,43 @@
   font-size: 15px;
 }
 
-.planning-card-main {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  color: #000000;
-  cursor: pointer;
+/* Cartes sans glisser-déposer */
+.planning-card.is-static {
+  cursor: default;
+  overflow-wrap: anywhere;
+}
+
+/* Toute la carte ouvre la fenêtre de la tâche ; la case à cocher et la poignée
+   restent au-dessus */
+.planning-card-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.planning-card-text::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.planning-card-text:focus-visible {
+  outline: none;
+}
+
+.planning-card:has(.planning-card-text:focus-visible) {
+  outline: 2px solid #211af4;
+  outline-offset: 1px;
+}
+
+.planning-card input[type="checkbox"],
+.planning-card-handle {
+  position: relative;
+  z-index: 1;
+}
+
+.planning-card input[type="checkbox"] {
+  flex: none;
+  margin: 4px;
 }
 
 .planning-card.completed .planning-card-text {
@@ -115,10 +146,6 @@
   display: flex;
   align-items: flex-start;
   gap: 4px;
-}
-
-.planning-card-row .planning-card-main {
-  flex: 1;
 }
 
 .planning-card-handle {
@@ -163,16 +190,11 @@
   padding: 8px;
 }
 
-/* Pas de glisser-déposer ici */
-.planning-months .planning-card {
-  cursor: default;
-  overflow-wrap: anywhere;
-}
-
 .planning-card-date {
   display: block;
-  margin-bottom: 4px;
+  margin: 0 4px 4px;
   font-size: 13px;
+  text-align: left;
   font-weight: 600;
   color: #555555;
 }
