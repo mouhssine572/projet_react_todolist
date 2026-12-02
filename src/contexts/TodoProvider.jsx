@@ -6,7 +6,7 @@ import {
   TODO_ACTIONS,
 } from "../reducers/TodoReducers.js";
 import * as todoStorage from "../services/todoStorage";
-import { getDescendantIds } from "../utils/lists";
+import { getDescendantIds, getListPath } from "../utils/lists";
 import { priorityRank } from "../utils/priority";
 import { buildDemoData } from "../data/demoData";
 
@@ -36,6 +36,22 @@ export function TodoProvider({ children }) {
 
   // Tâches non archivées : les seules visibles hors de la page Archives
   const activeTodos = state.todos.filter((todo) => !todo.archived);
+
+  // Sous-tâches d'une tâche, à tous les niveaux
+  const getSubtasks = (id) => {
+    const ids = getDescendantIds(state.todos, id);
+    return state.todos.filter(
+      (todo) => todo.id !== id && ids.includes(todo.id),
+    );
+  };
+
+  // Tâches terminées qu'on peut archiver : une tâche mère attend que toutes
+  // ses sous-tâches soient terminées
+  const archivableTodos = activeTodos.filter(
+    (todo) =>
+      todo.completed &&
+      getSubtasks(todo.id).every((sub) => sub.completed || sub.archived),
+  );
 
   // Recharge tâches et listes depuis le stockage. Sert au chargement initial
   // et à revenir à un état cohérent après une erreur.
@@ -72,7 +88,7 @@ export function TodoProvider({ children }) {
   };
 
   const actions = {
-    // fields : { text, dueDate, priority, listId }
+    // fields : { text, dueDate, priority, listId, parentId }
     addTodo: (fields) =>
       runOptimistic(null, async () => {
         // L'id est généré par le stockage : on attend sa réponse avant d'afficher.
@@ -93,6 +109,7 @@ export function TodoProvider({ children }) {
       return actions.updateTodo(id, { completed: !todo.completed });
     },
 
+    // Supprime la tâche et toutes ses sous-tâches
     deleteTodo: (id) =>
       runOptimistic({ type: TODO_ACTIONS.DELETE, payload: id }, () =>
         todoStorage.deleteTodo(id),
@@ -129,17 +146,33 @@ export function TodoProvider({ children }) {
 
     setSort: (sort) => dispatch({ type: TODO_ACTIONS.SET_SORT, payload: sort }),
 
-    // Archivage : la tâche disparaît des vues et des statistiques, sans être supprimée
-    archiveTodo: (id) => actions.updateTodo(id, { archived: true }),
+    // Archivage : la tâche disparaît des vues et des statistiques, sans être
+    // supprimée. Ses sous-tâches la suivent : une tâche archivée n'a donc
+    // jamais de sous-tâche encore visible.
+    archiveTodo: (id) =>
+      Promise.all(
+        getDescendantIds(state.todos, id).map((todoId) =>
+          actions.updateTodo(todoId, { archived: true }),
+        ),
+      ),
 
-    restoreTodo: (id) => actions.updateTodo(id, { archived: false }),
+    // Restaure la tâche, ses sous-tâches et ses tâches mères archivées
+    restoreTodo: (id) => {
+      const parentIds = getListPath(state.todos, id)
+        .filter((todo) => todo.archived && todo.id !== id)
+        .map((todo) => todo.id);
+      return Promise.all(
+        [...parentIds, ...getDescendantIds(state.todos, id)].map((todoId) =>
+          actions.updateTodo(todoId, { archived: false }),
+        ),
+      );
+    },
 
-    // Archive toutes les tâches terminées (non encore archivées)
     archiveCompleted: () =>
       Promise.all(
-        activeTodos
-          .filter((todo) => todo.completed)
-          .map((todo) => actions.archiveTodo(todo.id)),
+        archivableTodos.map((todo) =>
+          actions.updateTodo(todo.id, { archived: true }),
+        ),
       ),
 
     // Charge les listes et tâches d'exemple, dans la langue donnée
@@ -189,6 +222,29 @@ export function TodoProvider({ children }) {
 
       return [...todos].sort(SORTERS[state.sort] ?? SORTERS.created);
     },
+
+    // Tâche mère d'une sous-tâche (null s'il n'y en a pas, ou plus)
+    getParentTodo: (todo) =>
+      (todo.parentId && state.todos.find((t) => t.id === todo.parentId)) ||
+      null,
+
+    // Nombre de sous-tâches, à tous les niveaux, archivées comprises
+    countSubtasks: (id) => getSubtasks(id).length,
+
+    // Avancement des sous-tâches ; celles archivées sans être faites (abandonnées)
+    // ne comptent pas
+    getSubtaskStats: (id) =>
+      countStats(
+        getSubtasks(id).filter((todo) => todo.completed || !todo.archived),
+      ),
+
+    // Tâches mères possibles : toutes, sauf la tâche et ses propres sous-tâches
+    getParentChoices: (id) => {
+      const excluded = getDescendantIds(state.todos, id);
+      return activeTodos.filter((todo) => !excluded.includes(todo.id));
+    },
+
+    hasArchivableTodos: () => archivableTodos.length > 0,
 
     // Statistiques d'une liste, sous-listes comprises (toutes les tâches sans listId)
     getStats: (listId = null) => countStats(todosInTree(listId)),

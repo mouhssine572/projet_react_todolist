@@ -25,6 +25,7 @@ const LISTS = [
 ];
 
 // Tâches : quand, liste, priorité, textes, et états particuliers.
+// parent : clé (key) de la tâche mère, pour une sous-tâche.
 // when : décalage en jours depuis aujourd'hui, ou un jour nommé de la semaine
 const TODOS = [
   // Aujourd'hui
@@ -180,6 +181,49 @@ const TODOS = [
     en: "Annual review",
   },
 
+  // Une grande tâche et ses sous-tâches, sur deux niveaux
+  {
+    key: "birthday",
+    when: 15,
+    list: "home",
+    priority: "high",
+    fr: "Préparer l'anniversaire de ma sœur",
+    en: "Prepare my sister's birthday",
+  },
+  {
+    parent: "birthday",
+    when: "saturday",
+    list: "home",
+    priority: "medium",
+    fr: "Acheter le cadeau",
+    en: "Buy the present",
+  },
+  {
+    key: "party",
+    parent: "birthday",
+    when: 10,
+    list: "home",
+    priority: "medium",
+    fr: "Organiser la fête",
+    en: "Organise the party",
+  },
+  {
+    parent: "party",
+    when: "friday",
+    list: "home",
+    priority: "high",
+    fr: "Envoyer les invitations",
+    en: "Send the invitations",
+  },
+  {
+    parent: "party",
+    when: "sunday",
+    list: "groceries",
+    priority: "low",
+    fr: "Commander le gâteau",
+    en: "Order the cake",
+  },
+
   // Sans date
   {
     when: null,
@@ -259,7 +303,7 @@ export function buildDemoData(locale = "fr", now = new Date()) {
   const todos = TODOS.map((todo, i) => {
     const dueDate = resolveDate(todo.when, now);
     return {
-      id: `demo-todo-${i + 1}`,
+      id: `demo-todo-${todo.key ?? i + 1}`,
       text: todo[lang],
       // Les jours de la semaine déjà passés sont considérés comme faits,
       // sauf les tâches volontairement en retard (décalage négatif)
@@ -269,6 +313,7 @@ export function buildDemoData(locale = "fr", now = new Date()) {
       dueDate,
       priority: todo.priority,
       listId: todo.list ? `demo-${todo.list}` : null,
+      parentId: todo.parent ? `demo-todo-${todo.parent}` : null,
       createdAt: createdAt(LISTS.length + i),
       demo: true,
     };

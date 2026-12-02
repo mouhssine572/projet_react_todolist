@@ -3,20 +3,23 @@ import { ArchiveRestore, Trash2 } from "lucide-react";
 import { useTodoContext } from "../../contexts/TodoContext";
 import { formatDateKey } from "../../utils/date";
 import { getListPath } from "../../utils/lists";
-import { PriorityBadge } from "../TodoList/TodoFields";
+import { PriorityBadge, TodoRelations } from "../TodoList/TodoFields";
 import "./Archives.css";
 
 function ArchivedItem({ todo }) {
   const { i18n } = useLingui();
-  const { state, actions } = useTodoContext();
+  const { state, actions, selectors } = useTodoContext();
   const listPath = getListPath(state.lists, todo.listId)
     .map((list) => list.name)
     .join(" › ");
 
   const handleDelete = () => {
-    if (window.confirm(i18n._("archives.deleteConfirm", { text: todo.text }))) {
-      actions.deleteTodo(todo.id);
-    }
+    const count = selectors.countSubtasks(todo.id);
+    const message =
+      count > 0
+        ? i18n._("todo.subtask.deleteConfirm", { text: todo.text, count })
+        : i18n._("archives.deleteConfirm", { text: todo.text });
+    if (window.confirm(message)) actions.deleteTodo(todo.id);
   };
 
   return (
@@ -32,6 +35,7 @@ function ArchivedItem({ todo }) {
           {listPath && <> · {listPath}</>}
           {todo.dueDate && <> · {formatDateKey(todo.dueDate, i18n.locale)}</>}
         </p>
+        <TodoRelations todo={todo} />
       </div>
 
       <PriorityBadge priority={todo.priority} />

@@ -181,3 +181,7 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.planning-card .todo-relation {
+  margin-top: 4px;
+}

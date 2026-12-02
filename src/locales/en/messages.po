@@ -51,10 +51,57 @@ msgid "priority.none"
 msgstr "None"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoFields.jsx:28
+#: src/components/TodoList/SubtaskForm.jsx:43
+#: src/components/TodoList/TodoFields.jsx:74
+msgid "todo.subtask.of"
+msgstr "Subtask of “{text}”"
+
+#. js-lingui-explicit-id
+#: src/components/TodoList/SubtaskForm.jsx:52
+#: src/components/TodoList/SubtaskForm.jsx:53
+msgid "todo.subtask.placeholder"
+msgstr "New subtask"
+
+#. js-lingui-explicit-id
+#: src/components/TodoList/SubtaskForm.jsx:60
+#: src/components/TodoList/TodoForm.jsx:58
+#: src/components/TodoList/TodoItem.jsx:65
+msgid "todo.form.dueDate"
+msgstr "Due date"
+
+#. js-lingui-explicit-id
+#: src/components/TodoList/SubtaskForm.jsx:65
+#: src/components/TodoList/TodoForm.jsx:66
+#: src/components/TodoList/TodoItem.jsx:70
+msgid "todo.form.priority"
+msgstr "Priority"
+
+#. js-lingui-explicit-id
+#: src/components/TodoList/SubtaskForm.jsx:68
+#: src/components/TodoList/TodoForm.jsx:53
+msgid "todo.form.add"
+msgstr "Add"
+
+#. js-lingui-explicit-id
+#: src/components/TodoList/SubtaskForm.jsx:71
+msgid "todo.subtask.close"
+msgstr "Close"
+
+#. js-lingui-explicit-id
+#: src/components/TodoList/TodoFields.jsx:29
 #: src/components/TodoList/TodoList.jsx:28
 msgid "lists.none"
 msgstr "No list"
+
+#. js-lingui-explicit-id
+#: src/components/TodoList/TodoFields.jsx:46
+msgid "todo.subtask.noParent"
+msgstr "No parent task"
+
+#. js-lingui-explicit-id
+#: src/components/TodoList/TodoFields.jsx:68
+msgid "todo.subtask.progress"
+msgstr "{completed}/{total} {total, plural, one {subtask} other {subtasks}}"
 
 #. js-lingui-explicit-id
 #: src/components/TodoList/TodoForm.jsx:7
@@ -78,25 +125,8 @@ msgid "todo.form.placeholder"
 msgstr "Enter your next task..."
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoForm.jsx:53
-msgid "todo.form.add"
-msgstr "Add"
-
-#. js-lingui-explicit-id
-#: src/components/TodoList/TodoForm.jsx:58
-#: src/components/TodoList/TodoItem.jsx:54
-msgid "todo.form.dueDate"
-msgstr "Due date"
-
-#. js-lingui-explicit-id
-#: src/components/TodoList/TodoForm.jsx:66
-#: src/components/TodoList/TodoItem.jsx:59
-msgid "todo.form.priority"
-msgstr "Priority"
-
-#. js-lingui-explicit-id
 #: src/components/TodoList/TodoForm.jsx:70
-#: src/components/TodoList/TodoItem.jsx:64
+#: src/components/TodoList/TodoItem.jsx:75
 msgid "todo.form.list"
 msgstr "List"
 
@@ -131,59 +161,76 @@ msgid "todo.form.error"
 msgstr "Error: {error}"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoItem.jsx:47
+#: src/components/TodoList/TodoItem.jsx:58
 msgid "todo.item.edit"
 msgstr "Edit task"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoItem.jsx:67
+#: src/components/TodoList/TodoItem.jsx:81
+msgid "todo.subtask.parent"
+msgstr "Parent task"
+
+#. js-lingui-explicit-id
+#: src/components/TodoList/TodoItem.jsx:84
 msgid "todo.item.save"
 msgstr "Save"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoItem.jsx:70
+#: src/components/TodoList/TodoItem.jsx:87
 msgid "todo.item.cancel"
 msgstr "Cancel"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoItem.jsx:118
+#: src/components/Archives/ArchivePage.jsx:20
+#: src/components/TodoList/TodoItem.jsx:116
+msgid "todo.subtask.deleteConfirm"
+msgstr "Delete “{text}” and its {count, plural, one {subtask} other {# subtasks}}?"
+
+#. js-lingui-explicit-id
+#: src/components/TodoList/TodoItem.jsx:152
 msgid "todo.item.editHint"
 msgstr "Double-click or press Enter to edit"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoItem.jsx:128
+#: src/components/TodoList/TodoItem.jsx:164
 msgid "todo.item.overdue"
 msgstr "Overdue"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoItem.jsx:139
-#: src/components/TodoList/TodoItem.jsx:140
+#: src/components/TodoList/TodoItem.jsx:176
+#: src/components/TodoList/TodoItem.jsx:177
+msgid "todo.subtask.add"
+msgstr "Add a subtask"
+
+#. js-lingui-explicit-id
+#: src/components/TodoList/TodoItem.jsx:185
+#: src/components/TodoList/TodoItem.jsx:186
 msgid "todo.item.editButton"
 msgstr "Edit"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoItem.jsx:148
-#: src/components/TodoList/TodoItem.jsx:149
+#: src/components/TodoList/TodoItem.jsx:194
+#: src/components/TodoList/TodoItem.jsx:195
 msgid "todo.item.archive"
 msgstr "Archive"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoItem.jsx:154
+#: src/components/TodoList/TodoItem.jsx:200
 msgid "todo.item.delete"
 msgstr "Delete"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoItems.jsx:19
+#: src/components/TodoList/TodoItems.jsx:21
 msgid "todo.list.noTasks"
 msgstr "No tasks to show"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoItems.jsx:29
+#: src/components/TodoList/TodoItems.jsx:31
 msgid "todo.list.stats.completed"
 msgstr "tasks completed"
 
 #. js-lingui-explicit-id
-#: src/components/TodoList/TodoItems.jsx:30
+#: src/components/TodoList/TodoItems.jsx:32
 msgid "todo.list.stats.remaining"
 msgstr "remaining"
 
@@ -521,52 +568,52 @@ msgid "error.404.description"
 msgstr "The page you are looking for does not exist."
 
 #. js-lingui-explicit-id
-#: src/components/Archives/ArchivePage.jsx:17
+#: src/components/Archives/ArchivePage.jsx:21
 msgid "archives.deleteConfirm"
 msgstr "Permanently delete \"{text}\"?"
 
 #. js-lingui-explicit-id
-#: src/components/Archives/ArchivePage.jsx:28
+#: src/components/Archives/ArchivePage.jsx:31
 msgid "archives.done"
 msgstr "Done"
 
 #. js-lingui-explicit-id
-#: src/components/Archives/ArchivePage.jsx:30
+#: src/components/Archives/ArchivePage.jsx:33
 msgid "archives.notDone"
 msgstr "Not done"
 
 #. js-lingui-explicit-id
-#: src/components/Archives/ArchivePage.jsx:42
+#: src/components/Archives/ArchivePage.jsx:46
 msgid "archives.restore"
 msgstr "Restore"
 
 #. js-lingui-explicit-id
-#: src/components/Archives/ArchivePage.jsx:48
-#: src/components/Archives/ArchivePage.jsx:49
+#: src/components/Archives/ArchivePage.jsx:52
+#: src/components/Archives/ArchivePage.jsx:53
 msgid "archives.delete"
 msgstr "Permanently delete {text}"
 
 #. js-lingui-explicit-id
-#: src/components/Archives/ArchivePage.jsx:65
+#: src/components/Archives/ArchivePage.jsx:69
 msgid "archives.emptyConfirm"
 msgstr "Permanently delete all archived tasks?"
 
 #. js-lingui-explicit-id
-#: src/components/Archives/ArchivePage.jsx:73
+#: src/components/Archives/ArchivePage.jsx:77
 msgid "archives.title"
 msgstr "Archives"
 
 #. js-lingui-explicit-id
-#: src/components/Archives/ArchivePage.jsx:76
+#: src/components/Archives/ArchivePage.jsx:80
 msgid "archives.intro"
 msgstr "Archived tasks no longer appear in your lists or statistics. You can restore them at any time."
 
 #. js-lingui-explicit-id
-#: src/components/Archives/ArchivePage.jsx:84
+#: src/components/Archives/ArchivePage.jsx:88
 msgid "archives.empty"
 msgstr "No archived tasks."
 
 #. js-lingui-explicit-id
-#: src/components/Archives/ArchivePage.jsx:95
+#: src/components/Archives/ArchivePage.jsx:99
 msgid "archives.emptyAll"
 msgstr "Empty the archive"

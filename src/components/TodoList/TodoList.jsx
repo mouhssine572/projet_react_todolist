@@ -64,7 +64,7 @@ export default function TodoList() {
         <TodoForm key={defaultListId ?? "none"} currentListId={defaultListId} />
       </div>
 
-      {stats.completed > 0 && (
+      {selectors.hasArchivableTodos() && (
         <div className="todo-bulk-actions">
           <button type="button" onClick={actions.archiveCompleted}>
             <Archive size={16} aria-hidden="true" />

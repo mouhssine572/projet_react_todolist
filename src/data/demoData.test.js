@@ -32,6 +32,13 @@ describe("données d'exemple", () => {
     expect(lists.some((list) => list.parentId)).toBe(true);
   });
 
+  it("contiennent des sous-tâches sur deux niveaux", () => {
+    const parentOf = (todo) => todos.find((t) => t.id === todo.parentId);
+    const subtasks = todos.filter((todo) => todo.parentId);
+    expect(subtasks.every(parentOf)).toBe(true);
+    expect(subtasks.some((todo) => parentOf(todo).parentId)).toBe(true);
+  });
+
   it("remplissent chaque vue du planning", () => {
     expect(dueOn(today).length).toBeGreaterThan(0);
     expect(dueOn(toDateKey(addDays(now, 1))).length).toBeGreaterThan(0);

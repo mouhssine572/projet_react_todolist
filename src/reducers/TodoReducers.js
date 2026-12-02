@@ -1,8 +1,10 @@
+import { getDescendantIds } from "../utils/lists";
+
 export const TODO_ACTIONS = {
   SET_DATA: "SET_DATA", // Remplace tâches et listes (chargement, resynchronisation)
   ADD: "ADD", // Ajoute une tâche
   UPDATE: "UPDATE", // Met à jour les champs d'une tâche existante
-  DELETE: "DELETE", // Supprime une tâche
+  DELETE: "DELETE", // Supprime une tâche et ses sous-tâches
   ADD_LIST: "ADD_LIST", // Ajoute une liste
   UPDATE_LIST: "UPDATE_LIST", // Met à jour une liste (ex. renommage)
   DELETE_LISTS: "DELETE_LISTS", // Supprime des listes et leurs tâches
@@ -46,11 +48,13 @@ export const todoReducer = (state, action) => {
         ),
       };
 
-    case TODO_ACTIONS.DELETE:
+    case TODO_ACTIONS.DELETE: {
+      const ids = getDescendantIds(state.todos, action.payload);
       return {
         ...state,
-        todos: state.todos.filter((todo) => todo.id !== action.payload),
+        todos: state.todos.filter((todo) => !ids.includes(todo.id)),
       };
+    }
 
     case TODO_ACTIONS.ADD_LIST:
       return { ...state, lists: [...state.lists, action.payload] };

@@ -1,4 +1,6 @@
 // Les listes forment un arbre : chaque liste a un parentId (null = liste racine).
+// getDescendantIds et getListPath servent aussi pour les sous-tâches, qui ont
+// le même champ parentId.
 
 export function getChildLists(lists, parentId) {
   return lists.filter((list) => (list.parentId ?? null) === (parentId ?? null));

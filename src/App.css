@@ -86,7 +86,33 @@ footer {
   justify-content: flex-start;
   align-items: center;
   font-size: 19px;
-  padding-left: 25px;
+  /* Sous-tâches : un décalage par niveau, limité pour garder la place du texte */
+  padding-left: calc(25px + min(var(--depth, 0), 5) * 28px);
+}
+
+.todo-main {
+  min-width: 0;
+  text-align: left;
+}
+
+/* Avancement des sous-tâches et nom de la tâche mère */
+.todo-relation {
+  display: block;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: left;
+  color: #6b6b6b;
+  overflow-wrap: anywhere;
+}
+
+/* Le formulaire de sous-tâche passe sous la ligne de la tâche */
+.todo-container:has(.subtask-form) {
+  flex-wrap: wrap;
+}
+
+.subtask-form {
+  flex-basis: 100%;
+  margin: 8px 25px 12px 0;
 }
 
 @supports (-webkit-appearance: none) or (-moz-appearance: none) {
@@ -295,6 +321,10 @@ footer {
   margin-right: 25px;
 }
 
+.todo-edit-form select {
+  max-width: 220px;
+}
+
 .todo-edit-form input[type="text"] {
   flex: 1 1 250px;
   width: auto;
@@ -310,4 +340,18 @@ footer {
   align-items: center;
   gap: 6px;
   padding: 6px 10px;
+}
+
+/* Téléphone : le texte sur sa ligne, priorité, date et boutons en dessous */
+@media (max-width: 700px) {
+  .todo-container {
+    flex-wrap: wrap;
+    row-gap: 4px;
+    padding-bottom: 12px;
+    padding-left: calc(10px + min(var(--depth, 0), 4) * 16px);
+  }
+
+  .todo-main {
+    flex: 1 1 calc(100% - 60px);
+  }
 }

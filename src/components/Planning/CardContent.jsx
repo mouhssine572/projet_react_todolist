@@ -1,8 +1,9 @@
 import { useTodoContext } from "../../contexts/TodoContext";
 import { getListPath } from "../../utils/lists";
-import { PriorityBadge } from "../TodoList/TodoFields";
+import { PriorityBadge, TodoRelations } from "../TodoList/TodoFields";
 
-// Contenu d'une carte du planning : case à cocher, texte, priorité et liste
+// Contenu d'une carte du planning : case à cocher, texte, priorité, liste,
+// avancement des sous-tâches et nom de la tâche mère
 export default function CardContent({ todo, handle = null }) {
   const { state, actions } = useTodoContext();
   const listName = getListPath(state.lists, todo.listId)
@@ -28,6 +29,7 @@ export default function CardContent({ todo, handle = null }) {
           {listName && <span className="planning-card-list">{listName}</span>}
         </div>
       )}
+      <TodoRelations todo={todo} />
     </>
   );
 }

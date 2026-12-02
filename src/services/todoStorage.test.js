@@ -25,6 +25,16 @@ describe("todoStorage — tâches", () => {
     expect(await fetchTodos()).toEqual([]);
   });
 
+  it("supprime une tâche avec ses sous-tâches, à tous les niveaux", async () => {
+    const projet = await createTodo({ text: "Projet" });
+    const etape = await createTodo({ text: "Étape", parentId: projet.id });
+    await createTodo({ text: "Détail", parentId: etape.id });
+    const autre = await createTodo({ text: "Autre" });
+
+    await deleteTodo(projet.id);
+    expect(await fetchTodos()).toEqual([autre]);
+  });
+
   it("lève une erreur pour une tâche inexistante", async () => {
     await expect(updateTodo("inconnue", { text: "x" })).rejects.toThrow();
   });

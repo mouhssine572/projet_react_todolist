@@ -1,13 +1,15 @@
 import { Trans } from "@lingui/react";
+import { nestTodos } from "../../utils/subtasks";
 import TodoItem from "./TodoItem";
 
 // Composants d'affichage partagés par les pages Tâches et Listes
 
+// Les sous-tâches sont décalées sous leur tâche mère quand elle est affichée aussi
 export function TodoItems({ todos }) {
   return (
     <div className="todo-list">
-      {todos.map((todo) => (
-        <TodoItem key={todo.id} todo={todo} />
+      {nestTodos(todos).map(({ todo, depth }) => (
+        <TodoItem key={todo.id} todo={todo} depth={depth} />
       ))}
     </div>
   );

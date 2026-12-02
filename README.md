@@ -20,7 +20,8 @@ L'application est organisée en cinq pages :
 
 Et aussi :
 
-- **Édition complète** d'une tâche (texte, échéance, priorité, liste) : bouton, double-clic, ou Entrée / F2 au clavier ; une échéance dépassée s'affiche en rouge
+- **Sous-tâches** sur plusieurs niveaux : découper une grande tâche en étapes, chacune avec sa date et sa priorité ; le nom de la tâche mère s'affiche en gris sous chaque sous-tâche, et l'avancement (« 1/4 sous-tâches ») sous la tâche mère ; supprimer ou archiver une tâche emporte ses sous-tâches
+- **Édition complète** d'une tâche (texte, échéance, priorité, liste, tâche mère) : bouton, double-clic, ou Entrée / F2 au clavier ; une échéance dépassée s'affiche en rouge
 - **Données d'exemple** : un bouton sur l'accueil remplit l'application avec des listes et des tâches réalistes, datées par rapport au jour courant, pour en faire le tour ; un second bouton les retire sans toucher aux vraies tâches
 - **Sauvegarde automatique** dans le navigateur : tâches et listes sont conservées après un rechargement
 - **Interface bilingue** français / anglais : la langue choisie est mémorisée, sinon celle du navigateur est utilisée
@@ -52,7 +53,7 @@ src/
 ├── contexts/          # TodoContext (contexte + hook) et TodoProvider (logique)
 ├── reducers/          # todoReducer : toutes les transitions d'état
 ├── services/          # todoStorage : accès aux données (tâches et listes)
-├── utils/             # Dates, arbre des listes, priorités
+├── utils/             # Dates, arbres des listes et des sous-tâches, priorités
 ├── locales/           # Traductions fr / en (.po)
 ├── i18n.js            # Chargement et choix de la langue
 └── paths.js           # Routes de l'application
@@ -105,7 +106,7 @@ L'application est alors disponible sur http://localhost:5173.
 
 - [x] Remise en état du projet, correction des bugs, tests automatisés
 - [x] Démo en ligne et intégration continue (GitHub Actions)
-- [x] Pages Accueil, Tâches, Planning, Listes et Archives ; échéances, priorités, sous-listes
+- [x] Pages Accueil, Tâches, Planning, Listes et Archives ; échéances, priorités, sous-listes, sous-tâches
 - [ ] Menu mobile
 - [ ] Backend avec comptes utilisateurs et synchronisation entre appareils
 - [ ] Application installable (PWA) sur téléphone et ordinateur

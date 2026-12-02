@@ -5,11 +5,12 @@
 // Aujourd'hui c'est le localStorage du navigateur ; demain un vrai backend
 // (ex. Supabase) pourra remplacer ce fichier sans toucher aux composants.
 //
-// Tâche : { id, text, completed, archived, dueDate, priority, listId, createdAt }
+// Tâche : { id, text, completed, archived, dueDate, priority, listId, parentId, createdAt }
 //   archived : true si la tâche est rangée dans les archives
 //   dueDate  : "AAAA-MM-JJ" ou null
 //   priority : "high" | "medium" | "low" | null
 //   listId   : id de la liste, ou null si la tâche n'est dans aucune liste
+//   parentId : id de la tâche mère, ou null si ce n'est pas une sous-tâche
 // Liste : { id, name, parentId, createdAt } (parentId null = liste racine)
 
 import { getDescendantIds } from "../utils/lists";
@@ -56,6 +57,7 @@ export async function createTodo({
   dueDate = null,
   priority = null,
   listId = null,
+  parentId = null,
 }) {
   const todo = {
     id: crypto.randomUUID(),
@@ -65,6 +67,7 @@ export async function createTodo({
     dueDate,
     priority,
     listId,
+    parentId,
     createdAt: new Date().toISOString(),
   };
   writeAll(TODOS_KEY, [...readAll(TODOS_KEY), todo]);
@@ -75,10 +78,13 @@ export async function updateTodo(id, fields) {
   return updateItem(TODOS_KEY, id, fields);
 }
 
+// Supprime la tâche et toutes ses sous-tâches
 export async function deleteTodo(id) {
+  const todos = readAll(TODOS_KEY);
+  const removedIds = getDescendantIds(todos, id);
   writeAll(
     TODOS_KEY,
-    readAll(TODOS_KEY).filter((todo) => todo.id !== id),
+    todos.filter((todo) => !removedIds.includes(todo.id)),
   );
 }
 
